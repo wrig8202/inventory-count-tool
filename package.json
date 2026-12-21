@@ -1,0 +1,20 @@
+{
+  "name": "last-slice-pizzeria",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Two connected inventory and supply planning case studies at Last Slice Pizzeria.",
+  "author": "Olivia N. Wright",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/build.cjs --check",
+    "test": "node --test count/tests/count.cjs forecast/tests/forecast.cjs forecast/tests/handoff.cjs forecast/tests/dock.cjs forecast/tests/evidence.cjs forecast/tests/history.cjs forecast/tests/stress.cjs forecast/tests/coverage.cjs forecast/tests/audit.cjs",
+    "test:browser": "node count/tests/demo.cjs && node count/tests/audit.cjs && node forecast/tests/demo.cjs && node forecast/tests/replay.cjs && node tests/pair.cjs && node tests/portfolio.cjs && node tests/demo.cjs",
+    "verify": "npm run check && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}

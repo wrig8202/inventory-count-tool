@@ -1,0 +1,84 @@
+<section class="hero">
+  <div>
+    <div class="eyebrow">Before the First Order / Case study 01</div>
+    <h1>12 kg on file.<br><em>4 kg on the shelf.</em></h1>
+    <p class="lead">I shadowed a manufacturing inventory count and saw how easily a discrepancy could lose its location. I built a counting tool that keeps the quantity, shelf and observation together for the next shift.</p>
+    <div class="actions">
+      <button class="button red" data-sample-brief>See sample results <span aria-hidden="true">↗</span></button>
+      <a class="button light" href="#start">Try the opening count</a>
+    </div>
+    <p class="fine">Inventory reconciliation · Fictional kitchen data · Works offline</p>
+  </div>
+  <div class="receipt-wrap">
+    <div class="receipt">
+      <div class="receipt-name">Last Slice</div>
+      <div class="receipt-sub">PIZZERIA / BEFORE THE FIRST ORDER</div>
+      <div class="receipt-rule receipt-line"><span>Opening check</span><span>01 / WALK-IN</span></div>
+      <div class="receipt-line"><span>Mozzarella on record</span><b>12 kg</b></div>
+      <div class="receipt-line"><span>Mozzarella on the shelf</span><b>4 kg</b></div>
+      <div class="receipt-rule">
+        <div class="receipt-total"><span>The gap</span><strong>−8 kg</strong></div>
+        <p class="fine">The kitchen expects to use 6 kg today. Only 4 kg are on the shelf.</p>
+      </div>
+      <div class="stamp">COUNT FIRST. PLAN SECOND.</div>
+      <p class="fine">Illustrative scenario · All demo data is synthetic</p>
+    </div>
+  </div>
+</section>
+<div class="checker" aria-hidden="true"></div>
+<div class="meta">
+  <div><span>My role</span><strong>Floor observation · design · development</strong></div>
+  <div><span>The workflow</span><strong>Count → reconcile → plan</strong></div>
+  <div><span>The setting</span><strong>Three kitchen stops · One opening shift</strong></div>
+</div>
+<section class="section">
+  <div class="section-head">
+    <div><div class="eyebrow">01 / The problem</div><h2>Where did the<br>difference come from?</h2></div>
+    <p class="lead">While shadowing a daily inventory count, I watched someone tally stock on paper, then enter totals in a spreadsheet. When the numbers disagreed, we still had to figure out where to look.</p>
+  </div>
+  <div class="cards">
+    <article class="card"><span class="num">01 — WALK-IN COOLER</span><h3>Eight kilos below the record.</h3><p>The record shows six cases of mozzarella. The opener finds two. Saving the shelf location gives the next shift a place to start investigating.</p></article>
+    <article class="card"><span class="num">02 — DRY STORAGE</span><h3>Four bags verified.</h3><p>The flour matches the record at 100 kg. That confirmation matters. Anyone reviewing the count can see that someone checked the shelf.</p></article>
+    <article class="card"><span class="num">03 — PREP STATION</span><h3>Three tubs found.</h3><p>The system shows no sauce here. The opener finds 9 kg. The team can now check whether someone moved the tubs without recording the transfer.</p></article>
+  </div>
+</section>
+<section class="section">
+  <p class="quote">“The kitchen has 1 kg more than the records show.<br>We’re still 2 kg short of mozzarella for today.”<small>Why I kept each discrepancy visible</small></p>
+</section>
+<section class="section">
+  <div class="section-head">
+    <div><div class="eyebrow">02 / The design</div><h2>What did we<br>actually check?</h2></div>
+    <p class="lead">I built the workflow around the person walking the floor. They can check one area, return to a draft or finish a full count for the planner.</p>
+  </div>
+  <div class="cards">
+    <article class="card"><span class="num">01 — CHOOSE</span><h3>Set the route.</h3><p>Choose the whole kitchen or just the stops you need. Check against the system or count blind to record an independent observation.</p></article>
+    <article class="card"><span class="num">02 — RECORD</span><h3>Keep the evidence.</h3><p>Enter containers or kilograms. Record an empty shelf as zero. Leave an unchecked stop open. Add a note while the details are fresh.</p></article>
+    <article class="card"><span class="num">03 — HAND OFF</span><h3>Know what’s ready.</h3><p>A spot check can explain a local discrepancy. A complete kitchen count unlocks the inventory review and the CSV for <em>Before the Dinner Rush</em>.</p></article>
+  </div>
+  <div class="actions">
+    <a class="button" href="#start">Take the kitchen walk ↗</a>
+    <a class="button light" href="#process">Read the design decisions</a>
+  </div>
+</section>
+<section class="section">
+  <div class="split">
+    <div>
+      <div class="eyebrow">03 / Measuring impact</div>
+      <h2>What changes<br>for the next shift?</h2>
+      <p class="lead">The planner gets a verified starting quantity for each ingredient. The person investigating a discrepancy gets the location, the observation and, when available, the original system balance.</p>
+      <p>The original daily count took roughly two hours. I’d time comparable routes and track how often someone has to walk back out to resolve a discrepancy.</p>
+      <p class="fine">I haven’t measured the time saved yet. The calculator illustrates what different results would mean.</p>
+    </div>
+    <div class="callout">
+      <div class="eyebrow">Try the time-savings math</div>
+      <h3>What could a faster count save?</h3>
+      <p>Enter two count times to compare a hypothetical year of work.</p>
+      <div class="calc-inputs">
+        <div><label class="calc-label" for="before">Before · minutes / count</label><input class="calc-input" id="before" type="number" min="1" max="1440" value="120"></div>
+        <div><label class="calc-label" for="after">After · minutes / count</label><input class="calc-input" id="after" type="number" min="1" max="1440" value="60"></div>
+      </div>
+      <div id="savings" class="calc-result" aria-live="polite"></div>
+      <p class="fine">Assumes five counts a week for 48 weeks.<br>Annual hours saved = (before − after) × 240 ÷ 60.</p>
+    </div>
+  </div>
+</section>

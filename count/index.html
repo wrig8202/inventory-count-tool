@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Count the kitchen, investigate the differences and hand off a verified opening balance. A Last Slice Pizzeria operations engineering case study by Olivia N. Wright.">
+<title>Before the First Order — Olivia N. Wright</title>
+<style>/* Shared visual language of Before the First Order. */
+
+:root {
+  --paper: #f7f3e9;
+  --ink: #263d32;
+  --muted: #657065;
+  --red: #b63e2b;
+  --line: #d8ddce;
+  --sage: #e8eddf;
+  --white: #fffef9;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b63e2b;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  padding: 12px;
+  background: white;
+  z-index: 900;
+}
+.skip:focus {
+  top: 10px;
+}
+.shell {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 32px;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.identity {
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 19px;
+}
+.identity small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+}
+.nav-links a {
+  text-decoration: none;
+}
+.nav-links a:hover {
+  text-decoration: underline;
+}
+.eyebrow {
+  font: 11px/1.6 var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(44px, 5.9vw, 78px);
+  letter-spacing: -0.055em;
+}
+h2 {
+  font-size: clamp(31px, 3.8vw, 48px);
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: 25px;
+}
+em {
+  color: var(--red);
+}
+p {
+  margin-top: 16px;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #556354;
+  max-width: 58ch;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: white;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.button:hover {
+  background: #3b5847;
+}
+.button.light {
+  background: transparent;
+  color: var(--ink);
+  border-color: #bbc5b6;
+}
+.button.red {
+  background: var(--red);
+  border-color: var(--red);
+}
+.fine {
+  font-size: 12px;
+  color: #647060;
+  line-height: 1.6;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 70px;
+  padding: 64px 0 58px;
+  align-items: center;
+}
+.hero h1 {
+  margin-top: 22px;
+}
+.receipt-wrap {
+  position: relative;
+  padding: 28px 22px;
+  background: var(--sage);
+  border-radius: 100px 100px 8px 8px;
+}
+.receipt {
+  background: var(--white);
+  padding: 30px;
+  box-shadow: 0 14px 30px #263d3212;
+  position: relative;
+}
+.receipt:after {
+  content: "";
+  position: absolute;
+  height: 10px;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  background:
+    linear-gradient(135deg, var(--white) 5px, transparent 0) 0 0/10px 10px,
+    linear-gradient(225deg, var(--white) 5px, transparent 0) 0 0/10px 10px;
+}
+.receipt-name {
+  font: bold 34px/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.receipt-sub {
+  text-align: center;
+  letter-spacing: 0.15em;
+  font-size: 10px;
+  margin: 10px 0 26px;
+}
+.receipt-rule {
+  border-top: 1px dashed #aeb8a7;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+  padding: 7px 0;
+}
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.receipt-total strong {
+  font: 44px/1.3 var(--serif);
+  color: var(--red);
+}
+.stamp {
+  display: inline-block;
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 7px 12px;
+  transform: rotate(-6deg);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  margin-top: 18px;
+}
+.checker {
+  height: 12px;
+  background: conic-gradient(var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0) 0 0/24px
+    24px;
+  opacity: 0.9;
+}
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meta span {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.meta strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.section {
+  padding: 66px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 32px;
+  align-items: end;
+}
+.section-head h2 {
+  margin-top: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 26px;
+}
+.card .num {
+  display: block;
+  color: var(--red);
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+.card h3 {
+  font-size: 27px;
+}
+.card p {
+  font-size: 14px;
+  color: #5b6759;
+}
+.quote {
+  font: italic 34px/1.35 var(--serif);
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 12px 0;
+}
+.quote small {
+  display: block;
+  font: 11px var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 22px;
+  color: var(--red);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.callout {
+  background: var(--sage);
+  border-radius: 8px;
+  padding: 28px;
+}
+.callout h3 {
+  font-size: 28px;
+}
+.callout p {
+  font-size: 14px;
+}
+.calc-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 18px 0 5px;
+}
+.calc-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #aeb9a6;
+  border-radius: 4px;
+  background: var(--white);
+  padding: 8px 12px;
+  color: var(--ink);
+}
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.calc-result {
+  font: 42px/1.1 var(--serif);
+  margin-top: 22px;
+}
+.calc-result small {
+  font: 13px/1.6 var(--sans);
+  display: block;
+  margin-top: 10px;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.article {
+  max-width: 760px;
+  margin: auto;
+  padding: 58px 0;
+}
+.article h1 {
+  font-size: clamp(43px, 6vw, 67px);
+  margin-top: 18px;
+}
+.article section {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.article h2 {
+  font-size: 35px;
+  margin-top: 12px;
+}
+.article ul {
+  padding-left: 22px;
+}
+.article li {
+  margin: 14px 0;
+}
+.article .lead {
+  margin-top: 22px;
+}
+.table-wrap {
+  overflow: auto;
+}
+table.story {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table.story th,
+table.story td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.story th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0 20px;
+  }
+  .nav {
+    padding: 18px 0;
+    align-items: flex-start;
+  }
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 180px;
+    font-size: 12px;
+  }
+  .identity {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .identity small {
+    font-size: 8px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 38px 0;
+  }
+  .receipt-wrap {
+    max-width: 470px;
+    width: 100%;
+    margin: auto;
+  }
+  .hero h1 {
+    font-size: clamp(46px, 9vw, 70px);
+  }
+  .meta {
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+  .meta span {
+    display: inline;
+    margin-right: 12px;
+  }
+  .section {
+    padding: 44px 0;
+  }
+  .section-head,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card .num {
+    margin-bottom: 14px;
+  }
+  .section-head {
+    margin-bottom: 24px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .quote {
+    font-size: 28px;
+  }
+  .article {
+    padding-top: 38px;
+  }
+  .receipt {
+    padding: 24px;
+  }
+  .actions .button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+main:focus {
+  outline: 0;
+}
+.welcome-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 60px;
+  padding: 56px 0;
+  align-items: center;
+}
+.welcome-grid h1 {
+  font-size: clamp(46px, 5.7vw, 74px);
+  margin-top: 20px;
+}
+.welcome-grid .fine {
+  margin-top: 20px;
+}
+.welcome-steps {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  font-size: 12px;
+}
+.welcome-steps span {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.welcome-kicker {
+  font: 24px/1.35 var(--serif);
+  margin-top: 16px;
+}
+.receipt-sub {
+  margin-bottom: 18px;
+}
+.spark {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.receipt .stamp {
+  margin: 16px 0 3px;
+}
+.receipt .fine {
+  margin-top: 14px;
+}
+.button.light:hover,
+.quick button:hover,
+.toggle button:hover,
+#picks button:hover {
+  background: #dde5d4;
+}
+.button.red:hover {
+  background: #953121;
+}
+.button:disabled:hover {
+  background: var(--ink);
+}
+.nav-links a[aria-current] {
+  font-weight: bold;
+}
+h2 {
+  margin-top: 13px;
+}
+.article .callout {
+  margin-top: 22px;
+}
+.article table {
+  margin-top: 24px;
+}
+.article h3 {
+  margin-top: 6px;
+}
+.hero {
+  gap: 45px;
+}
+.hero h1 {
+  font-size: clamp(43px, 5.4vw, 72px);
+}
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+#teaserVal,
+#rushVal {
+  float: right;
+  color: var(--red);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--red);
+  cursor: pointer;
+  margin: 4px 0;
+  min-height: 22px;
+}
+.up-arrow,
+.down-arrow {
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+  width: 0.68em;
+  height: 0.68em;
+  color: inherit;
+  vertical-align: baseline;
+}
+.up-arrow:before,
+.down-arrow:before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  width: 68%;
+  height: 68%;
+}
+.up-arrow:after,
+.down-arrow:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 1.5px;
+  width: 130%;
+  transform-origin: 100% 50%;
+  transform: rotate(-45deg);
+  background: currentColor;
+}
+.down-arrow {
+  transform: rotate(135deg);
+}
+.workhead,
+.panelhead,
+.bottom,
+.quantitytop,
+.save,
+.tools,
+.result,
+.dialogtop,
+.history,
+.headrow,
+.tabs,
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+main:focus {
+  outline: none;
+}
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+.workhead {
+  padding: 35px 0 28px;
+  align-items: flex-end;
+}
+.workhead h1 {
+  font-size: clamp(44px, 5vw, 60px);
+  margin: 12px 0 0;
+}
+.workhead .fine {
+  max-width: 260px;
+  text-align: right;
+}
+.tools,
+.tabs {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 16px 0;
+}
+.tools button,
+.link,
+.clear {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font-size: 13px;
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  color: var(--ink);
+}
+.tools button:hover,
+.link:hover {
+  color: var(--red);
+}
+.tools.foottools {
+  padding-top: 16px;
+  margin: 18px 0;
+}
+.red {
+  color: var(--red);
+}
+.button.red {
+  color: white;
+}
+.button.sm {
+  font-size: 13px;
+  padding: 9px 16px;
+  min-height: 41px;
+}
+.wide {
+  width: 100%;
+  margin-top: 20px;
+}
+#start,
+#case,
+#process,
+#live {
+  scroll-margin-top: 12rem;
+}
+.walk {
+  display: grid;
+  grid-template-columns: 222px minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+}
+.route,
+.observation,
+.side {
+  background: var(--sage);
+  border-radius: 7px;
+}
+.route {
+  padding: 22px;
+}
+.route .eyebrow,
+.observation .eyebrow {
+  color: var(--ink);
+  font-size: 10px;
+}
+.route ol {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+.route li button {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  padding: 14px 0;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #cad4c1;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.route li button span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #9ba994;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.route [aria-current] span {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.route [aria-current] div {
+  font-weight: bold;
+}
+small {
+  display: block;
+  color: #5b695b;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.route small {
+  font-size: 11px;
+}
+progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--ink);
+  display: block;
+  margin: 8px 0 14px;
+}
+.panel {
+  background: var(--white);
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.panelhead {
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.panelhead h2 {
+  font-size: 37px;
+  margin-top: 9px;
+}
+.pill {
+  font-size: 12px;
+  padding: 4px 13px;
+  background: #edf0e5;
+  border: 1px solid #cbdbc4;
+  border-radius: 40px;
+}
+.entrybody {
+  padding: 26px 28px 20px;
+}
+.count-grid,
+.pair,
+.health {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.observation {
+  padding: 21px 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.shelf {
+  height: 84px;
+  border-bottom: 5px solid #b8c6ac;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+}
+.shelf i {
+  font: normal bold 11px var(--sans);
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: inset 0 5px #f3dac6;
+  flex: 0 1 62px;
+  height: 56px;
+  position: relative;
+  white-space: nowrap;
+  border-radius: 3px 3px 0 0;
+}
+.casepack i:before,
+.tubpack i:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  top: 0;
+  border-bottom: 1px solid var(--ink);
+}
+.casepack i:after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  width: 14px;
+  border-bottom: 3px double var(--red);
+}
+.bagpack i {
+  height: 70px;
+  background: #fdf6e5;
+  border-radius: 9px 9px 2px 2px;
+  box-shadow: inset 0 6px #eee3c5;
+}
+.bagpack i:after {
+  content: "";
+  position: absolute;
+  bottom: 12px;
+  border-bottom: 4px solid var(--ink);
+  width: 65%;
+}
+.tubpack i {
+  background: var(--white);
+  box-shadow: inset 0 6px var(--red);
+  border-radius: 3px 3px 9px 9px;
+  height: 51px;
+}
+.observation p,
+.book,
+.side p,
+.headrow p,
+dialog p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.book {
+  width: 100%;
+  border-top: 1px solid #c6d1bd;
+  margin-top: 14px;
+  padding-top: 12px;
+  font-size: 12px;
+}
+.book strong {
+  font: 24px var(--serif);
+  display: block;
+  line-height: 1.22;
+  margin: 3px 0;
+}
+.quantitytop {
+  font-size: 14px;
+  font-weight: bold;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 8px;
+}
+.switch {
+  display: flex;
+}
+.switch button,
+.adjust button {
+  background: none;
+  color: var(--ink);
+  border: 1px solid #aebeac;
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.switch button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.switch button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.switch [aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+input:not([type="radio"], [type="checkbox"], [type="file"]),
+select,
+textarea {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #aebeac;
+  border-radius: 5px;
+  padding: 10px;
+  min-height: 42px;
+  width: 100%;
+  max-width: 100%;
+  font-family: var(--sans);
+}
+input[aria-invalid="true"] {
+  border-color: var(--red) !important;
+}
+#guideQty {
+  font: 31px var(--serif);
+  padding: 12px;
+  line-height: 1.2;
+}
+#guideQty::placeholder {
+  font-size: 22px;
+  color: #777e73;
+}
+.adjust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 7px;
+}
+.adjust button {
+  border-radius: 4px;
+  font-size: 15px;
+}
+.adjust button:hover {
+  background: var(--sage);
+}
+#guideConversion {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.note {
+  margin: 14px 0 4px;
+  display: block;
+}
+#note {
+  font-size: 14px;
+}
+.save {
+  margin-top: 14px;
+  justify-content: flex-start;
+  gap: 16px;
+}
+.save .button {
+  flex: 1;
+}
+.feedback {
+  background: #f2f4eb;
+  border-radius: 4px;
+  padding: 12px 15px;
+  font-size: 14px;
+  margin-top: 18px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.bottom {
+  margin-top: 18px;
+}
+.bottom div {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pair {
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  align-items: start;
+}
+.pad,
+.side {
+  padding: 29px;
+}
+.side h2 {
+  font-size: 40px;
+}
+.side .link {
+  margin-top: 14px;
+}
+.side .receipt-rule {
+  margin-top: 22px;
+  padding-top: 20px;
+}
+.side .fine {
+  font-size: 13px;
+}
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  margin: 18px 0;
+}
+.metrics span {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: #536350;
+}
+.metrics b {
+  font: 34px/1.1 var(--serif);
+  color: var(--ink);
+}
+.result,
+.compareRow,
+.history {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.result h3 {
+  margin-bottom: 3px;
+}
+.result small {
+  margin-bottom: 5px;
+}
+.result div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.result div:last-child {
+  text-align: right;
+  flex-shrink: 0;
+}
+.result strong {
+  font: 23px var(--serif);
+}
+.result span {
+  font-size: 14px;
+}
+.result p {
+  margin: 6px 0 0;
+}
+.actions {
+  margin-top: 22px;
+}
+.tabs {
+  margin-top: 0;
+  border-bottom: 1px solid var(--line);
+  gap: 26px;
+}
+.tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 10px 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: bold;
+}
+.tabs [aria-pressed="true"] {
+  color: var(--red);
+  border-color: currentColor;
+}
+.headrow {
+  margin: 22px 0 16px;
+}
+.headrow h2 {
+  font-size: 34px;
+  margin: 0;
+}
+.headrow .fine {
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.headrow label {
+  flex-shrink: 0;
+}
+.headrow select {
+  display: block;
+  margin-top: 5px;
+}
+#recoBody .metrics {
+  margin-top: 0;
+}
+.compareRow {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.compareRow .link {
+  justify-self: end;
+  grid-column: 5;
+}
+.rowNotes {
+  grid-column: 1/-1;
+  color: #526350;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.rowNotes:empty {
+  display: none;
+}
+.health {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+.health h3 {
+  margin: 10px 0;
+}
+.big {
+  font: 35px var(--serif);
+  letter-spacing: -0.04em;
+  margin-bottom: 18px;
+}
+.health .receipt-line {
+  border-bottom: 1px solid var(--line);
+}
+.track {
+  gap: 6px;
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+.track div {
+  flex: 1;
+  border-top: 3px solid #d5ddce;
+  color: #657060;
+  font-size: 12px;
+  padding-top: 6px;
+  white-space: nowrap;
+}
+.track .current {
+  font-weight: bold;
+  border-color: var(--red);
+  color: var(--red);
+}
+.track .past {
+  border-color: var(--ink);
+}
+#received,
+#rate {
+  margin-top: 8px;
+}
+dialog {
+  width: min(490px, 94%);
+  max-height: 92dvh;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 26px;
+}
+dialog h2 {
+  font-size: 36px;
+  margin: 6px 0 20px;
+}
+dialog::backdrop {
+  background: #182d22a8;
+}
+.clear {
+  font-size: 27px;
+  text-decoration: none;
+  line-height: 1;
+  padding: 4px 10px;
+}
+fieldset {
+  margin: 14px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+legend {
+  font-weight: bold;
+  font-size: 14px;
+  padding-right: 10px;
+}
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+.choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+dialog textarea {
+  margin-top: 12px;
+  resize: vertical;
+}
+dialog .history {
+  margin-top: 14px;
+  font-size: 14px;
+}
+#toast:not(:empty) {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  background: var(--ink);
+  border-radius: 5px;
+  color: white;
+  padding: 14px 20px;
+  font-size: 14px;
+  pointer-events: none;
+}
+@media (max-width: 1000px) {
+  .walk {
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 15px;
+  }
+  .route,
+  .side,
+  .pad,
+  .entrybody {
+    padding: 18px;
+  }
+  .observation {
+    padding: 16px 14px;
+  }
+  .count-grid,
+  .pair {
+    gap: 14px;
+  }
+  .workhead .fine {
+    max-width: 210px;
+  }
+  .quantitytop {
+    font-size: 13px;
+  }
+  .health .pad {
+    padding: 16px;
+  }
+}
+@media (max-width: 840px) {
+  .walk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .route {
+    padding: 12px 16px;
+  }
+  .route ol {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin: 4px 0;
+  }
+  .route li {
+    flex: 1;
+  }
+  .route li button {
+    padding: 7px 0;
+    border: none;
+    font-size: 13px;
+  }
+  .route .fine,
+  .route progress,
+  .route .eyebrow {
+    display: none;
+  }
+  .route .link {
+    font-size: 12px;
+  }
+  .health {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .shell {
+    padding: 0 16px;
+  }
+  .nav {
+    align-items: center;
+    gap: 10px;
+  }
+  .identity {
+    font-size: 15px;
+  }
+  .identity small {
+    display: none;
+  }
+  .nav-links {
+    max-width: none;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .nav-links a {
+    white-space: nowrap;
+  }
+  .nav-links a:last-child {
+    display: none;
+  }
+  .welcome-grid,
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 32px 0;
+  }
+  .welcome-grid h1 {
+    font-size: clamp(49px, 11vw, 68px);
+    margin-top: 14px;
+  }
+  .welcome-grid .actions,
+  .hero .actions {
+    margin-top: 18px;
+    gap: 8px;
+  }
+  .actions .button {
+    font-size: 13px;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .welcome-steps {
+    gap: 8px;
+    font-size: 10px;
+    justify-content: space-between;
+  }
+  .welcome-kicker {
+    font-size: 22px;
+  }
+  .tools {
+    gap: 6px 16px;
+  }
+  .tools button {
+    font-size: 12px;
+  }
+  .workhead {
+    padding: 22px 0 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .workhead h1 {
+    font-size: 36px;
+    margin: 8px 0 0;
+  }
+  .workhead .fine {
+    display: none;
+  }
+  .workhead .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.115em;
+  }
+  .route ol {
+    margin: 0;
+  }
+  .route li button {
+    display: block;
+    font-size: 11px;
+    padding: 2px 0;
+  }
+  .route li button span {
+    width: 23px;
+    height: 23px;
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+  .route small {
+    font-size: 10px;
+  }
+  .route .link {
+    margin-top: 3px;
+  }
+  .panelhead {
+    padding: 16px;
+    gap: 4px;
+  }
+  .panelhead h2 {
+    font-size: 30px;
+  }
+  .panelhead .eyebrow {
+    font-size: 9px;
+  }
+  .panelhead .pill {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .count-grid {
+    grid-template-columns: 1fr;
+  }
+  .shelf {
+    height: 50px;
+    width: 100px;
+    flex-shrink: 0;
+    gap: 4px;
+    margin-top: 0;
+    border-width: 3px;
+  }
+  .shelf i {
+    height: 41px;
+    font-size: 9px;
+    min-width: 0;
+  }
+  .shelf i:after {
+    display: none;
+  }
+  .observation {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  .observation .eyebrow {
+    display: none;
+  }
+  .observation p {
+    font-size: 12px;
+    margin: 0;
+  }
+  .book {
+    font-size: 11px;
+    padding-top: 6px;
+    grid-column: 1/-1;
+    margin-top: 0;
+  }
+  .book strong {
+    display: inline;
+    font: 600 13px var(--sans);
+    padding-left: 8px;
+  }
+  .observation .link {
+    font-size: 11px;
+    padding: 2px 0;
+    grid-column: 1/-1;
+    text-align: left;
+  }
+  .entrybody {
+    padding: 15px;
+  }
+  .feedback {
+    margin-top: 12px;
+    padding: 10px;
+    font-size: 13px;
+  }
+  #guideQty {
+    font-size: 26px;
+    padding: 9px 12px;
+  }
+  #note {
+    font-size: 16px;
+  }
+  .bottom {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .bottom .button {
+    width: 100%;
+  }
+  .metrics {
+    gap: 14px 20px;
+  }
+  .metrics b {
+    font-size: 28px;
+  }
+  .result h3 {
+    font-size: 22px;
+  }
+  .result strong {
+    font-size: 18px;
+  }
+  .result span {
+    font-size: 12px;
+  }
+  .side h2 {
+    font-size: 35px;
+  }
+  .tabs {
+    gap: 8px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .tabs button {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .headrow {
+    flex-wrap: wrap;
+  }
+  .compareRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: 14px;
+  }
+  .compareRow div:first-child {
+    grid-column: 1/3;
+  }
+  .compareRow .link {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .compareRow small,
+  .rowNotes {
+    font-size: 11px;
+  }
+  .article table.story th,
+  .article table.story td {
+    font-size: 12px;
+    padding: 9px 4px;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .history {
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  body.count-live .shell,
+  .nav,
+  .actions,
+  .footer,
+  .tools,
+  dialog,
+  #toast {
+    display: none !important;
+  }
+  body.count-live #paper[hidden] {
+    display: block !important;
+  }
+  #paper section {
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  #paper p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+}
+.wide + .wide {
+  margin-top: 10px;
+}
+@media (max-width: 760px) {
+  .shelf.bagpack i {
+    font-size: 0;
+  }
+  .shelf.bagpack i:before {
+    content: "25";
+    font: 600 10px var(--sans);
+    color: var(--ink);
+  }
+  .shelf.bagpack i:after {
+    display: block;
+    bottom: 7px;
+    border-width: 2px;
+  }
+  #recoBody .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #recoBody .metrics b {
+    font-size: 25px;
+  }
+  #guideForm .switch button,
+  .adjust button {
+    min-height: 38px;
+  }
+}
+@media (max-width: 760px) {
+  .nav-links a:last-child {
+    display: inline;
+  }
+  .nav-links {
+    gap: 9px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .nav {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 0;
+  }
+  .nav-links {
+    justify-content: space-between;
+    width: 100%;
+    font-size: 12px;
+  }
+  .nav-links a {
+    padding: 4px 0;
+  }
+}
+
+#setup.text-link {
+  background: none;
+  border: none;
+  color: var(--ink);
+  font-size: 13px;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#sampleNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 10px 0 0;
+  padding: 8px 15px;
+  background: var(--sage);
+  color: var(--ink);
+  font-size: 13px;
+}
+#sampleNotice button {
+  color: var(--ink);
+  font-weight: 600;
+}
+#case .hero h1 {
+  text-wrap: balance;
+}
+@media (max-width: 500px) {
+  #sampleNotice {
+    font-size: 12px;
+  }
+  #sampleNotice button {
+    font-size: 12px;
+  }
+}
+
+.hero .lead {
+  max-width: 53ch;
+}
+.hero h1 {
+  text-wrap: balance;
+}
+.eyebrow {
+  overflow-wrap: anywhere;
+}
+.footer {
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+@media (max-width: 390px) {
+  .hero h1 {
+    font-size: clamp(34px, 10vw, 42px);
+  }
+}
+@media print {
+  .nav,
+  .footer,
+  .actions,
+  .nav-links {
+    display: none !important;
+  }
+  .hero,
+  .card,
+  .callout {
+    break-inside: avoid;
+  }
+  .hero {
+    padding: 12px 0;
+  }
+  .article h1 {
+    font-size: 42px;
+  }
+}
+
+#guideSummary .workhead {
+  padding: 23px 0;
+}
+#guideSummary .workhead h1 {
+  font-size: clamp(34px, 4.25vw, 51px);
+  letter-spacing: -0.045em;
+}
+#guideSummary .workhead .button {
+  flex-shrink: 0;
+}
+#guideSummary .insight {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+#guideSummary .metrics {
+  margin: 10px 0 17px;
+}
+@media (max-width: 760px) {
+  #guideSummary .workhead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  #guideSummary .workhead h1 {
+    font-size: clamp(30px, 7vw, 40px);
+  }
+  #guideSummary .workhead .button {
+    width: 100%;
+  }
+}
+
+.backOverview {font-weight:700}
+@media(max-width:760px) {
+ .nav-links a[href="#process"]{display:none}
+ .nav-links{max-width:none;flex-wrap:wrap}
+ .nav-links a:last-child{display:inline}
+ .nav{flex-wrap:wrap}
+}
+@media(max-width:540px){
+ .nav-links{flex:1 0 100%;justify-content:space-between;gap:4px 8px}
+ .nav-links a[href="#process"]{display:inline}
+ .nav-links a{font-size:12px}
+}</style>
+</head>
+<body data-home="case">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="nav">
+<a class="identity" href="#case">Olivia N. Wright<small>Operations × design × technology</small></a>
+<nav class="nav-links" aria-label="Main navigation"><a href="../index.html" class="backOverview">Both cases</a><a href="#case">Case study</a><a href="#process">The process</a><a href="#start" id="demoLink">Try the demo <i class=up-arrow aria-hidden=true></i></a></nav>
+</header>
+<main tabindex="-1" id="main">
+<noscript>Enable JavaScript to run this offline demonstration.</noscript>
+<div id="case" hidden><section class="hero">
+  <div>
+    <div class="eyebrow">Before the First Order / Case study 01</div>
+    <h1>12 kg on file.<br><em>4 kg on the shelf.</em></h1>
+    <p class="lead">I shadowed a manufacturing inventory count and saw how easily a discrepancy could lose its location. I built a counting tool that keeps the quantity, shelf and observation together for the next shift.</p>
+    <div class="actions">
+      <button class="button red" data-sample-brief>See sample results <span aria-hidden="true"><i class=up-arrow aria-hidden=true></i></span></button>
+      <a class="button light" href="#start">Try the opening count</a>
+    </div>
+    <p class="fine">Inventory reconciliation · Fictional kitchen data · Works offline</p>
+  </div>
+  <div class="receipt-wrap">
+    <div class="receipt">
+      <div class="receipt-name">Last Slice</div>
+      <div class="receipt-sub">PIZZERIA / BEFORE THE FIRST ORDER</div>
+      <div class="receipt-rule receipt-line"><span>Opening check</span><span>01 / WALK-IN</span></div>
+      <div class="receipt-line"><span>Mozzarella on record</span><b>12 kg</b></div>
+      <div class="receipt-line"><span>Mozzarella on the shelf</span><b>4 kg</b></div>
+      <div class="receipt-rule">
+        <div class="receipt-total"><span>The gap</span><strong>−8 kg</strong></div>
+        <p class="fine">The kitchen expects to use 6 kg today. Only 4 kg are on the shelf.</p>
+      </div>
+      <div class="stamp">COUNT FIRST. PLAN SECOND.</div>
+      <p class="fine">Illustrative scenario · All demo data is synthetic</p>
+    </div>
+  </div>
+</section>
+<div class="checker" aria-hidden="true"></div>
+<div class="meta">
+  <div><span>My role</span><strong>Floor observation · design · development</strong></div>
+  <div><span>The workflow</span><strong>Count → reconcile → plan</strong></div>
+  <div><span>The setting</span><strong>Three kitchen stops · One opening shift</strong></div>
+</div>
+<section class="section">
+  <div class="section-head">
+    <div><div class="eyebrow">01 / The problem</div><h2>Where did the<br>difference come from?</h2></div>
+    <p class="lead">While shadowing a daily inventory count, I watched someone tally stock on paper, then enter totals in a spreadsheet. When the numbers disagreed, we still had to figure out where to look.</p>
+  </div>
+  <div class="cards">
+    <article class="card"><span class="num">01 — WALK-IN COOLER</span><h3>Eight kilos below the record.</h3><p>The record shows six cases of mozzarella. The opener finds two. Saving the shelf location gives the next shift a place to start investigating.</p></article>
+    <article class="card"><span class="num">02 — DRY STORAGE</span><h3>Four bags verified.</h3><p>The flour matches the record at 100 kg. That confirmation matters. Anyone reviewing the count can see that someone checked the shelf.</p></article>
+    <article class="card"><span class="num">03 — PREP STATION</span><h3>Three tubs found.</h3><p>The system shows no sauce here. The opener finds 9 kg. The team can now check whether someone moved the tubs without recording the transfer.</p></article>
+  </div>
+</section>
+<section class="section">
+  <p class="quote">“The kitchen has 1 kg more than the records show.<br>We’re still 2 kg short of mozzarella for today.”<small>Why I kept each discrepancy visible</small></p>
+</section>
+<section class="section">
+  <div class="section-head">
+    <div><div class="eyebrow">02 / The design</div><h2>What did we<br>actually check?</h2></div>
+    <p class="lead">I built the workflow around the person walking the floor. They can check one area, return to a draft or finish a full count for the planner.</p>
+  </div>
+  <div class="cards">
+    <article class="card"><span class="num">01 — CHOOSE</span><h3>Set the route.</h3><p>Choose the whole kitchen or just the stops you need. Check against the system or count blind to record an independent observation.</p></article>
+    <article class="card"><span class="num">02 — RECORD</span><h3>Keep the evidence.</h3><p>Enter containers or kilograms. Record an empty shelf as zero. Leave an unchecked stop open. Add a note while the details are fresh.</p></article>
+    <article class="card"><span class="num">03 — HAND OFF</span><h3>Know what’s ready.</h3><p>A spot check can explain a local discrepancy. A complete kitchen count unlocks the inventory review and the CSV for <em>Before the Dinner Rush</em>.</p></article>
+  </div>
+  <div class="actions">
+    <a class="button" href="#start">Take the kitchen walk <i class=up-arrow aria-hidden=true></i></a>
+    <a class="button light" href="#process">Read the design decisions</a>
+  </div>
+</section>
+<section class="section">
+  <div class="split">
+    <div>
+      <div class="eyebrow">03 / Measuring impact</div>
+      <h2>What changes<br>for the next shift?</h2>
+      <p class="lead">The planner gets a verified starting quantity for each ingredient. The person investigating a discrepancy gets the location, the observation and, when available, the original system balance.</p>
+      <p>The original daily count took roughly two hours. I’d time comparable routes and track how often someone has to walk back out to resolve a discrepancy.</p>
+      <p class="fine">I haven’t measured the time saved yet. The calculator illustrates what different results would mean.</p>
+    </div>
+    <div class="callout">
+      <div class="eyebrow">Try the time-savings math</div>
+      <h3>What could a faster count save?</h3>
+      <p>Enter two count times to compare a hypothetical year of work.</p>
+      <div class="calc-inputs">
+        <div><label class="calc-label" for="before">Before · minutes / count</label><input class="calc-input" id="before" type="number" min="1" max="1440" value="120"></div>
+        <div><label class="calc-label" for="after">After · minutes / count</label><input class="calc-input" id="after" type="number" min="1" max="1440" value="60"></div>
+      </div>
+      <div id="savings" class="calc-result" aria-live="polite"></div>
+      <p class="fine">Assumes five counts a week for 48 weeks.<br>Annual hours saved = (before − after) × 240 ÷ 60.</p>
+    </div>
+  </div>
+</section></div>
+<article class="article" id="process" hidden><div class="eyebrow">Behind the project / Last Slice 01</div>
+<h1>What can a planner<br><em>trust about a count?</em></h1>
+<p class="lead">I was the planner waiting for the number. Following the person who collected it changed what I wanted the tool to capture.</p>
+<div class="actions"><a class="button red" href="#start">Try the opening count <i class=up-arrow aria-hidden=true></i></a><a class="button light" href="#case">Read the case study</a></div>
+<section>
+  <div class="eyebrow">01 / Observation</div>
+  <h2>Follow the person doing the work.</h2>
+  <p>On the manufacturing floor, the counter moved between racks, machines and staging areas. They estimated partial containers, recorded quantities on paper and transferred the totals to a spreadsheet. Stock could move again before the walk was over.</p>
+  <p>In one audit, the system showed material at a staging location that was empty. That was enough to investigate a possible missed move. We still needed to check where the material had gone before deciding whether production was at risk.</p>
+</section>
+<section>
+  <div class="eyebrow">02 / Design decisions</div>
+  <h2>Make each observation count.</h2>
+  <p>I translated that floor walk into a fictional pizzeria. I chose three stops so a visitor could experience a shortage against the record, a match and stock the system missed.</p>
+  <div class="table-wrap">
+    <table class="story">
+      <thead><tr><th scope="col">Question on the floor</th><th scope="col">How I handled it</th></tr></thead>
+      <tbody>
+        <tr><td>What am I responsible for?</td><td>Choose the whole kitchen or selected stops. A printable sheet follows the route.</td></tr>
+        <tr><td>Should I see the expected quantity?</td><td>A guided count shows what the system expects. A blind count records observations independently and leaves the system comparison unavailable.</td></tr>
+        <tr><td>How much is in a partial case?</td><td>Record the quantity in containers or kilograms. A half case of mozzarella weighs 1 kg at the sample standard of 2 kg per case.</td></tr>
+        <tr><td>Was the shelf empty?</td><td>Zero means someone checked. A blank leaves the stop unfinished.</td></tr>
+        <tr><td>What if I get interrupted?</td><td>Resume the draft, revisit a stop and edit its entry. A correction replaces the earlier quantity so it only counts once.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <div class="eyebrow">03 / Reconciliation</div>
+  <h2>Keep the location with the number.</h2>
+  <p>In the guided example, the walk-in cooler holds 4 kg of mozzarella against 12 kg on record. The difference is −8 kg. At the prep station, 9 kg of sauce appears against a recorded zero.</p>
+  <p>Those differences nearly cancel in a total. I kept them separate so the next shift can investigate both. A location and a short note can tell someone where to start looking.</p>
+</section>
+<section>
+  <div class="eyebrow">04 / Planning handoff</div>
+  <h2>Can we use this count for dinner?</h2>
+  <p>A cooler check answers a question about the cooler. I made the full opening export available only after the team checks every required stop in the kitchen.</p>
+  <p>The inventory review lets the planner adjust daily demand. At 6 kg per day, the 4 kg of mozzarella covers about two thirds of a day. A delivery at the back door and a confirmed receipt are separate events. Neither changes what the opener saw earlier.</p>
+  <p>The opening CSV carries those observations into <em>Before the Dinner Rush</em>. The second case adds service times and scheduled deliveries to answer a different question. When will the kitchen run out?</p>
+</section>
+<section>
+  <div class="eyebrow">05 / Validation</div>
+  <h2>How I’d measure the change.</h2>
+  <p>The original daily process took roughly two hours. I’d compare the same routes under similar conditions and time the walk, data entry and follow-up separately. I’d also track which discrepancies get resolved and which return at the same locations.</p>
+  <p>I designed the workflow, set the counting rules and defined the checks. I used AI to help develop the interface and test the calculations.</p>
+  <p class="fine">The operating problem comes from manufacturing. All pizzeria data is fictional. Demo completion time does not measure real-world savings.</p>
+  <div class="actions"><a class="button red" href="#start">Try the opening count <i class=up-arrow aria-hidden=true></i></a><a class="button light" href="#case">Back to the case study</a></div>
+</section></article>
+<div id="start" hidden>
+<section class="welcome-grid">
+<div>
+<div class="eyebrow">Last Slice Pizzeria / Case study 01</div>
+<h1>Before the<br><em>first order.</em></h1>
+<p class="welcome-kicker">Can the next shift trust the count?</p>
+<p class="lead">Check three shelves for the opening shift, or jump to the sample results to see how two discrepancies can hide in one total.</p>
+<p id="legacyGuide" class="fine" hidden></p>
+<p id="setupHint">Check three stops and give the next shift a count they can plan from.</p>
+<div class="actions"><button class="button red" id="guideStart">Start the opening count <span aria-hidden="true"><i class=up-arrow aria-hidden=true></i></span></button><button class="button light" data-sample-brief>See sample results</button></div>
+<button class="text-link" id="setup">Count settings</button>
+<div class="welcome-steps"><span>01 · Count the shelf</span><span>02 · Review the gaps</span><span>03 · Plan the shift</span></div>
+<p class="fine">About 2 minutes · Fictional data · Your draft stays in this browser</p>
+<div class="tools"><button data-act="tour">Quick tour</button><button data-act="history">Saved counts</button><button data-act="restore">Restore backup</button><button data-act="restart" id="newWelcome" hidden>New count</button></div>
+</div>
+<div class="receipt-wrap"><div class="receipt">
+<div class="receipt-name">Last Slice</div><div class="receipt-sub">PIZZERIA / OPENING CHECK</div>
+<div id="receiptBody"></div>
+<div class="receipt-rule"><h3>What’s actually here?</h3><p class="fine">Use the sample observations or enter your own quantities. A checked, empty shelf counts as a result.</p></div>
+<div class="stamp" id="stamp">FULL KITCHEN / ASSISTED</div>
+<p class="fine">Only a complete kitchen count can start the dinner forecast.</p>
+</div></div>
+</section><div class="checker"></div>
+</div>
+<div id="live" hidden></div>
+<div id="saveNotice" class="feedback" role="alert" hidden>Local saving is unavailable. Download a backup before closing this tab.</div>
+</main>
+<footer class="footer"><a class="seriesLink" href="../index.html">Last Slice Pizzeria <i class=up-arrow aria-hidden=true></i></a><span>Olivia N. Wright · AI-assisted development · v2.1.0</span><span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio <i class=up-arrow aria-hidden=true></i></a></span></footer>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dialogtop"><div class="eyebrow">Last Slice / Opening shift</div><button class="clear" id="close" aria-label="Close">×</button></div><h2 id="modalTitle"></h2><div id="modalContent"></div></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+<div id="paper" hidden></div>
+<script>/* Last Slice / public, synthetic inventory model. No external services. */
+const Audit = (() => {
+  "use strict";
+  const stops = [
+    {
+      name: "Mozzarella",
+      place: "Walk-in cooler",
+      bin: "Shelf A",
+      unit: "case",
+      plural: "cases",
+      pack: 2,
+      book: 6,
+      seen: 2,
+      demand: 6,
+      limit: 8,
+    },
+    {
+      name: "Flour",
+      place: "Dry storage",
+      bin: "Shelf B",
+      unit: "bag",
+      plural: "bags",
+      pack: 25,
+      book: 4,
+      seen: 4,
+      demand: 25,
+      limit: 6,
+    },
+    {
+      name: "Tomato sauce",
+      place: "Prep station",
+      bin: "Counter",
+      unit: "tub",
+      plural: "tubs",
+      pack: 3,
+      book: 0,
+      seen: 3,
+      demand: 3,
+      limit: 4,
+    },
+  ];
+  const places = stops.map((s) => s.place + " / " + s.bin);
+  const shipping = ["In transit", "At the door", "Unloading", "Received"];
+  const number = (n) => Math.round(n * 100) / 100;
+  const str = (n) => String(number(n));
+  const valid = (n) => Number.isFinite(n) && n >= 0 && n <= 999 && Math.abs(n - number(n)) < 1e-9;
+  const two = (n) => String(n).padStart(2, "0");
+  const date = (d) => d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+  const formatTime = (iso) =>
+    new Date(iso).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+  const where = (i) => places[i];
+  const validTime = (s) =>
+    typeof s === "string" &&
+    /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(s) &&
+    Number.isFinite(Date.parse(s)) &&
+    new Date(s).toISOString() === s;
+  const id = () => "LS-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+  function create(mode = "Assisted", scope = [0, 1, 2]) {
+    const d = new Date();
+    return {
+      version: 2,
+      id: id(),
+      date: date(d),
+      started: d.toISOString(),
+      startTime: formatTime(d),
+      mode,
+      scope: scope.slice(),
+      at: scope[0],
+      data: [null, null, null],
+      pending: [null, null, null],
+      demand: stops.map((s) => s.demand),
+      dock: { step: 0, qty: 4 },
+      tolerance: 0,
+    };
+  }
+  const parseQty = (s) =>
+    typeof s === "string" && /^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(s.trim()) && valid(+s) ? +s : null;
+  function check(a) {
+    const bad = () => {
+      throw Error("This isn’t a valid Last Slice v2 backup. Your current count is unchanged.");
+    };
+    const triple = (t) => Array.isArray(t) && t.length === 3;
+    if (
+      !a ||
+      a.version !== 2 ||
+      typeof a.id !== "string" ||
+      !/^LS-[a-z0-9-]{4,55}$/i.test(a.id) ||
+      !validTime(a.started) ||
+      typeof a.startTime !== "string" ||
+      !/^(?:0[1-9]|1[0-2]):[0-5]\d [AP]M$/.test(a.startTime) ||
+      typeof a.date !== "string" ||
+      !/^\d{4}-\d\d-\d\d$/.test(a.date) ||
+      !Number.isFinite(Date.parse(a.date)) ||
+      new Date(a.date).toISOString().slice(0, 10) !== a.date ||
+      !["Blind", "Assisted"].includes(a.mode) ||
+      !Array.isArray(a.scope) ||
+      a.scope.length < 1 ||
+      a.scope.some((n, i) => ![0, 1, 2].includes(n) || (i && n <= a.scope[i - 1])) ||
+      !a.scope.includes(a.at) ||
+      !triple(a.data) ||
+      !triple(a.pending) ||
+      !triple(a.demand) ||
+      !a.demand.every(valid) ||
+      !a.dock ||
+      ![0, 1, 2, 3].includes(a.dock.step) ||
+      (a.dock.pending !== undefined &&
+        (a.dock.step !== 2 || typeof a.dock.pending !== "string" || a.dock.pending.length > 60)) ||
+      !valid(a.dock.qty) ||
+      (a.dock.step === 3 && a.dock.qty <= 0) ||
+      ![0, 0.25, 0.5, 1].includes(a.tolerance)
+    )
+      bad();
+    for (let i = 0; i < 3; i++) {
+      const r = a.data[i],
+        p = a.pending[i];
+      if (!a.scope.includes(i) && (r !== null || p !== null)) bad();
+      for (const obj of [r, p])
+        if (
+          obj !== null &&
+          (!obj ||
+            !["kg", "containers"].includes(obj.unit) ||
+            typeof obj.note !== "string" ||
+            obj.note.length > 160)
+        )
+          bad();
+      if (r !== null && (!valid(r.qty) || !validTime(r.time) || !Number.isInteger(r.rev) || r.rev < 1))
+        bad();
+      if (p !== null && (typeof p.raw !== "string" || p.raw.length > 60)) bad();
+    }
+    return a;
+  }
+  const checked = (a, i) => a.scope.includes(i) && a.data[i] !== null && !a.pending[i];
+  const done = (a) => a.scope.filter((i) => checked(a, i)).length;
+  const complete = (a) => done(a) === a.scope.length;
+  const ready = (a) => a.scope.length === stops.length && complete(a);
+  const next = (a, i) =>
+    [...a.scope.filter((j) => j > i), ...a.scope.filter((j) => j < i)].find((j) => !checked(a, j));
+  function save(a, i, raw, unit, note) {
+    const qty = parseQty(raw);
+    if (qty === null || !a.scope.includes(i) || !["containers", "kg"].includes(unit))
+      throw Error("Enter a quantity from 0 to 999, with up to two decimal places.");
+    const clean = note.trim().slice(0, 160),
+      old = a.data[i];
+    if (!old || old.unit !== unit || old.qty !== qty || old.note !== clean)
+      a.data[i] = { qty, unit, note: clean, time: new Date().toISOString(), rev: (old?.rev ?? 0) + 1 };
+    a.pending[i] = null;
+    return row(a, i);
+  }
+  function row(a, i) {
+    const s = stops[i],
+      r = a.data[i],
+      ok = checked(a, i),
+      sys = a.mode === "Blind" ? null : s.pack * s.book;
+    const kg = ok ? number(r.qty * (r.unit === "kg" ? 1 : s.pack)) : null,
+      diff = ok && sys !== null ? number(kg - sys) : null;
+    const units = ok ? kg / s.pack : null;
+    const status = !ok
+      ? "PENDING"
+      : sys === null
+        ? kg
+          ? "COUNTED"
+          : "EMPTY"
+        : diff === 0
+          ? "MATCH"
+          : kg === 0
+            ? "MISSING"
+            : sys === 0
+              ? "ADDED"
+              : "DISCREPANCY";
+    return {
+      i,
+      s,
+      r,
+      ok,
+      sys,
+      kg,
+      diff,
+      units,
+      status,
+      over: ok && units > s.limit,
+      within: diff === null ? null : Math.abs(diff) <= a.tolerance * s.pack + 1e-8,
+    };
+  }
+  function health(a) {
+    if (!ready(a)) return [];
+    return stops
+      .map((s, i) => {
+        const x = row(a, i),
+          rate = a.demand[i],
+          dos = rate ? x.kg / rate : null;
+        const risk =
+          dos === null
+            ? "No demand"
+            : dos < 1
+              ? "Critical"
+              : dos < 1.5
+                ? "Expedite"
+                : dos < 3
+                  ? "Watch"
+                  : "Covered";
+        return { ...x, rate, dos, risk, gap: Math.max(0, number(rate - x.kg)) };
+      })
+      .sort((a, b) => (a.dos ?? Infinity) - (b.dos ?? Infinity) || a.i - b.i);
+  }
+  function movement(a) {
+    const d = a.dock,
+      received = d.step === 3 ? number(d.qty * 2) : 0;
+    return {
+      received,
+      inbound: d.step === 0 ? 8 : 0,
+      outside: [1, 2].includes(d.step) ? 8 : 0,
+      stock: checked(a, 0) ? number(row(a, 0).kg + received) : null,
+    };
+  }
+  function setDock(a, step, qty = a.dock.qty) {
+    if (
+      !ready(a) ||
+      ![0, 1, 2, 3].includes(step) ||
+      !valid(qty) ||
+      (step === 3 && (!qty || a.dock.step !== 2))
+    )
+      return false;
+    a.dock = { step, qty };
+    return true;
+  }
+  const header =
+    "Date,Counter,Family,Mode,Start_Time,Count_Time,Location_Type,Where,BOL,Ingredient,System_Units,SYS_kg,Counted_Units,Counted_kg,Variance_Units,Variance_kg,Status,Extra_Flag,Note,Age_Days,Audit_ID,Audit_Scope,Audit_Status,Snapshot_Type,Stops_Expected,Stops_Checked,Schema_Version,Daily_Demand_kg".split(
+      ",",
+    );
+  const csv = (rows) =>
+    rows
+      .map((r) => r.map((v) => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(","))
+      .join("\r\n");
+  function exportCount(a, opening = true) {
+    check(a);
+    if (opening && !ready(a)) throw Error("A forecast requires all three verified stops.");
+    const records = a.scope.map((i) => {
+      const { s, sys, kg, units, diff, r, status, ok } = row(a, i);
+      const exact = ok && Math.abs(number(units) - units) < 1e-8,
+        blind = sys === null;
+      const note = ok ? r.note.trim() : "";
+      return [
+        a.date,
+        "Demo visitor",
+        "Kitchen ingredients",
+        a.mode,
+        a.startTime,
+        ok ? formatTime(r.time) : "",
+        "Station",
+        where(i),
+        "",
+        s.name,
+        blind ? null : s.book,
+        sys,
+        exact ? number(units) : null,
+        kg,
+        exact && !blind ? number(units - s.book) : null,
+        diff,
+        status,
+        "",
+        /^[=+@-]/.test(note) ? "'" + note : note,
+        "",
+        a.id,
+        a.scope.length === 3 ? "FULL" : "AREA",
+        complete(a) ? "COMPLETE" : "IN_PROGRESS",
+        opening ? "OPENING" : "REVIEW",
+        a.scope.length,
+        done(a),
+        "2",
+        a.demand[i],
+      ];
+    });
+    return csv([header, ...records]);
+  }
+  return {
+    stops,
+    shipping,
+    where,
+    create,
+    check,
+    checked,
+    done,
+    complete,
+    ready,
+    next,
+    row,
+    save,
+    health,
+    exportCount,
+    parseQty,
+    formatTime,
+    number,
+    str,
+    date,
+    movement,
+    setDock,
+    csv,
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Audit;</script>
+<script>(() => {
+  "use strict";
+  const {
+    stops,
+    shipping,
+    where,
+    create,
+    check,
+    checked,
+    done,
+    complete,
+    ready,
+    next,
+    row,
+    save,
+    health,
+    exportCount,
+    parseQty,
+    formatTime,
+    number,
+    str,
+    date,
+    movement,
+    setDock,
+    csv,
+  } = Audit;
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) =>
+    String(v ?? "").replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  const kg = (n) => (n === null ? "—" : str(n) + " kg"),
+    sign = (n) => (n === null ? "—" : (n > 0 ? "+" : "") + kg(n));
+  const yn = (test, yes = "disabled") => (test ? yes : "");
+  const rule = (key, val) => `<div class="receipt-line"><span>${key}</span><b>${val}</b></div>`;
+  const tool = (act, text, cls = "") =>
+    `<button type="button" class="${cls}" data-act="${act}">${text}</button>`;
+  const btn = (act, text, kind = "") => tool(act, text, "button " + kind);
+  const panel = $("modal"),
+    draftKey = "last_slice_opening_draft_v2",
+    archiveKey = "last_slice_opening_archive_v2";
+  let a = null,
+    screen = "count",
+    prefs = { mode: "Assisted", scope: [0, 1, 2] },
+    timer,
+    activeTab = "compare",
+    beforeSample = null;
+  const full = (s) => s.scope.length === 3,
+    area = (s) => (full(s) ? "Full kitchen" : "Area check");
+  const stamp = (s) => area(s) + " · " + s.mode + " · Logged " + s.date;
+  function notify(text) {
+    $("toast").textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(() => ($("toast").textContent = ""), 3900);
+  }
+  function persist() {
+    // Recruiter walkthroughs must not replace a count in progress.
+    if (beforeSample) return;
+    try {
+      if (a) localStorage.setItem(draftKey, JSON.stringify({ a, screen, activeTab }));
+      else localStorage.removeItem(draftKey);
+    } catch {
+      $("saveNotice").hidden = false;
+    }
+  }
+  try {
+    const prev = JSON.parse(localStorage.getItem(draftKey));
+    if (prev) {
+      a = check(prev.a);
+      if (["count", "brief", "desk"].includes(prev.screen)) screen = prev.screen;
+      if (["compare", "dock", "health"].includes(prev.activeTab)) activeTab = prev.activeTab;
+    }
+  } catch {
+    $("saveNotice").hidden = false;
+  }
+  function archives() {
+    if (beforeSample) return [];
+    try {
+      const data = JSON.parse(localStorage.getItem(archiveKey) || "[]");
+      return data.filter((r) => {
+        try {
+          return Boolean(check(r.audit) && Number.isFinite(Date.parse(r.saved)));
+        } catch {
+          return false;
+        }
+      });
+    } catch {
+      return [];
+    }
+  }
+  function snapshot() {
+    if (beforeSample) return;
+    if (!complete(a)) return notify("Finish the selected stops before saving a snapshot.");
+    const records = archives().filter((d) => d.audit.id !== a.id);
+    records.unshift({ audit: a, saved: new Date().toISOString() });
+    try {
+      localStorage.setItem(archiveKey, JSON.stringify(records.slice(0, 12)));
+      panel.close();
+      notify("Saved in this browser. Your draft remains editable.");
+    } catch {
+      notify("Can’t save locally. Download a backup instead.");
+    }
+  }
+  function dialog(title, body) {
+    $("modalTitle").textContent = title;
+    $("modalContent").innerHTML = body;
+    if (!panel.open) panel.showModal();
+    panel.scrollTop = 0;
+  }
+  function historyDialog() {
+    const records = archives();
+    dialog(
+      "Saved counts",
+      `<p>Each saved count keeps its original audit date. This browser holds up to 12 snapshots.</p>
+ ${records.map((d, j) => `<div class="history"><div><b>${stamp(d.audit)}</b><small>Saved ${esc(new Date(d.saved).toLocaleString("en-US"))} · ${done(d.audit)} stops</small></div><button class="button light sm" data-restore="${j}">Open</button></div>`).join("") || '<p class="fine">No saved counts yet. Use Save snapshot at the end of a walk.</p>'}
+ <div class="actions">${btn("restore", "Restore backup", "light")}</div>`,
+    );
+  }
+  function openBackup(b) {
+    if (a && !confirm("Replace the current draft? Download a backup first if you need to keep it."))
+      return;
+    a = check(b);
+    activeTab = "compare";
+    screen = complete(a) ? "brief" : "count";
+    panel.close();
+    openWork();
+  }
+  const route = () => location.hash.slice(1) || document.body.dataset.home;
+  function sampleBrief() {
+    if (beforeSample) return;
+    beforeSample = { a, screen, activeTab };
+    a = create();
+    stops.forEach((s, i) => save(a, i, String(s.seen), "containers", ""));
+    screen = "brief";
+    activeTab = "compare";
+  }
+  function leaveSample() {
+    if (!beforeSample) return;
+    ({ a, screen, activeTab } = beforeSample);
+    beforeSample = null;
+  }
+  function show() {
+    const key = route();
+    if (panel.open) panel.close();
+    if (key === "sample") sampleBrief();
+    else leaveSample();
+    const target =
+      (key === "walk" || key === "sample") && a
+        ? "live"
+        : key === "case" || key === "process"
+          ? key
+          : "start";
+    document.body.classList.toggle("count-live", target === "live");
+    for (const id of ["case", "process", "start", "live"]) $(id).hidden = id !== target;
+    if (target === "start") welcome();
+    if (target === "live") render();
+    $("demoLink").innerHTML = target === "live" ? "Demo home <i class=up-arrow aria-hidden=true></i>" : "Try the demo <i class=up-arrow aria-hidden=true></i>";
+    for (const el of document.querySelectorAll(".nav-links a")) {
+      if (el.hash === "#" + target) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+    }
+    $("main").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  function openWork() {
+    persist();
+    if (route() === "walk") show();
+    else location.hash = "walk";
+  }
+  function inside(name, tab) {
+    screen = name;
+    if (tab) activeTab = tab;
+    persist();
+    render();
+    $("main").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  // The previous walkthrough had no verifiable audit ID. Keep it read-only.
+  function previousWalk() {
+    try {
+      const values = JSON.parse(localStorage.getItem("last_slice_guide_v1"))?.values;
+      if (
+        !Array.isArray(values) ||
+        values.length !== stops.length ||
+        !values.every((v) => v === null || (Number.isFinite(v) && v >= 0 && v <= 999))
+      )
+        return "";
+      const lines = stops.flatMap((stop, i) =>
+        values[i] === null
+          ? []
+          : [stop.name + " " + values[i] + " " + (values[i] === 1 ? stop.unit : stop.plural)],
+      );
+      return lines.length
+        ? "Earlier walk · " + lines.join(", ") + ". Recheck these quantities to start a new count."
+        : "";
+    } catch {
+      return "";
+    }
+  }
+  function welcome() {
+    const earlier = a ? "" : previousWalk();
+    $("legacyGuide").textContent = earlier;
+    $("legacyGuide").hidden = !earlier;
+    const state = a || prefs;
+    $("receiptBody").innerHTML = state.scope
+      .map((i, j) => rule(stops[i].place, a && checked(a, i) ? "Checked" : "0" + (j + 1)))
+      .join("");
+    $("stamp").textContent = (area(state) + " / " + state.mode).toUpperCase();
+    $("guideStart").innerHTML =
+      (a
+        ? "Resume " + (complete(a) ? "review" : "count")
+        : full(state)
+          ? "Start the opening count"
+          : "Start area check") + ' <span aria-hidden="true"><i class=up-arrow aria-hidden=true></i></span>';
+    $("setupHint").textContent = a
+      ? stamp(a) +
+        " · " +
+        done(a) +
+        " of " +
+        a.scope.length +
+        " stops checked. Your draft is ready to resume."
+      : full(state)
+        ? "The standard walk shows the recorded quantity. A blind count hides it."
+        : "Check the selected areas and review the differences. This walk won’t create an opening forecast.";
+    $("newWelcome").hidden = !a;
+    $("setup").hidden = !!a;
+  }
+  function settings() {
+    dialog(
+      "Choose your walk",
+      `<form id="settings">
+ <fieldset><legend>Count mode</legend>
+ <label class="choice"><input type="radio" name="mode" value="Assisted" ${yn(prefs.mode === "Assisted", "checked")}><span><b>System-assisted</b><small>Compare what you see with the recorded balance.</small></span></label>
+ <label class="choice"><input type="radio" name="mode" value="Blind" ${yn(prefs.mode === "Blind", "checked")}><span><b>Blind count</b><small>Count independently, without a system balance.</small></span></label></fieldset>
+ <fieldset><legend>Stops to check</legend>${stops.map((s, i) => `<label class="choice"><input type="checkbox" name="where" value="${i}" ${yn(prefs.scope.includes(i), "checked")}><span>${s.place}</span></label>`).join("")}</fieldset>
+ <p class="fine" id="scopeInfo" role="status"></p><div class="actions"><button class="button red" id="applySettings">Apply settings</button>${btn("all", "Select all", "light")}</div></form>`,
+    );
+    scopeHint();
+  }
+  function scopeHint() {
+    const n = document.querySelectorAll("#settings input:checked[type=checkbox]").length;
+    $("scopeInfo").textContent =
+      n === 3
+        ? "Full kitchen · Finish all three stops to unlock inventory health and export for dinner."
+        : n
+          ? "Area check · Review locations and save your observations. No whole-kitchen forecast."
+          : "Select at least one stop.";
+    $("applySettings").disabled = !n;
+  }
+  function tour(j) {
+    const steps = [
+      [
+        "Choose your scope",
+        "A full walk covers the whole kitchen. For a quick investigation, select one or two stops in Count settings. Choose Blind to count without seeing the recorded balance.",
+      ],
+      [
+        "Check each shelf",
+        "Enter a container count or weight. A zero means you inspected an empty location. A blank leaves it open. Save each observation and use the route to go back.",
+      ],
+      [
+        "Review the differences",
+        "Compare the record and the count at each location. Check the largest differences and read the notes. An area check only reports the stops you selected.",
+      ],
+      [
+        "Hand off the shift",
+        "A complete kitchen walk unlocks the opening CSV and the inventory outlook. Later dock activity stays separate. Keep a snapshot or download a backup if you need to return.",
+      ],
+    ];
+    dialog(
+      steps[j][0],
+      `<p>${steps[j][1]}</p><p class="fine">${j + 1} of 4 · This tour leaves your draft unchanged.</p><div class="actions">${j > 0 ? btn("tour" + (j - 1), "Back", "light") : ""}${j === 3 ? btn("close", "Finish tour") : btn("tour" + (j + 1), "Continue")}</div>`,
+    );
+  }
+  function controls() {
+    if (beforeSample)
+      return `<div class="tools foottools">${tool("tour", "Quick tour")}${tool("printblank", "Print blank sheet")}${tool("backup", "Download backup")}</div>`;
+    return `<div class="tools foottools">${tool("tour", "Quick tour")}${tool("printblank", "Print blank sheet")}${tool("backup", "Download backup")}${tool("restore", "Restore backup")}${tool("history", "Saved counts")}${tool("restart", "Restart demo")}</div>`;
+  }
+  function routeList() {
+    return `<aside class="route"><div class="eyebrow">Your route</div><ol>${a.scope.map((i, j) => `<li><button data-stop="${i}" ${yn(a.at === i, 'aria-current="step"')}><span>${j + 1}</span><div>${stops[i].place}<small>${a.pending[i] ? "Unsaved edit" : checked(a, i) ? (row(a, i).kg === 0 ? "Checked empty" : "Checked") : "Pending"}</small></div></button></li>`).join("")}</ol>
+ <p class="fine">${done(a)} of ${a.scope.length} verified</p><progress aria-label="Verified stops" value="${done(a)}" max="${a.scope.length}"></progress>
+ ${tool("desk", "Explore workspace", "link")}</aside>`;
+  }
+  function entry() {
+    const i = a.at,
+      s = stops[i],
+      v = a.data[i],
+      p = a.pending[i],
+      unit = p?.unit || v?.unit || "containers",
+      metric = unit === "kg",
+      ok = checked(a, i),
+      j = a.scope.indexOf(i),
+      blind = a.mode === "Blind";
+    const val = p ? p.raw : v ? str(v.qty) : "",
+      note = p ? p.note : v?.note || "";
+    const another = next(a, i) !== undefined;
+    return `<div class="workhead"><div><div class="eyebrow">${stamp(a)}</div><h1>One stop at a time.<br><em>One clearer picture.</em></h1></div><span class="fine">${blind ? "No system quantities shown" : "Check the shelf before confirming a match."}</span></div>
+ <div class="walk">${routeList()}<section class="panel">
+ <div class="panelhead"><div><div class="eyebrow">Stop 0${j + 1} / ${where(i)}</div><h2>${s.name}</h2></div><span class="pill">${a.mode}</span></div>
+ <div class="entrybody"><div class="count-grid">
+ <div class="observation"><div class="eyebrow">What you see</div>
+ <div class="shelf ${["casepack", "bagpack", "tubpack"][i]}" aria-hidden="true">${Array(s.seen).fill(`<i>${s.pack} kg</i>`).join("")}</div>
+ <p><b>${s.seen} ${s.plural}</b> of ${s.name.toLowerCase()}, ${s.pack} kg each. Use this observation or try a different quantity.</p>
+ <div class="book">${blind ? "Blind count<strong>Record what you see.</strong>" : `System balance<strong>${s.book} ${s.plural} · ${kg(s.book * s.pack)}</strong>`}</div>
+ ${blind ? "" : tool("match", s.book ? "Use verified balance" : "Confirm empty shelf", "link")}
+ </div>
+ <form id="guideForm" novalidate>
+ <div class="quantitytop"><label for="guideQty">Counted ${metric ? "weight" : s.plural}</label>
+ <div class="switch"><button type="button" data-unit="containers" aria-pressed="${!metric}">${s.plural}</button><button type="button" data-unit="kg" aria-pressed="${metric}">kg</button></div></div>
+ <input id="guideQty" type="number" autocomplete="off" aria-label="Counted ${metric ? "kilograms" : "containers"}" aria-describedby="guideConversion" step=".01" min="0" max="999" inputmode="decimal" placeholder="Enter quantity" value="${esc(val)}">
+ <div class="adjust">${[-1, -0.25, 0.25, 1].map((n) => `<button type="button" data-step="${n}">${n > 0 ? "+" : "−"}${Math.abs(n) === 1 ? "1" : "¼"}</button>`).join("")}</div>
+ <p id="guideConversion" class="fine"></p>
+ <label class="fine note" for="note">Investigation note (optional)</label><input id="note" type="text" maxlength="160" placeholder="What should the next shift check?" value="${esc(note)}">
+ <div class="save"><button class="button" type="submit">Save count</button>${tool("empty", "Found none", "link")}</div>
+ </form></div>
+ <div id="guideFeedback" class="feedback" role="status">${ok ? feedback(i) : p ? "Unsaved edit. Save this observation before you continue." : "Enter zero for an empty location. A blank leaves this stop unchecked."}</div>
+ <div class="bottom"><div>${j ? tool("prev", "Previous stop", "link") : ""}<button class="link" type="button" data-act="undo" ${yn(!(v || p), "hidden")}>${p ? "Discard edit" : "Clear this stop"}</button></div>
+ <button id="guideNext" class="button red" ${yn(!ok)}>${another ? "Next stop" : full(a) ? "See the opening brief" : "Review area check"}</button></div>
+ </div></section></div>${controls()}`;
+  }
+  function feedback(i) {
+    const v = row(a, i);
+    return (
+      "Saved · " +
+      kg(v.kg) +
+      ". " +
+      (v.diff === null
+        ? "Independent count recorded."
+        : v.diff === 0
+          ? "Matches the system."
+          : kg(Math.abs(v.diff)) + (v.diff < 0 ? " less than the system." : " more than the system.")) +
+      (v.over ? " Above this location’s storage limit." : "")
+    );
+  }
+  function conversion() {
+    const s = stops[a.at],
+      el = $("guideQty"),
+      v = parseQty(el.value),
+      metric = el.getAttribute("aria-label") === "Counted kilograms";
+    $("guideConversion").textContent =
+      v === null
+        ? `1 ${s.unit} = ${kg(s.pack)}`
+        : metric
+          ? `${kg(v)} ≈ ${str(v / s.pack)} ${s.plural}`
+          : `${str(v)} × ${kg(s.pack)} = ${kg(s.pack * v)}`;
+  }
+  function draft() {
+    const i = a.at,
+      el = $("guideQty");
+    a.pending[i] = {
+      raw: el.value.slice(0, 60),
+      unit: el.getAttribute("aria-label") === "Counted kilograms" ? "kg" : "containers",
+      note: $("note").value,
+    };
+    persist();
+    conversion();
+    el.removeAttribute("aria-invalid");
+    $("guideNext").disabled = true;
+    $("guideFeedback").textContent = "Unsaved edit. Save this observation before you continue.";
+    const undo = document.querySelector('[data-act="undo"]');
+    undo.hidden = false;
+    undo.textContent = "Discard edit";
+    const active = document.querySelector("[data-stop][aria-current] small");
+    if (active) active.textContent = "Unsaved edit";
+    document.querySelector(".route progress").value = done(a);
+    document.querySelector(".route .fine").textContent = done(a) + " of " + a.scope.length + " verified";
+  }
+  function commit() {
+    const el = $("guideQty");
+    try {
+      save(
+        a,
+        a.at,
+        el.value,
+        el.getAttribute("aria-label") === "Counted kilograms" ? "kg" : "containers",
+        $("note").value,
+      );
+      persist();
+      render();
+      $("guideNext").focus({ preventScroll: true });
+    } catch (e) {
+      el.setAttribute("aria-invalid", "true");
+      $("guideFeedback").textContent = e.message;
+      el.focus();
+    }
+  }
+  function toggleUnit(unit) {
+    const i = a.at,
+      el = $("guideQty"),
+      old = el.getAttribute("aria-label") === "Counted kilograms" ? "kg" : "containers";
+    if (old === unit) return;
+    const qty = parseQty(el.value),
+      converted = qty === null ? null : old === "kg" ? qty / stops[i].pack : qty * stops[i].pack;
+    if (
+      el.value !== "" &&
+      (qty === null || converted > 999 || Math.abs(converted - number(converted)) > 1e-8)
+    ) {
+      $("guideFeedback").textContent =
+        "This conversion needs more precision or a larger entry. Keep the current unit or clear the field to switch.";
+      return;
+    }
+    a.pending[i] = { raw: converted === null ? "" : str(converted), unit, note: $("note").value };
+    persist();
+    render();
+    $("guideQty").focus();
+  }
+
+  const states = {
+    MATCH: "Match",
+    DISCREPANCY: "Quantity differs",
+    MISSING: "Missing",
+    ADDED: "Found off record",
+    EMPTY: "Checked empty",
+    PENDING: "Not counted",
+    COUNTED: "Counted",
+  };
+  function dos(x) {
+    if (x.dos === null) return "No demand";
+    // Never round a shortage up to the very threshold that triggered the alert.
+    const displayed = x.dos.toFixed(2);
+    if (x.dos > 0 && +displayed === 0) return "Under 0.01 days";
+    if ([1, 1.5, 3].includes(+displayed) && x.dos < +displayed)
+      return "Under " + (+displayed === 1 ? "1 day" : +displayed + " days");
+    return displayed + " days";
+  }
+  const observed = () => a.scope.map((i) => row(a, i));
+  const resolved = () => observed().filter((x) => x.ok);
+
+  function summary() {
+    const rs = resolved(),
+      h = health(a),
+      priority = h[0],
+      can = ready(a),
+      blind = a.mode === "Blind";
+    const mismatch = rs.filter((x) => x.diff !== null && x.diff !== 0).length;
+    const totalDifference = number(rs.reduce((n, x) => n + (x.diff ?? 0), 0));
+    const absoluteDifference = number(rs.reduce((n, x) => n + Math.abs(x.diff ?? 0), 0));
+    const insight = blind
+      ? "This walk records observations only. No expected quantities or differences were inferred."
+      : mismatch
+        ? "Net difference " +
+          sign(totalDifference) +
+          " · " +
+          kg(absoluteDifference) +
+          " in absolute differences. Each row compares the count with the record."
+        : "All checked locations match the recorded quantities.";
+    const headline = !can
+      ? "Area check complete."
+      : priority.dos === null
+        ? "Check the demand plan."
+        : priority.gap
+          ? `${priority.s.name} is <em>${kg(priority.gap)} short</em> for Friday.`
+          : "Opening stock covers the day.";
+    return `<div id="guideSummary">
+ <div class="workhead"><div><div class="eyebrow">${stamp(a)}</div><h1>${headline}</h1></div>${beforeSample ? (can && window.openOutlook ? btn("outlook", "Open dinner forecast <i class=up-arrow aria-hidden=true></i>", "red") : "") : btn("snapshot", "Save snapshot", "light")}</div>
+ <div class="pair"><section class="panel pad"><div class="eyebrow">${can ? "Opening brief" : "Area review"}</div>
+ <p class="insight">${insight}</p>
+ <div class="metrics"><span><b>${done(a)} / ${a.scope.length}</b>verified stops</span>
+ ${blind ? "<span><b>Blind</b>no comparison</span>" : `<span><b>${mismatch}</b> correction${mismatch === 1 ? "" : "s"} to review</span>`}
+ ${can ? `<span><b>${h.filter((x) => x.dos !== null && x.dos < 1).length}</b>below one day</span>` : ""}</div>
+ ${rs
+   .map(
+     (x) => `<div class="result"><div><h3>${x.s.name}</h3><small>${where(x.i)}</small>
+ <span>${blind ? "Verified" : kg(x.sys) + " on file →"} <b>${kg(x.kg)}</b> counted</span>
+ ${x.r.note ? `<p class="fine">${esc(x.r.note)}</p>` : ""}</div>
+ <div><strong class="${x.diff ? "red" : ""}">${blind ? states[x.status] : x.diff === 0 ? "Match" : sign(x.diff)}</strong><br><button class="link" data-stop="${x.i}">Edit</button></div></div>`,
+   )
+   .join("")}
+ <div class="actions">${tool("desk", "Explore the full workspace", "button")}${tool("review", "Review CSV", "button light")}</div>
+
+ </section>
+ <aside class="side"><div class="eyebrow">${can ? "First planning check" : "Scope matters"}</div>
+ ${
+   can
+     ? `<h2>${priority.dos === null ? "No demand planned" : priority.s.name}<br><em>${priority.dos === null ? "Check the plan." : dos(priority)}</em></h2>
+ <p>${priority.dos === null ? "Every demand input is zero. Confirm the plan before forecasting." : `${kg(priority.kg)} counted against ${kg(priority.rate)} of daily demand. ${priority.gap ? "<b>" + kg(priority.gap) + " short</b> by close without another delivery." : "All ingredients cover today’s planned use."}`}</p>
+ ${a.dock.step === 3 ? `<p>Saturday’s delivery · ${kg(movement(a).received)} of mozzarella received against 8 kg ordered. The Friday opening stays unchanged.</p>` : priority.dos !== null && priority.i === 0 ? "<p>The 8 kg delivery is due Saturday at 8 AM, after Friday’s last order.</p>" : ""}
+ ${tool("health", "Review inventory health", "link")}
+ <div class="receipt-rule"><h3>Before the Dinner Rush</h3><p class="fine">${window.openOutlook ? "Carry this count and demand into the forecast. A delivery update keeps your planning edits. A new count or demand change starts a fresh scenario." : "Download this verified opening count. Choose <b>Import count CSV</b> in <a href='../forecast/index.html#start'>case 02</a> to forecast the week with these quantities and demand rates."}</p>
+ ${window.openOutlook && !beforeSample ? btn("outlook", "Open dinner forecast <i class=up-arrow aria-hidden=true></i>", "red wide") : ""}
+ <button class="button ${window.openOutlook ? "light" : "red"} wide" id="guideCSV" data-act="export">Download count CSV</button></div>`
+     : `<h2>${a.scope.length} of 3 stops<br><em>in scope.</em></h2><p>You can investigate these observations now. The other locations remain unknown, so this review can’t seed a kitchen forecast.</p><div class="actions">${btn("extend", "Finish the full kitchen <i class=up-arrow aria-hidden=true></i>", "red")}</div>`
+ }
+ </aside></div></div>${controls()}`;
+  }
+  function compare() {
+    const arr = observed(),
+      rs = resolved(),
+      blind = a.mode === "Blind",
+      n = rs.length;
+    const previous = archives().filter(
+      (d) => d.audit.id !== a.id && d.audit.mode === "Assisted" && ready(d.audit),
+    );
+    return `<div class="headrow"><div><h2>${blind ? "Verified observations" : "System vs. actual"}</h2><p class="fine">${blind ? "Blind counts have no reference balance." : "Only verified locations enter the comparison. Raw differences stay visible at any tolerance."}</p></div>
+ ${blind ? "" : `<label class="fine">Review tolerance · containers<select id="tol">${[0, 0.25, 0.5, 1].map((v) => `<option value="${v}" ${yn(v === a.tolerance, "selected")}>${v ? "±" + v : "Exact"}</option>`).join("")}</select></label>`}</div>
+ <div id="recoBody" class="panel pad"><div class="metrics"><span><b>${n} / ${a.scope.length}</b>checked stops</span>
+ ${blind ? "" : `<span><b>${n ? rs.filter((x) => x.within).length + " / " + n : "—"}</b>within tolerance</span><span><b>${rs.filter((x) => x.diff < 0).length} / ${rs.filter((x) => x.diff > 0).length}</b>short / excess</span>`}
+ <span><b>${rs.filter((x) => x.over).length}</b>over capacity</span></div>
+ ${arr
+   .map((x) => {
+     const rec = x.diff
+       ? previous.filter(({ audit }) => Math.sign(row(audit, x.i).diff) === Math.sign(x.diff)).length
+       : 0;
+     return `<div class="compareRow"><div><strong>${x.s.name}</strong><small>${where(x.i)}</small></div>
+ ${blind ? "" : `<div>${kg(x.sys)}<small>System</small></div>`}
+ <div>${kg(x.kg)}<small>Counted</small></div>
+ <div class="${x.diff ? "red" : ""}">${blind || !x.ok ? "" : sign(x.diff)}<small>${a.pending[x.i] ? "Unsaved edit" : states[x.status]}</small></div>
+ <button class="link" data-stop="${x.i}">${x.ok ? "Edit" : "Count"}</button>
+ <div class="rowNotes">${x.ok ? `${formatTime(x.r.time)} · Limit ${x.s.limit} ${x.s.plural}${x.over ? " · <b>Over limit</b>" : ""}${x.r.rev > 1 ? " · Revision " + x.r.rev : ""}${x.r.note ? " · " + esc(x.r.note) : ""}` : ""}
+ ${rec ? `<br>Same direction of difference in ${rec} earlier saved full count${rec === 1 ? "" : "s"}.` : ""}</div></div>`;
+   })
+   .join("")}</div>`;
+  }
+  function healthView() {
+    const h = health(a);
+    return `<div class="headrow"><div><h2>Days of stock</h2><p class="fine">Opening count ÷ daily use. Edit demand here to change both coverage and the dinner forecast.</p></div>${tool("alert", "Preview shortage note", "button light sm")}</div>
+ <div id="dosBody" class="health">${h
+   .map(
+     (
+       x,
+     ) => `<article class="panel pad"><div class="eyebrow">${x.risk}</div><h3>${x.s.name}</h3><div class="big ${x.dos !== null && x.dos < 1.5 ? "red" : ""}">${dos(x)}</div>
+ ${rule("At opening", kg(x.kg))}${rule("Daily demand", kg(x.rate))}${rule("Today’s gap", kg(x.gap))}${x.i === 0 ? (a.dock.step === 3 ? rule("Received Sat", kg(movement(a).received)) : rule("Due Sat, 8 AM", "8 kg")) : ""}
+ <p class="fine">${where(x.i)}<br>${x.diff === null ? "No system comparison" : sign(x.diff) + " vs. record"}</p>
+ <button class="link" data-demand="${x.i}">Edit daily demand</button></article>`,
+   )
+   .join("")}</div>
+ <p class="fine">Under 1 day is critical, under 1.5 days calls for expediting, and under 3 days is a watch item. A zero demand rate has no coverage ratio. These are fictional planning rules.</p>`;
+  }
+  function deliverySnapshot() {
+    return csv([
+      [
+        "Audit_ID",
+        "Reference",
+        "Ingredient",
+        "Status",
+        "Due",
+        "Expected_kg",
+        "Received_kg",
+        "Opening_kg",
+      ],
+      [
+        a.id,
+        "DEMO-01",
+        "Mozzarella",
+        shipping[a.dock.step],
+        "Saturday 8 AM",
+        8,
+        movement(a).received,
+        row(a, 0).kg,
+      ],
+    ]);
+  }
+  function dock() {
+    const d = a.dock,
+      m = movement(a);
+    return `<div class="headrow"><div><h2>Delivery review</h2><p class="fine">Simulate Saturday’s delivery separately from Friday’s opening count. No consumption is applied in this receiving exercise.</p></div></div>
+ <div class="pair"><section class="panel pad"><div class="eyebrow">Delivery DEMO-01 · Saturday, 8 AM</div><h2>Mozzarella</h2>
+ <div class="track">${shipping.map((label, i) => `<div class="${d.step === i ? "current" : i < d.step ? "past" : ""}">${label}</div>`).join("")}</div>
+ ${rule("Expected shipment", "4 cases · 8 kg")}${rule("In transit", kg(m.inbound))}${rule("At the door or unloading", kg(m.outside))}${rule("Confirmed receipt", kg(m.received))}
+ ${d.step === 2 ? `<label class="fine">Cases actually received<input id="received" type="number" min=".01" max="999" step=".01" value="${esc(d.pending ?? d.qty)}"></label>` : ""}
+ ${d.step === 3 ? `<p class="feedback">${m.received === 8 ? "Received as expected." : sign(m.received - 8) + " against the expected 8 kg. Check the delivery paperwork."}</p>` : ""}
+ <div class="actions">${d.step < 3 ? btn("advance", ["Mark at the door", "Begin unloading", "Confirm receipt"][d.step]) : ""}${d.step ? btn("reverse", d.step === 3 ? "Undo receipt" : "Previous stage", "light") : ""}</div>
+ </section><aside class="side"><div class="eyebrow">Opening + confirmed receipts</div><h2>${kg(m.stock)}</h2>
+ <p>${kg(row(a, 0).kg)} counted + ${kg(m.received)} received. A truck waiting outside adds nothing to available stock.</p>
+ <p class="fine">The opening export always contains ${kg(row(a, 0).kg)}. The forecast uses Saturday 8 AM as the simulated receipt time. The opening count stays separate.</p>
+ ${tool("dockcsv", "Download delivery CSV", "link")}</aside></div>`;
+  }
+  function workspace() {
+    const ok = ready(a);
+    if (!ok) activeTab = "compare";
+    return `<div class="workhead"><div><div class="eyebrow">${stamp(a)}</div><h1>Opening review</h1></div>${btn("return", complete(a) ? "Back to brief" : "Continue count", "light")}</div>
+ <div class="tabs">${[
+   ["compare", "Location review"],
+   ["health", "Inventory health"],
+   ["dock", "Delivery review"],
+ ]
+   .map(
+     ([tab, title]) =>
+       `<button data-tab="${tab}" aria-pressed="${activeTab === tab}" ${yn(tab !== "compare" && !ok)}>${title}</button>`,
+   )
+   .join("")}</div>
+ ${!ok ? `<div class="feedback">${full(a) ? "Verify all three stops to unlock coverage, delivery review and the opening CSV." : "Area checks cover selected locations only. Expand the walk to unlock planning."} ${full(a) ? "" : tool("extend", "Finish the full kitchen", "link")}</div>` : ""}
+ ${{ compare, health: healthView, dock }[activeTab]()}
+ <div class="actions">${ok ? btn("export", "Download count CSV", "red") : ""}${btn("review", "Review CSV", "light")}${complete(a) && !beforeSample ? btn("snapshot", "Save snapshot", "light") : ""}${btn("print", "Print location review", "light")}</div>
+ <p class="fine">Review files are for investigation only. ${beforeSample ? "" : "A saved snapshot stays in this browser. "}A backup is a portable copy of your work.</p>${controls()}`;
+  }
+  function render() {
+    if (screen === "brief" && !complete(a)) screen = "count";
+    const banner = beforeSample
+      ? `<div class="tools feedback" id="sampleNotice"><span><b>Sample count</b> · Edits here are temporary.</span>${tool("leaveSample", beforeSample.a ? "Return to my draft" : "Try the count yourself", "link")}</div>`
+      : "";
+    $("live").innerHTML =
+      banner + (screen === "count" ? entry() : screen === "brief" ? summary() : workspace());
+    if (screen === "count") conversion();
+  }
+  function download(name, content, type = "text/csv;charset=utf-8") {
+    const ref = document.createElement("a");
+    ref.href = URL.createObjectURL(new Blob([content], { type }));
+    ref.download = name;
+    document.body.append(ref);
+    ref.click();
+    ref.remove();
+    setTimeout(() => URL.revokeObjectURL(ref.href), 5000);
+  }
+  function reviewPaper(blank) {
+    const blind = a.mode === "Blind";
+    const first = health(a)[0];
+    const decision = !ready(a)
+      ? "Only a complete kitchen count can start the forecast."
+      : first.dos === null
+        ? "Check the demand plan. All three daily rates are zero."
+        : first.gap
+          ? `First priority · Secure ${kg(first.gap)} of ${first.s.name.toLowerCase()} for Friday. The kitchen counted ${kg(first.kg)} against ${kg(first.rate)} planned for the day.`
+          : "The opening stock covers Friday’s demand. Check the rest of the week in the forecast.";
+    $("paper").innerHTML =
+      `<div class="eyebrow">Last Slice Pizzeria · ${beforeSample ? "Sample count · " : ""}${stamp(a)}</div><h2>${blank ? "Opening worksheet" : "Location review"}</h2><p>Audit ${a.id} · Started ${a.startTime}</p>
+ ${blank ? "" : `<p><b>${done(a)} of ${a.scope.length} stops verified.</b> ${decision}</p>`}
+ ${observed()
+   .map(
+     (x) => `<section><h3>${where(x.i)} · ${x.s.name}</h3>
+ <p>1 ${x.s.unit} = ${kg(x.s.pack)} ${blind ? "" : " · Expected " + kg(x.sys)}</p>
+ <p>${blank ? "Observed __________________ kg &nbsp; Checked empty □" : x.ok ? "Counted " + kg(x.kg) + (blind ? "" : " · Difference " + sign(x.diff)) + " · " + formatTime(x.r.time) : "Not verified"}</p><p>Note ${blank ? "________________________________________________" : x.ok ? esc(x.r.note || "—") : "—"}</p></section>`,
+   )
+   .join("")}
+ <p>Opening quantities only. Later receipts are reviewed separately.</p>`;
+  }
+  let worksheetRequested = false;
+  function printPage(blank) {
+    worksheetRequested = blank;
+    try {
+      reviewPaper(blank);
+      window.print();
+    } finally {
+      worksheetRequested = false;
+    }
+  }
+  window.addEventListener("beforeprint", () => {
+    if (a && !$("live").hidden) reviewPaper(worksheetRequested);
+    else $("paper").replaceChildren();
+  });
+  function shortageNote() {
+    const rows = health(a).filter((x) => x.dos !== null && x.dos < 1.5);
+    const text = [
+      "Friday opening · Count logged " + a.date + " · " + a.id,
+      "Review before service",
+      ...rows.map(
+        (x) =>
+          x.s.name +
+          " — " +
+          kg(x.kg) +
+          " counted at " +
+          where(x.i) +
+          ", " +
+          kg(x.rate) +
+          "/day. " +
+          dos(x) +
+          " of stock. " +
+          (x.gap ? "Find " + kg(x.gap) + " for today." : "Verify the next arrival."),
+      ),
+    ].join("\n");
+    dialog(
+      "Shortage note",
+      rows.length
+        ? `<p>Critical and expedite items only. Review the note before sharing. Nothing is sent automatically.</p><textarea rows="8" readonly>${esc(text)}</textarea><div class="actions">${btn("saveNote", "Download note")}</div>`
+        : "<p>No active ingredient is below 1.5 days of stock.</p>",
+    );
+  }
+
+  function goStop(i) {
+    if (a.scope.includes(i)) {
+      a.at = i;
+      inside("count");
+    }
+  }
+  function nextPending() {
+    return a.scope.find((i) => !checked(a, i)) ?? a.scope[0];
+  }
+  function run(action) {
+    if (action === "leaveSample") {
+      leaveSample();
+      if (!a) {
+        a = create(prefs.mode, prefs.scope);
+        screen = "count";
+      }
+      return openWork();
+    }
+    if (action.startsWith("tour")) return tour(Number(action.slice(4)) || 0);
+    if (action === "close") return panel.close();
+    if (action === "all") {
+      document.querySelectorAll("#settings input[type=checkbox]").forEach((el) => (el.checked = true));
+      scopeHint();
+      return;
+    }
+    if (action === "restore") {
+      $("restoreFile").value = "";
+      $("restoreFile").click();
+      return;
+    }
+    if (action === "history") return historyDialog();
+    if (!a) return;
+    const i = a.at;
+    switch (action) {
+      case "restart":
+        if (
+          confirm(
+            "Start a new count? This replaces the current draft. Saved snapshots stay in this browser.",
+          )
+        ) {
+          a = null;
+          screen = "count";
+          activeTab = "compare";
+          prefs = { mode: "Assisted", scope: [0, 1, 2] };
+          persist();
+          location.hash = "start";
+          show();
+        }
+        break;
+      case "snapshot":
+        if (complete(a))
+          dialog(
+            "Save a snapshot?",
+            `<p>Save this ${area(a).toLowerCase()} from ${a.date} in this browser? Saving again updates the same snapshot. Download a backup for a portable copy.</p><div class="actions">${btn("confirmSave", "Save in browser")}${btn("close", "Cancel", "light")}</div>`,
+          );
+        break;
+      case "confirmSave":
+        snapshot();
+        break;
+      case "backup":
+        download(a.id + "-backup.json", JSON.stringify(a, null, 2), "application/json");
+        break;
+      case "printblank":
+        printPage(true);
+        break;
+      case "print":
+        printPage(false);
+        break;
+      case "prev":
+        goStop(a.scope[a.scope.indexOf(i) - 1]);
+        break;
+      case "extend":
+        a.scope = [0, 1, 2];
+        goStop(nextPending());
+        break;
+      case "desk":
+        inside("desk", "compare");
+        break;
+      case "health":
+        inside("desk", "health");
+        break;
+      case "return":
+        if (complete(a)) inside("brief");
+        else goStop(nextPending());
+        break;
+      case "alert":
+        shortageNote();
+        break;
+      case "saveNote":
+        download("Last-Slice-shortage-note.txt", panel.querySelector("textarea").value, "text/plain");
+        break;
+      case "review":
+        download(a.id + "-review.csv", exportCount(a, false));
+        break;
+      case "outlook":
+        if (ready(a) && window.openOutlook)
+          window.openOutlook(exportCount(a), a.dock.step > 0 ? deliverySnapshot() : undefined);
+        break;
+      case "export":
+        if (ready(a)) {
+          download("Last Slice_KITCHEN_count_" + a.date + ".csv", exportCount(a));
+          notify("Opening count downloaded. Import it in Before the Dinner Rush.");
+        }
+        break;
+      case "undo":
+        if (a.pending[i]) a.pending[i] = null;
+        else if (confirm("Clear this saved observation and mark the stop as pending?")) a.data[i] = null;
+        persist();
+        render();
+        break;
+      case "empty":
+      case "match":
+        $("guideQty").value =
+          action === "empty"
+            ? "0"
+            : str(
+                stops[i].book *
+                  ($("guideQty").getAttribute("aria-label") === "Counted kilograms" ? stops[i].pack : 1),
+              );
+        draft();
+        commit();
+        break;
+      case "advance": {
+        const q = a.dock.step === 2 ? parseQty($("received").value) : a.dock.qty;
+        if (q === null || q === 0) return notify("Enter actual cases received, above 0 and up to 999.");
+        if (
+          a.dock.step === 2 &&
+          !confirm(
+            "Record " +
+              q +
+              " cases as received in the delivery exercise? Opening stock stays unchanged.",
+          )
+        )
+          return;
+        if (setDock(a, a.dock.step + 1, q)) {
+          persist();
+          render();
+        }
+        break;
+      }
+      case "reverse":
+        if (setDock(a, a.dock.step === 3 ? 0 : a.dock.step - 1)) {
+          persist();
+          render();
+        }
+        break;
+      case "dockcsv":
+        download(a.id + "-delivery.csv", deliverySnapshot());
+        break;
+      case "defaultRate":
+        a.demand[+$("rateForm").dataset.item] = stops[+$("rateForm").dataset.item].demand;
+        panel.close();
+        persist();
+        render();
+        break;
+    }
+  }
+  $("guideStart").onclick = () => {
+    if (!a) {
+      a = create(prefs.mode, prefs.scope);
+      screen = "count";
+    }
+    openWork();
+  };
+  $("setup").onclick = settings;
+  $("close").onclick = () => panel.close();
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    e.preventDefault();
+    if (form.id === "guideForm") return commit();
+    if (form.id === "settings") {
+      const fields = new FormData(form),
+        scope = fields.getAll("where").map(Number);
+      if (!scope.length) return;
+      prefs = { mode: fields.get("mode"), scope };
+      panel.close();
+      welcome();
+      $("guideStart").focus();
+      return;
+    }
+    if (form.id === "rateForm") {
+      const val = parseQty($("rate").value);
+      if (val === null) {
+        $("rateError").textContent = "Use 0 to 999 kg with up to two decimals.";
+        return;
+      }
+      a.demand[+form.dataset.item] = val;
+      panel.close();
+      persist();
+      render();
+    }
+  });
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.id === "received" && a?.dock.step === 2) {
+      a.dock.pending = el.value.slice(0, 60);
+      persist();
+    }
+    if (el.id === "guideQty" || el.id === "note") draft();
+    if (el.closest("#settings")) scopeHint();
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "tol") {
+      a.tolerance = +e.target.value;
+      persist();
+      render();
+      $("tol").focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-sample-brief]")) {
+      e.preventDefault();
+      location.hash = "sample";
+      return;
+    }
+    const b = e.target.closest("button");
+    if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.act) return run(d.act);
+    if (d.restore !== undefined) {
+      const r = archives()[+d.restore];
+      if (r) openBackup(r.audit);
+      return;
+    }
+    if (!a) return;
+    if (d.demand !== undefined) {
+      const i = +d.demand;
+      dialog(
+        stops[i].name,
+        `<form id="rateForm" data-item="${i}" novalidate><label for="rate">Daily demand in kg</label><input type="number" id="rate" step=".01" min="0" max="999" value="${a.demand[i]}">
+  <p class="fine">This change follows the opening CSV into the forecast. Zero means no planned use.</p><div class="red fine" id="rateError" role="alert"></div>
+  <div class="actions"><button class="button red">Save demand</button>${btn("defaultRate", "Restore " + kg(stops[i].demand), "light")}</div></form>`,
+      );
+      return;
+    }
+    if (d.tab) {
+      activeTab = d.tab;
+      persist();
+      render();
+      document.querySelector('[data-tab="' + activeTab + '"]').focus({ preventScroll: true });
+      return;
+    }
+    if (d.stop !== undefined) return goStop(+d.stop);
+    if (d.unit) return toggleUnit(d.unit);
+    if (d.step) {
+      const el = $("guideQty");
+      el.value = str(Math.min(999, Math.max(0, (parseQty(el.value) ?? 0) + Number(d.step))));
+      draft();
+      return;
+    }
+    if (b.id === "guideNext" && checked(a, a.at)) {
+      if (complete(a)) inside("brief");
+      else goStop(next(a, a.at));
+    }
+  });
+  $("restoreFile").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 50000) throw Error();
+      const restored = check(JSON.parse(await file.text()));
+      panel.close();
+      openBackup(restored);
+    } catch {
+      dialog(
+        "Couldn’t restore this count",
+        '<p>Choose a Last Slice v2 audit backup in JSON format. Your current draft is unchanged.</p><div class="actions">' +
+          btn("restore", "Try again") +
+          "</div>",
+      );
+    }
+  };
+  function updateSavings() {
+    const b = Number($("before").value),
+      z = Number($("after").value),
+      result = $("savings");
+    if (!Number.isFinite(b + z) || Math.min(b, z) < 1 || Math.max(b, z) > 1440) {
+      result.textContent = "Enter 1 to 1,440 minutes.";
+      return;
+    }
+    const d = number(b - z);
+    result.innerHTML =
+      d < 0
+        ? str(-d) + " min longer per count"
+        : str(d) +
+          " min saved<small>" +
+          Math.round((d / b) * 100) +
+          "% less time per count · " +
+          str(d * 4) +
+          " hours/year</small>";
+  }
+  for (const id of ["before", "after"]) $(id).oninput = updateSavings;
+  updateSavings();
+  document.querySelector(".skip").onclick = (e) => {
+    e.preventDefault();
+    $("main").focus();
+  };
+  window.addEventListener("hashchange", show);
+  show();
+})();</script>
+
+</body></html>

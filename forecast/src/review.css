@@ -1,0 +1,477 @@
+.covertools,
+.rategrid,
+.nowgrid,
+.reviewOrder {
+  display: grid;
+  gap: 14px;
+}
+.covertools {
+  padding: 20px 24px;
+  grid-template-columns: 1.05fr 1.1fr 1.45fr 0.75fr;
+  background: var(--sage);
+  border-radius: 8px;
+}
+.covertools label,
+.fold label,
+.replayNote {
+  font-size: 13px;
+  font-weight: 600;
+}
+.covertools select,
+.fold .field {
+  display: block;
+  margin-top: 5px;
+  font-weight: 400;
+}
+.replayNote,
+.stateLine,
+.spotform {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.replayNote {
+  padding: 11px 0;
+  color: #526154;
+}
+.replayNote span {
+  margin-right: auto;
+  font-weight: 400;
+}
+#attention {
+  accent-color: var(--ink);
+  vertical-align: middle;
+  margin-right: 5px;
+  width: 16px;
+  height: 16px;
+}
+.nowgrid,
+.reviewOrder {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nowcard,
+.reviewOrder,
+.servicemap,
+.fold,
+.empty {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.nowcard {
+  padding: 22px 24px;
+}
+.stateLine {
+  justify-content: space-between;
+  gap: 5px;
+}
+.stateLine h3,
+.extras h3 {
+  font-size: 25px;
+}
+.stateLine b {
+  font-size: 12px;
+}
+.bigstock {
+  font: 40px/1.05 var(--serif);
+  letter-spacing: -1px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+.nowcard small,
+.equation,
+.reviewOrder small {
+  font: 12px/1.5 var(--sans);
+  letter-spacing: 0;
+  color: #576459;
+  display: block;
+}
+.equation {
+  padding: 4px 0 12px;
+  border-bottom: 1px dashed #bcc7b5;
+  margin-bottom: 10px;
+}
+.nowcard .receipt-line {
+  font: 14px/1.45 var(--sans);
+  margin: 5px 0;
+}
+.cue {
+  display: block;
+  font: bold 14px/1.45 var(--sans);
+  margin-top: 14px;
+}
+.reviewLink,
+.servicemap button {
+  border: 0;
+  color: var(--ink);
+  padding: 0;
+  font-weight: 600;
+  background: none;
+  text-align: left;
+}
+.reviewLink {
+  font-size: 14px;
+  text-decoration: underline;
+  margin-top: 8px;
+}
+.empty {
+  grid-column: 1/-1;
+  padding: 18px;
+}
+.servicemap {
+  overflow-x: auto;
+  margin-bottom: 10px;
+}
+.servicemap table {
+  border-spacing: 3px;
+  border-collapse: separate;
+  text-align: center;
+  width: 100%;
+  table-layout: fixed;
+  min-width: 740px;
+  font-size: 14px;
+  padding: 8px 14px;
+}
+.servicemap th:first-child {
+  width: 18%;
+  text-align: left;
+  background: var(--white);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.servicemap th {
+  padding: 5px;
+  text-transform: none;
+}
+.servicemap button:hover {
+  text-decoration: underline;
+  color: var(--red);
+}
+.servicemap td {
+  background: #e7eee1;
+  padding: 8px 1px;
+  line-height: 1.3;
+  border-radius: 4px;
+}
+.servicemap td b {
+  font-variant-numeric: tabular-nums;
+}
+.servicemap .short {
+  background: #fbe3d9;
+  color: #942e1e;
+}
+.servicemap .relies,
+.depkey {
+  background: #f4ecd9;
+  color: #785123;
+}
+.servicemap .prior {
+  background: #eeeeea;
+  color: var(--muted);
+}
+.servicemap small {
+  display: block;
+  font-size: 11px;
+}
+.fold,
+.linknote {
+  padding: 16px 22px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.fold summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.fold p {
+  max-width: 88ch;
+  margin: 13px 0;
+}
+.linknote {
+  background: #efe9db;
+  border-radius: 8px;
+}
+.spotform {
+  align-items: end;
+}
+.rategrid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+#rateEdit .actions {
+  margin-top: 15px;
+}
+.deliveries .field,
+.extras input {
+  max-width: 100%;
+  min-width: 0;
+}
+#orderCard {
+  margin: 20px 0;
+}
+.reviewOrder {
+  padding: 18px 28px;
+}
+.reviewOrder strong {
+  font: 26px/1.4 var(--serif);
+  display: block;
+}
+.reviewOrder > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 25px;
+}
+.extras {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.extras p {
+  font-size: 14px;
+  margin: 9px 0 14px;
+}
+.extras p.fine,
+.extras input {
+  font-size: 13px;
+}
+#dockPreview {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+#stage {
+  padding-right: 6px;
+}
+#activeSource {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 960px) {
+  .nowcard {
+    padding: 14px;
+  }
+  .nowcard h3 {
+    font-size: 22px;
+  }
+  .bigstock {
+    font-size: 34px;
+    gap: 5px;
+  }
+  .covertools {
+    padding: 16px;
+    gap: 10px;
+  }
+  .covertools .field {
+    font-size: 13px;
+    padding: 4px;
+  }
+  .subnav {
+    gap: 16px;
+  }
+  .servicemap table {
+    padding: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .nowgrid,
+  .extras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .covertools {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rategrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .reviewOrder {
+    padding: 13px;
+    gap: 8px;
+  }
+  .reviewOrder strong {
+    font-size: 20px;
+  }
+  .reviewOrder > div + div {
+    padding-left: 10px;
+  }
+  .subnav {
+    gap: 0 8px;
+  }
+  .nowcard .receipt-line {
+    font-size: 13px;
+    margin: 3px 0;
+  }
+  .bigstock {
+    margin-top: 6px;
+    font-size: 29px;
+  }
+  .equation {
+    padding: 2px 0 7px;
+    margin-bottom: 7px;
+  }
+  .cue {
+    margin-top: 8px;
+  }
+  .nowcard {
+    padding: 15px 18px;
+  }
+  .servicemap th:first-child {
+    box-shadow: 3px 0 var(--white);
+  }
+  .replayNote {
+    gap: 4px 12px;
+    justify-content: space-between;
+  }
+  .replayNote span {
+    flex-basis: 100%;
+  }
+  .covertools label {
+    min-width: 0;
+  }
+  .covertools .field {
+    font-size: 14px;
+  }
+  .spotform label {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+  .fold {
+    padding: 14px;
+  }
+}
+@media (max-width: 590px) {
+  .subnav {
+    display: grid;
+    grid-template-columns: 1fr 0.87fr 1.13fr;
+    text-align: center;
+    justify-content: stretch;
+    gap: 0;
+  }
+  .covertools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .covertools label:nth-child(3),
+  .covertools label:nth-child(4) {
+    grid-column: 1/-1;
+  }
+  .covertools label:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .covertools label:nth-child(4) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .reviewOrder {
+    grid-template-columns: 1fr;
+  }
+  .reviewOrder > div,
+  .reviewOrder > div + div {
+    border: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .reviewOrder > div + div {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  .reviewOrder strong {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .reviewOrder small {
+    font-size: 11px;
+  }
+}
+@media print {
+  .servicemap table {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .servicemap small {
+    font-size: 9px;
+  }
+  .nowgrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .nowcard {
+    break-inside: avoid;
+  }
+}
+
+.briefgrid .feature h2 {
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.briefgrid .feature h2 em {
+  white-space: nowrap;
+}
+.compgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 14px 0;
+}
+.compgrid h3 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+.compgrid > div {
+  background: var(--paper);
+  padding: 14px 18px;
+  border-radius: 6px;
+}
+.compgrid .receipt-line {
+  font: 14px/1.5 var(--sans);
+}
+@media (max-width: 910px) {
+  .compgrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+@media print {
+  #snapshots,
+  #followup,
+  #spot,
+  .extras input,
+  .fold button,
+  .reviewLink {
+    display: none;
+  }
+}
+
+@media (max-width: 590px) {
+  .subnav a {
+    width: 100%;
+    min-height: 38px;
+    display: grid;
+    place-content: center;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .subnav a[aria-current] {
+    background: var(--sage);
+    border-radius: 4px 4px 0 0;
+  }
+}
+.fold input:required:invalid:not(:user-invalid) {
+  border-color: #b9c5b4;
+}
+@media (max-width: 760px) {
+  .servicemap {
+    scrollbar-width: thin;
+  }
+  .servicemap table {
+    min-width: 640px;
+  }
+  .servicemap th:first-child {
+    width: 108px;
+  }
+  .servicemap th button {
+    font-size: 13px;
+  }
+}

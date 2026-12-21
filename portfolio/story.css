@@ -1,0 +1,260 @@
+#story .storyLead {
+  padding: 44px 0 46px;
+  gap: 6%;
+  grid-template-columns: 1.2fr 1fr;
+}
+#story .storyLead h1 {
+  font-size: clamp(51px, 6vw, 82px);
+  line-height: 1.01;
+}
+#story .storyLead .lead {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+#story .receipt-wrap {
+  padding: 24px 22px 30px;
+}
+#story .receipt {
+  padding: 26px 30px;
+}
+#story .receipt-sub {
+  margin: 10px 0 18px;
+  text-transform: uppercase;
+}
+#story .receipt-rule {
+  padding-top: 8px;
+  margin-top: 6px;
+}
+#story .receipt-total strong {
+  font-size: 34px;
+  color: var(--ink);
+}
+#story .receipt-total .flag {
+  color: var(--red);
+}
+#story .receipt-total span {
+  font-size: 14px;
+}
+#story .receipt-line {
+  padding: 4px 0;
+}
+#storyPlot svg {
+  display: block;
+  width: 100%;
+  margin: 12px 0 0;
+}
+#story .receipt p.fine {
+  margin-top: 7px;
+}
+#basisButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 0 0 12px;
+}
+#basisButtons button {
+  border: 1px solid #b8c2b1;
+  color: var(--ink);
+  background: none;
+  border-radius: 5px;
+  padding: 10px 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: bold;
+}
+#basisButtons [aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+#story .journey,
+#story .authorship {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  padding: 40px 0;
+}
+#story .journey h2,
+#story .authorship h2 {
+  font-size: clamp(29px, 3.4vw, 42px);
+  letter-spacing: -0.045em;
+}
+#story .authorship {
+  border-top: 1px solid var(--line);
+}
+#story .authorship p:first-child {
+  margin-top: 0;
+}
+.storyLinks {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.storyLinks a,
+.storyLinks button,
+#seriesNav button,
+#seriesNav a {
+  font: 600 14px/1.5 var(--sans);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 3px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.storyLinks button:hover,
+.storyLinks a:hover,
+#seriesNav button:hover,
+#seriesNav a:hover {
+  color: var(--red);
+}
+#seriesNav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+#seriesNav a,
+#seriesNav button {
+  text-decoration: none;
+  font-size: 13px;
+}
+body.showStory .nav-links {
+  display: none;
+}
+body:not(.showStory) #seriesNav {
+  display: none;
+}
+#story .fine {
+  color: #566551;
+}
+@media (max-width: 950px) {
+  #story .storyLead {
+    gap: 26px;
+    grid-template-columns: 1fr 1fr;
+  }
+  #story .receipt {
+    padding: 23px 18px;
+  }
+  #story .receipt-wrap {
+    padding: 25px 16px;
+  }
+  #story .storyLead .lead {
+    font-size: 17px;
+  }
+  #story .storyLead .actions {
+    gap: 8px;
+    margin-top: 18px;
+  }
+  #story .storyLead .button {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  #story .storyLead,
+  #story .journey,
+  #story .authorship {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding: 30px 0;
+  }
+  #story .storyLead h1 {
+    font-size: clamp(44px, 10.5vw, 66px);
+    margin-top: 14px;
+  }
+  #story .storyLead .eyebrow {
+    letter-spacing: 0.1em;
+    font-size: 10px;
+  }
+  #story .storyLead .actions {
+    display: flex;
+  }
+  #story .receipt-wrap {
+    width: min(100%, 470px);
+    margin: auto;
+  }
+  #story .receipt-total strong {
+    font-size: 29px;
+  }
+  #seriesNav {
+    gap: 13px;
+  }
+  #seriesNav a,
+  #seriesNav button {
+    font-size: 12px;
+  }
+  #seriesNav a:last-child {
+    display: none;
+  }
+  #story .authorship {
+    gap: 16px;
+  }
+}
+@media (max-width: 390px) {
+  #story .storyLead .button {
+    padding: 10px 8px;
+  }
+  #basisButtons button {
+    font-size: 12px;
+  }
+  #story .receipt-total strong {
+    font-size: 25px;
+  }
+  #story .receipt-wrap {
+    padding: 20px 10px 28px;
+  }
+  #story .receipt {
+    padding: 20px 14px;
+  }
+  #seriesNav {
+    gap: 10px;
+  }
+  #seriesNav a,
+  #seriesNav button {
+    font-size: 11px;
+  }
+}
+
+.backOverview {
+  font-weight: bold;
+}
+@media (max-width: 760px) {
+  .nav-links .backOverview {
+    display: block;
+  }
+  .nav-links a[href="#process"] {
+    display: none;
+  }
+}
+@media print {
+  #story .storyLead {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #story .storyLead h1 {
+    font-size: 45px;
+  }
+  #story .storyLinks,
+  #story .actions,
+  #story .fine {
+    display: none;
+  }
+  #story .journey,
+  #story .authorship {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 15px 0;
+    gap: 24px;
+  }
+  #story .journey h2,
+  #story .authorship h2 {
+    font-size: 26px;
+  }
+  #story p,
+  #story .storyLead .lead {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}

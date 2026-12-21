@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 244" width="860" height="244" role="img" aria-labelledby="title desc">
+<title id="title">Before the First Order · Sample opening count</title>
+<desc id="desc">Mozzarella is 8 kg below the record, flour matches, and sauce is 9 kg over. The net of plus 1 kg masks 17 kg in absolute discrepancies.</desc>
+<rect width="860" height="244" fill="#f7f3e9" rx="12"/>
+<g fill="#263d32" font-family="Arial,Helvetica,sans-serif">
+<text x="32" y="36" font-size="14" fill="#a63827" font-weight="bold" letter-spacing="2">01 / OPENING COUNT</text>
+<text x="32" y="80" font-family="Georgia,serif" font-size="32" letter-spacing="-1">A one-kilo surplus?</text>
+<text x="32" y="119" font-size="17">17 kg in absolute differences.</text>
+<text x="32" y="146" font-size="17">Only +1 kg when combined.</text>
+<text x="32" y="210" font-size="14">Last Slice Pizzeria · Sample data</text>
+<path d="M315 26V218" stroke="#c2cabb" stroke-dasharray="5 5"/>
+<text x="344" y="38" font-size="16" font-weight="bold">Counted minus recorded stock (kg)</text>
+<path d="M625 59V222" stroke="#82947f"/>
+<g font-size="17"><text x="344" y="92">Mozzarella</text><text x="344" y="147">Flour</text><text x="344" y="202">Tomato sauce</text></g>
+<rect x="513" y="72" width="112" height="26" fill="#b63e2b" rx="3"/>
+<circle cx="625" cy="140" r="5" fill="#263d32"/>
+<rect x="625" y="182" width="126" height="26" rx="3" fill="#345642"/>
+<g font-weight="bold" font-size="17"><text x="503" y="92" fill="#a63827" text-anchor="end">−8</text><text x="640" y="147">0</text><text x="764" y="202">+9</text></g>
+</g></svg>

@@ -1,0 +1,129 @@
+.stress-check {
+  margin-top: 36px;
+}
+.stress-strip,
+.trial {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.stress-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  background: var(--sage);
+  border-radius: 7px 7px 0 0;
+  padding: 14px 20px;
+}
+.trials {
+  border: 1px solid var(--line);
+  border-radius: 0 0 7px 7px;
+  background: var(--white);
+}
+.trial {
+  display: grid;
+  grid-template-columns: 1.45fr 1.08fr 0.9fr 0.9fr 0.9fr 1fr 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  line-height: 1.35;
+}
+.trial + .trial {
+  border-top: 1px solid var(--line);
+}
+.trial-head,
+.trial small {
+  font: 12px/1.5 var(--sans);
+  color: #536451;
+}
+.trial-head {
+  font-weight: bold;
+  padding-block: 10px;
+}
+.trial-name b {
+  font: 20px/1.25 var(--serif);
+  letter-spacing: -0.025em;
+}
+.trial small {
+  display: block;
+  margin-top: 2px;
+}
+.trial div:not(.trial-name) > small:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 960px) {
+  .trial {
+    padding-inline: 13px;
+    gap: 10px;
+  }
+  .trial:not(.trial-head) {
+    font-size: 13px;
+  }
+}
+@media (max-width: 820px) {
+  .stress-strip b {
+    flex-basis: 100%;
+  }
+  .trials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trial {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 10px 12px;
+    padding: 16px;
+  }
+  .trial:nth-child(odd) {
+    border-left: 1px solid var(--line);
+  }
+  .trial-head {
+    display: none;
+  }
+  .trial div:not(.trial-name) > small:first-child {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    margin: 0 0 3px;
+  }
+  .trial-name {
+    grid-column: 1 / -1;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .trial .button {
+    align-self: center;
+  }
+}
+@media (max-width: 590px) {
+  .stress-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 16px;
+    font-size: 13px;
+    column-gap: 8px;
+  }
+  .stress-strip > :first-child,
+  .stress-strip > :last-child {
+    grid-column: 1 / -1;
+  }
+  .trials {
+    display: block;
+  }
+  .trial:nth-child(odd) {
+    border-left: 0;
+  }
+}
+@media print {
+  .trial .button {
+    display: none;
+  }
+  .trial {
+    break-inside: avoid;
+  }
+}

@@ -1,84 +1,61 @@
-# Before the First Order
+# Last Slice Pizzeria
 
-**A daily inventory count for a system you can’t quite trust.**
+**Inventory reconciliation and supply planning** · An interactive case study by [Olivia N. Wright](https://oliviawright.me)
 
-An operations engineering case study by **Olivia N. Wright**, with a hands-on demo at the fictional **Last Slice Pizzeria**. It translates a real manufacturing problem into a setting anyone can understand: usage, receipts, and moves aren’t reliably captured, so every morning starts with physical verification.
+[**Try the connected demo →**](https://wrig8202.github.io/inventory-count-tool/) · [Count the kitchen yourself](https://wrig8202.github.io/inventory-count-tool/#start) · [Test a busier dinner](https://wrig8202.github.io/inventory-count-tool/forecast/#simulate)
 
-- [Case study](https://wrig8202.github.io/inventory-count-tool/)
-- [Interactive demo](https://wrig8202.github.io/inventory-count-tool/demo.html)
-- [Project write-up](https://wrig8202.github.io/inventory-count-tool/project-writeup.html)
+[![On Friday the recorded balance predicts 6 kg of mozzarella left at close. The physical count predicts a shortage at 7 PM and 2 kg of unmet demand.](portfolio/friday.svg)](https://wrig8202.github.io/inventory-count-tool/)
 
-## Try it in about two minutes
+The kitchen has a kilo more inventory than the records show. Can it get through dinner? **It depends on which ingredient is missing.**
 
-Open `demo.html` and choose **Start the opening count**. No upload, account, installation, or setup is needed.
+I built Last Slice around a question I had while working in manufacturing. Could another planner spot a shortage between physical counts without repeating the walk or calling me? I recreated that decision in a fictional pizzeria so you can follow the same observation from a cooler shelf to a shift plan.
 
-1. **Walk-in cooler:** enter 2 cases of mozzarella. At 2 kg each, that is 4 kg against 12 kg in the system.
-2. **Dry storage:** enter 4 bags of flour. At 25 kg each, the physical count matches the 100 kg recorded.
-3. **Prep station:** enter 3 tubs of sauce. At 3 kg each, there are 9 kg that the system did not record.
-4. Read the opening brief and download your count CSV.
+## Try It in Two Minutes
 
-You can enter different quantities, including zero and partial containers, to explore the calculations. Save each change before advancing. Zero is a checked, empty location; an uncounted ingredient stays unknown. Previous stops can be revisited and saved without duplicating their entries.
+1. **Switch the opening balance.** On the [landing page](https://wrig8202.github.io/inventory-count-tool/), toggle between **On file** and **Counted**. Friday demand stays at 6 kg. Changing the opening balance from 12 kg to 4 kg moves the kitchen from a comfortable surplus to a 7 PM shortage.
+2. **Follow the count.** Choose **Review the count**, then **Open dinner forecast**. The 8 kg inventory discrepancy and the 2 kg service shortage answer different questions. One tells the team what to investigate. The other tells the shift lead how much cheese to pick up.
+3. **Challenge the plan.** One 2 kg case by 4 PM covers a normal Friday. Try a 30% dinner rush and a six-hour delivery delay. Even two cases leave 1.2 kg of demand uncovered at Saturday lunch.
 
-The brief is calculated from your inputs. The sample observations yield **two corrections** and **one ingredient below a day of stock**. These are synthetic demo results, not business performance claims.
+## Explore the Two Case Studies
 
-## What the tool demonstrates
+| Case study | Decision | Go deeper |
+| --- | --- | --- |
+| [**01 · Before the First Order**](https://wrig8202.github.io/inventory-count-tool/count/) | Where did the inventory discrepancy occur? Verify each location, count blind or with system guidance, and reconcile units. | [Counting rules](count/README.md) · [Model](count/src/count.js) |
+| [**02 · Before the Dinner Rush**](https://wrig8202.github.io/inventory-count-tool/forecast/) | When will stock run out? Test pickups, supplier delays and demand changes, then export a seven-day shift plan. | [Forecast assumptions](forecast/README.md) · [Model](forecast/src/forecast.js) · [Python check](forecast/analysis/friday-check.ipynb) |
 
-- **Guided route:** one location and one primary action at a time.
-- **Visible conversions:** container quantity × standard weight = kilograms.
-- **Reconciliation:** expected and actual quantities remain attached to location and ingredient.
-- **Planning context:** counted containers ÷ sample daily demand gives days of stock.
-- **Inbound discipline:** a sample mozzarella delivery remains inbound until received, and cannot be received twice.
-- **Handoff:** CSV exports carry counts, variance, and status into the next planning step.
+The connected demo passes a completed count directly to the forecast. To use the tools separately, download the opening CSV from the count and select **Import count CSV** in the forecast. You can also try a [sample opening CSV](forecast/examples/opening-count-v2.csv). Earlier count exports remain supported.
 
-**Explore the full workspace** opens the existing inventory engine with the same counts. It supports storage validation, additional counts, receiving, reconciliation, demand edits, exports, backup/restore, and discrepancy history. The pizzeria configuration uses container equivalents: one mozzarella case is 2 kg, one flour bag is 25 kg, and one sauce tub is 3 kg. Advanced demand fields use containers/day.
+## What I Designed
 
-The sample delivery reference is `DEMO-01`: 4 mozzarella cases (8 kg), expected tomorrow at 8:00 AM. Counted stock plus inbound is an arithmetic coverage comparison before intervening consumption, not a projected stock balance at arrival. A tomorrow delivery must not be assumed to solve today’s shortage.
+- **A count the next shift can trace.** Each observation keeps its location, unit, time and audit ID. An empty shelf is a verified zero. A skipped shelf is still unknown.
+- **A forecast that distinguishes a promise from a receipt.** A scheduled delivery can affect a projection. Only a confirmed receipt changes observed stock. A late truck cannot erase an earlier shortage.
+- **A way to check the decision.** The shift export carries the original audit ID. A separate Python notebook reproduces the Friday calculation independently of the JavaScript model.
 
-## The real problem and the limits of the result
+I designed the workflow, defined the inventory and forecasting rules, and tested the handoff. I used AI assistance for implementation and testing. All quantities and service outcomes are simulated. In a live operation, I would track warning time, missed shortages and repeat counts across comparable shifts.
 
-The original daily manufacturing count took roughly two hours. The tool brings entry, conversion, and discrepancy capture into a single workflow, reducing opportunities for manual arithmetic and duplicate transcription.
+## Run Locally
 
-A measured after-time has not been supplied. The case study therefore includes an **explicitly illustrative**, editable time-savings calculator, rather than claiming a verified percentage reduction. Its annual scenario uses five counts per week and 48 weeks per year. The short demo duration is not a full-count time study.
+Open [index.html](index.html) from a downloaded copy of this repository. The connected experience works offline as a single file, without an account, server or build step. The two standalone entry points are [count/index.html](count/index.html) and [forecast/index.html](forecast/index.html).
 
-This tool does **not** fix upstream scanning or transaction discipline by itself. It improves the daily verification workflow and exposes discrepancies for follow-up. It does not automatically update any external inventory system.
+Use fictional data. The browser stores count drafts and snapshots locally. Export the shift plan before refreshing the forecast. Older walkthrough entries are shown for reference when available, and the new count starts with fresh observations.
 
-## Files and implementation
+## Build and Verify
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Problem, solution, engineering contribution, and illustrative savings calculator |
-| `demo.html` | Guided pizzeria demo and the underlying inventory workspace |
-| `project-writeup.html` | Situation, task, actions, results, design rationale, and limitations |
-| `tests/demo.cjs` | Real-browser behavior and responsive-layout checks |
-
-The three pages are self-contained HTML with inline CSS and vanilla JavaScript. They require no application dependencies or build step. Fonts use local fallbacks; there are no external font, image, analytics, or data requests. Open the files locally to use them offline, or serve them as static files. GitHub Pages can serve the root of the repository.
-
-The guided demo uses the existing configuration-driven counting engine. `CONFIG`, `DEMO_FYT`, and the small `stops` list near the end of `demo.html` define the fictional scenario.
-
-### Saving and restarting
-
-Progress is saved in this browser using namespaced `localStorage` keys (`last_slice_*`). The guide and workspace can resume after reload. If storage is unavailable, counts remain usable in the current tab and the guide tells you to export before leaving.
-
-**Restart demo** asks before clearing demo counts, receipts, demand overrides, and discrepancy history. It restores the original synthetic observations and sample delivery. It does not clear unrelated browser storage. Exports and backups download to your device; counts are not sent to a server.
-
-Use this as a portfolio demonstration, not a production inventory system. The advanced import formats are inherited from the original engine and are not required for the walkthrough.
-
-## Verification
-
-Install the development-only browser dependency and run:
+Edit the [landing page](portfolio/), [count source](count/src/) or [forecast source](forecast/src/), then regenerate the three HTML files with Node.js 20 or newer. The [build scripts](scripts/) embed the models and interface in each page. The original `demo.html` and `project-writeup.html` links still open the count and its design notes.
 
 ```sh
-npm install --no-save playwright
-npx playwright install chromium
-node tests/demo.cjs
+npm run build
+npm test
 ```
 
-The test starts its own local server and checks the guided flow, invalid/zero/partial entries, editing without duplication, unit conversion, days of stock, inbound versus receipt, duplicate receipt protection, CSV values, reset confirmation/cancellation, reload persistence, and horizontal overflow at 375, 768, and 1440 pixels.
+For the full browser suite, install the development dependency and Chromium.
 
-Optional environment variables: `BROWSER_EXECUTABLE` selects an existing Chromium binary; `QA_DIR` saves desktop/mobile screenshots to an existing directory.
+```sh
+npm install
+npx playwright install chromium
+npm run verify
+```
 
----
+`npm run verify` checks that the generated pages match their sources, runs the model tests and exercises browser workflows at mobile and desktop widths. Set `BROWSER_EXECUTABLE` to use an existing Chromium installation. The [end-to-end tests](tests/) cover the shared audit ID, draft isolation, legacy links and publishing under a GitHub Pages project path.
 
-All business names, ingredients, quantities, locations, demand, and deliveries are fictional. The operational problem is based on real manufacturing work, with employer details removed. **Designed by Olivia N. Wright with AI-assisted development.**
-
-[oliviawright.me](https://oliviawright.me)
+[Portfolio](https://oliviawright.me) · [GitHub](https://github.com/wrig8202)

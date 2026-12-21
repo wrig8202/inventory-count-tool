@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="288" viewBox="0 0 940 288" role="img" aria-labelledby="title desc">
+  <title id="title">One kilo ahead. Out by 7 PM.</title>
+  <desc id="desc">Projected mozzarella on Friday. The 12 kg on file would leave 6 kg at close. Starting with 4 kg counted, the kitchen reaches zero at 7 PM and misses 2 kg of demand.</desc>
+  <rect width="940" height="288" rx="12" fill="#f7f3e9"/>
+  <g fill="#263d32" font-family="Arial,Helvetica,sans-serif">
+    <text x="32" y="41" font-weight="bold" letter-spacing="2" font-size="14" fill="#a63827">LAST SLICE / FRIDAY</text>
+    <g font-family="Georgia,serif" font-size="39" letter-spacing="-1.5">
+      <text x="32" y="104">One kilo ahead.</text>
+      <text x="32" y="150" font-style="italic" fill="#ad3926">Out by 7 PM.</text>
+    </g>
+    <g font-size="17">
+      <text x="32" y="202">9 kg of extra sauce hides an</text>
+      <text x="32" y="228">8 kg gap in mozzarella.</text>
+    </g>
+    <path d="M340 25V263" stroke="#b7bdaf" stroke-dasharray="5 5"/>
+    <text x="372" y="41" font-size="17" font-weight="bold">Mozzarella remaining during service (kg)</text>
+    <rect x="734" y="77" width="60" height="144" fill="#f5ded4"/>
+    <path d="M404 77H794 M404 125H794 M404 173H794 M404 221H794" stroke="#a8b5a6" stroke-dasharray="4 4"/>
+    <g text-anchor="end" font-size="15">
+      <text x="392" y="82">12</text><text x="392" y="130">8</text><text x="392" y="178">4</text><text x="392" y="226">0</text>
+    </g>
+    <g fill="none" stroke-width="4" stroke-linejoin="round">
+      <path d="M404 77H494L584 101H674L794 149" stroke="#36594b" stroke-dasharray="8 5"/>
+      <path d="M404 173H494L584 197H674L734 221H794" stroke="#ad3926"/>
+    </g>
+    <g font-size="16" font-weight="bold">
+      <text x="807" y="144">On file</text>
+      <text x="807" y="165" font-weight="normal">6 kg left</text>
+      <g fill="#ad3926">
+        <circle cx="734" cy="221" r="6"/>
+        <text x="807" y="216">Counted</text>
+        <text x="807" y="237" font-weight="normal">2 kg short</text>
+      </g>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="404" y="251">8 AM</text><text x="494" y="251">11 AM</text>
+      <text x="584" y="251">2 PM</text><text x="674" y="251">5 PM</text>
+      <text x="734" y="251" fill="#ad3926" font-weight="bold">7 PM</text><text x="794" y="251">9 PM</text>
+    </g>
+  </g>
+</svg>

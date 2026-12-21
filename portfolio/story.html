@@ -1,0 +1,49 @@
+<section id="story" hidden>
+  <div class="hero storyLead">
+    <div>
+      <div class="eyebrow">Last Slice Pizzeria / Supply Chain Analytics</div>
+      <h1>One kilo ahead.<br><em>Out by 7 PM.</em></h1>
+      <p class="lead">The opening count found 9 kg of extra sauce and 8 kg less mozzarella than expected. The kitchen comes out ahead on paper. It still runs out of cheese during dinner.</p>
+      <p>I built two tools around a problem I saw in manufacturing. How could the next planner spot a shortage without repeating the count or calling me?</p>
+      <div class="actions">
+        <a class="button red" id="sampleLink" href="#sample">Review the count <span aria-hidden="true">↗</span></a>
+        <button class="button light" data-jump-forecast>See the forecast <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="fine">Both paths use the same fictional Friday. No account or file needed.</p>
+    </div>
+    <div class="receipt-wrap">
+      <div class="receipt">
+        <div class="receipt-name">Last Slice</div>
+        <div class="receipt-sub">Friday / Mozzarella</div>
+        <div id="basisButtons" role="group" aria-label="Compare the opening balance">
+          <button data-basis="system" aria-pressed="false">On file · 12 kg</button>
+          <button data-basis="stock" aria-pressed="true">Counted · 4 kg</button>
+        </div>
+        <div class="receipt-line"><span>Friday demand</span><b>6 kg</b></div>
+        <div class="receipt-line"><span>Next 8 kg delivery</span><b>Sat, 8 AM</b></div>
+        <div class="receipt-rule" id="storyResult" aria-live="polite"></div>
+        <div id="storyPlot"></div>
+        <p class="fine">Switch the opening balance to see how the same service plan changes.</p>
+      </div>
+    </div>
+  </div>
+  <div class="checker" aria-hidden="true"></div>
+  <div class="journey">
+    <section>
+      <div class="eyebrow">01 / Inventory reconciliation</div>
+      <h2>Before the First Order</h2>
+      <p>I shadowed a counter moving between storage and production. When the total was off, the team had to retrace the walk. I kept the location, expected balance and observation together so a reviewer could start at the right shelf.</p>
+      <div class="storyLinks"><a href="#case">Read the case study ↗</a><a href="#start">Count it yourself ↗</a></div>
+    </section>
+    <section>
+      <div class="eyebrow">02 / Supply planning</div>
+      <h2>Before the Dinner Rush</h2>
+      <p>I modeled usage between deliveries so a shift lead could plan around a shortage. A 2 kg pickup covers a normal Friday. Even two extra cases can leave a gap at Saturday lunch if dinner is busier and the truck is late.</p>
+      <div class="storyLinks"><button data-jump-forecast="case">Read the case study ↗</button><button data-jump-forecast="simulate">Test a busier dinner ↗</button></div>
+    </section>
+  </div>
+  <section class="authorship">
+    <div><div class="eyebrow">My contribution</div><h2>From floor observation<br>to shift handoff.</h2></div>
+    <div><p>I designed the workflow and defined the counting, forecasting and reconciliation rules. I used AI to help implement the interface and tests. The browser runs both JavaScript models locally, with a separate Python check for the Friday calculation.</p><p>I would measure warning time, repeat counts and missed shortages on comparable shifts. All results here are illustrative.</p></div>
+  </section>
+</section>

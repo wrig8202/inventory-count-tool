@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Will the mozzarella last through Friday dinner? A hands-on inventory forecast and operations engineering case study by Olivia N. Wright.">
+<title>Before the Dinner Rush — Olivia N. Wright</title>
+<style>/*BASE*/
+/*STYLE*/</style>
+</head>
+<body data-home="case">
+<a href="#main" class="skip">Skip to content</a>
+<div class="shell">
+<header class="nav"><a class="identity" href="#case">Olivia N. Wright<small>Operations × design × technology</small></a>
+<nav class="nav-links" aria-label="Main navigation"><a href="../index.html" class="backOverview">Both cases</a><a href="#case">Case study</a><a href="#process">The process</a><a href="#start" id="tryLink">Try the demo ↗</a></nav></header>
+<main id="main" tabindex="-1">
+<noscript>This forecast runs locally. Enable JavaScript to open the interactive demo.</noscript>
+<div id="start" hidden>
+<section class="welcome-grid">
+<div>
+<div class="eyebrow">Last Slice Pizzeria / Case study 02</div>
+<h1>Before the<br><em>dinner rush.</em></h1>
+<p class="welcome-kicker">Will the mozzarella last through tonight?</p>
+<p class="lead">It’s Friday morning. The kitchen counted 4 kg of mozzarella. Today’s orders will take 6 kg. The next truck arrives Saturday at 8 AM.</p>
+<p>Test a 4 PM pickup. Then see what happens when demand rises and the truck runs late.</p>
+<div class="actions"><a class="button red" href="#brief" id="begin">Start the forecast <span aria-hidden="true">↗</span></a><button class="button light" data-csv>Import count CSV</button></div>
+<p class="fine" id="startSource">Use the sample count or bring your CSV from <a href="../count/index.html#start" target="_blank" rel="noopener">Before the First Order ↗</a>.<br>About 2 minutes · Fictional data · Runs in your browser</p>
+<div class="welcome-steps"><span>01 · Check stock</span><span>02 · Test the rush</span><span>03 · Plan a pickup</span></div>
+</div>
+<!--RECEIPT-->
+</section><div class="checker"></div>
+</div>
+<div id="case" hidden>
+<section class="hero"><div><div class="eyebrow">Before the Dinner Rush / Case study 02</div>
+<h1>Dinner at 5 PM.<br><em>Out by 7 PM.</em></h1>
+<p class="lead">I built a forecast so another planner could see when stock would run out between physical counts. Here, the next truck arrives on Saturday. A 2 kg pickup on Friday can keep dinner service running.</p>
+<div class="actions"><a class="button red" href="#brief">Try the forecast ↗</a><button class="button light" data-csv>Import count CSV</button></div>
+<p class="fine">Supply planning · Fictional kitchen data · Works offline</p>
+</div><!--RECEIPT--></section>
+<div class="checker"></div>
+<div class="meta"><div><span>My role</span><strong>Workflow design · forecasting · validation</strong></div><div><span>The tool</span><strong>Verified count → outlook → shift plan</strong></div><div><span>Built for handoff</span><strong>Opening count + delivery record</strong></div></div>
+<section class="section"><div class="section-head"><div><div class="eyebrow">01 / The problem</div><h2>How long can we trust<br>an opening count?</h2></div><p class="lead">In manufacturing, I could walk the floor to check stock. The harder question was whether the next shift could see a shortage coming without repeating that walk.</p></div>
+<div class="cards">
+<article class="card"><span class="num">01 — RECORDS</span><h3>12 kg on file.</h3><p>The system balance suggests two days of supply. A planner looking only at that number would see no reason to call the supplier.</p></article>
+<article class="card"><span class="num">02 — OBSERVATION</span><h3>4 kg on the shelf.</h3><p>The morning count changes the decision. Two cases of mozzarella cover lunch and only part of dinner.</p></article>
+<article class="card"><span class="num">03 — TIMING</span><h3>8 kg on the way.</h3><p>Adding the shipment to today’s stock hides a two-hour gap. Saturday’s truck arrives after Friday’s last order.</p></article></div></section>
+<section class="section"><p class="quote">“Could the person covering my shift see the problem early enough to do something about it?”<small>The design question</small></p></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">02 / The solution</div><h2>Give the next shift<br>a decision to make.</h2></div><p class="lead">A saved count anchors the forecast. Demand draws it down during service. Expected arrivals support the plan. A shift lead can replay the day using confirmed receipts alone. A shortfall stays visible even after stock recovers.</p></div>
+<div class="cards">
+<article class="card"><span class="num">01 — START</span><h3>Verify the source.</h3><p>Compare the count with the record. In the sample, the record hides a mozzarella shortage and raises a false alarm about sauce.</p></article>
+<article class="card"><span class="num">02 — TEST</span><h3>Change the timing.</h3><p>Try a busier dinner and a six-hour delay together. Even after buying two extra cases, the kitchen runs short at 12:12 PM on Saturday.</p></article>
+<article class="card"><span class="num">03 — ACT</span><h3>Cover the gap.</h3><p>Borrow a case from the other kitchen. Friday’s gap closes. The supplier still owes exactly what it owed before the transfer.</p></article></div>
+<div class="actions"><a class="button" href="#brief">Open the morning brief ↗</a><a class="button light" href="#process">Explore the design decisions</a></div></section>
+<section class="section"><div class="split"><div><div class="eyebrow">03 / What changes</div><h2>A warning at 8 AM.<br>A decision by 4 PM.</h2><p class="lead">In the sample, the shift lead can plan for a 7 PM shortage eleven hours ahead. A 2 kg pickup at 4 PM covers dinner under normal demand.</p><p>In a pilot, I’d track the warning time before a shortage, extra counts requested, and missed or false alerts. A shift handoff would test whether another planner can reach the same decision.</p><p class="fine">All example quantities and outcomes are synthetic. No operational savings are claimed.</p></div>
+<div class="callout"><div class="eyebrow">Try the math / sample Friday</div><h3>What if dinner gets busier?</h3><p>The kitchen starts with 4 kg. Lunch uses 2 kg and a typical dinner takes 4 kg more.</p><label class="calc-label" for="teaser">Dinner demand <output id="teaserVal">+0%</output></label><input id="teaser" type="range" min="0" max="60" step="5" value="0"><div class="calc-result" id="teaserResult" aria-live="polite"></div><p class="fine">The pickup covers Friday’s unmet demand under the selected assumption. You can test delayed and partial shipments in the simulator.</p></div>
+</div></section>
+</div>
+<article class="article" id="process" hidden>
+<div class="eyebrow">Behind the project / Last Slice 02</div>
+<h1>How a count becomes<br><em>a forecast.</em></h1>
+<p class="lead">A count has a short shelf life. I wanted the next person at the desk to know what had been verified, what was still an assumption, and when to intervene.</p>
+<div class="actions"><a class="button red" href="#brief">Open the brief ↗</a><a class="button light" href="../count/index.html" target="_blank" rel="noopener">Read case 01 ↗</a></div>
+<section><div class="eyebrow">01 / Starting point</div><h2>Keep the evidence.</h2><p>I started by shadowing a physical inventory count. The original problem was tracing a disagreement back to the location where someone saw it. Once we had a structured record, the next question was how to keep that count useful between floor walks.</p>
+<p>A complete opening count carries verified kilograms for mozzarella, flour and tomato sauce. Assisted counts keep the original system balances for comparison. Blind counts leave them unknown. A focused review can help investigate a discrepancy, but it cannot establish stock for the entire kitchen.</p><p>The latest opening file can also supply each ingredient’s daily demand. A blank uses the sample rate. A recorded zero means the kitchen expects no demand for that ingredient.</p></section>
+<section><div class="eyebrow">02 / Method</div><h2>Put events in order.</h2>
+<p>The shift plan covers Friday through Thursday. The optional second week repeats the original orders and daily rates, starting from the first Thursday’s closing balance. Each begins with the prior closing stock. The sample assumes one third of daily demand falls evenly from 11 AM to 2 PM, and two thirds from 5 PM to 9 PM. A busier Friday changes dinner alone.</p>
+<table class="story"><thead><tr><th>Ingredient</th><th>Friday opening</th><th>Daily demand</th><th>Next load</th></tr></thead>
+<tbody><tr><td>Mozzarella</td><td>4 kg</td><td>6 kg</td><td>Sat · 8 kg</td></tr><tr><td>Flour</td><td>100 kg</td><td>25 kg</td><td>Tue · 100 kg</td></tr><tr><td>Tomato sauce</td><td>9 kg</td><td>3 kg</td><td>Mon · 12 kg</td></tr></tbody></table>
+<p>A delivery that arrives during service splits that service into two intervals. Until it arrives, orders can use only stock already available. At each interval I deduct the quantity served and record anything the kitchen couldn’t supply. Missed orders stay missed. The next truck replenishes the shelf for future orders.</p>
+<div class="callout"><h3>The Friday calculation</h3><p>4 kg at opening − 2 kg for lunch = 2 kg left at 5 PM.<br>4 kg over four dinner hours = 1 kg per hour.<br>At 7 PM, the last 2 kg are gone. Two hours of demand remain.</p></div></section>
+<section><div class="eyebrow">03 / Design choices</div><h2>Make the assumptions easy to challenge.</h2>
+<ul><li><b>Opening stock.</b> An explicit zero is meaningful. A missing ingredient requires a new export. Uploaded quantities replace the sample in full.</li>
+<li><b>Arrival times.</b> Saturday’s mozzarella delivery continues the original demo. Subsequent loads, service windows and a possible 4 PM pickup are fictional additions for scenario testing.</li>
+<li><b>Coverage.</b> The chart shows expected stock. Red segments mark unmet demand, even if an arrival restores stock later the same day. A zero balance at closing with no unserved demand is a covered service.</li>
+<li><b>Recommendations.</b> A 4 PM pickup can cover dinner. A lunch gap requires earlier intervention. The quick pickup uses the minimum kilograms. The scenario table rounds up to whole packs and checks the week again. It excludes waste, price and storage capacity.</li></ul></section>
+<section><div class="eyebrow">04 / Reconciliation</div><h2>What changed since the count?</h2>
+<p>At 3 PM, I’d expect to find 2 kg of mozzarella. If a shelf check finds 1.5 kg, there’s a 0.5 kg difference to investigate. A separate record of the count, receipts and estimated usage gives the next planner somewhere to start.</p>
+<p>In <a href="#coverage">Coverage</a>, check the same shift using planned supply, dispatched loads or receipts alone. A truck at the door has yet to add stock. A proposed pickup also drops out when its time passes without confirmation. A completed transfer adds stock and leaves supplier credit unchanged.</p>
+<p>In <a href="#delivery">Deliveries</a>, a 6 kg final receipt closes an 8 kg order 2 kg short. A partial receipt keeps the balance open. If the opening app supplies only a due time, the replay uses that time and labels the assumption.</p>
+<p>Each supplier has its own history. In the seven days before opening, one dairy delivered 2 kg less than ordered and another delivered 2 kg extra. The kitchen got exactly 42 kg in total. The individual balances tell the planner which dairy to call.</p></section>
+<section><div class="eyebrow">05 / Validation and impact</div><h2>Could the next planner run the shift?</h2>
+<p>I’d compare shifts using the forecast with comparable shifts using the original routine. I’d measure how early each shortage was flagged, how often a full recount was requested and whether the shift lead acted before the gap.</p>
+<p>The approach depends on reliable movement records between counts. In a live system I’d compare expected and actual consumption, confirm receipts, and request targeted checks where data quality slips. All quantities and outcomes here are synthetic. The example illustrates a decision I would test in a pilot.</p>
+<div class="actions"><a class="button" href="#simulate">Test a scenario ↗</a></div></section>
+</article>
+<section id="work" hidden>
+<div class="worktop"><div><div class="eyebrow" id="workspaceTime">Last Slice Pizzeria / Friday · 8 AM</div><h1 id="pageTitle"></h1></div><div class="source"><span class="fine" id="activeSource"></span><button class="button light small" data-csv>Import count CSV</button></div></div>
+<nav class="subnav" aria-label="Forecast workspace">
+<a href="#brief">Morning brief</a><a href="#coverage">Coverage</a><a href="#outlook">Inventory outlook</a><a href="#delivery">Deliveries</a><a href="#simulate">What if?</a><a href="#action">Action center</a>
+</nav>
+<div class="bar"><div id="picks" role="group" aria-label="Ingredient"></div><div class="utilities"><button class="text-button" id="useSample" hidden>Use sample count</button><button class="text-button" id="reset">Reset scenario</button></div></div>
+<div id="content"></div>
+<p class="fine modelnote">Fictional service week · All quantities in kg · <a href="#process">How the forecast works</a></p>
+</section>
+</main>
+<footer class="footer"><a class="seriesLink" href="../index.html">Last Slice Pizzeria ↗</a><span>Olivia N. Wright · AI-assisted development · v<!--VERSION--></span><span><a href="../count/index.html" target="_blank" rel="noopener">Case 01 ↗</a> &nbsp; <a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio ↗</a></span></footer>
+</div>
+<dialog id="importDialog" aria-labelledby="importTitle">
+<div class="dialoghead"><div class="eyebrow">From the opening brief</div><button class="close" id="cancel" aria-label="Close import">×</button></div>
+<h2 id="importTitle">Bring your count.</h2>
+<p>In <a href="../count/index.html#start" target="_blank" rel="noopener">Before the First Order ↗</a>, complete the full kitchen count and download the opening CSV. Choose that file here. A partial review cannot start the forecast. Add a matching delivery CSV separately in Deliveries.</p>
+<div id="drop"><label for="file">Drop a count CSV or choose a file</label><input type="file" accept=".csv,text/csv" id="file"></div>
+<p id="importError" role="alert" class="error"></p>
+<div id="preview"></div>
+<div class="actions"><button class="button red" id="apply" disabled>Use this count ↗</button><button class="button light" id="sampleFile">Download sample CSV</button></div>
+<p class="fine">Your file stays in this tab. The forecast starts Friday at 8 AM with your counts and any supplied daily demand. Applying a new file resets scenario changes. Refresh to clear your session.</p>
+</dialog>
+<div id="status" role="status" aria-live="polite"></div>
+<script>/*MODEL*/</script>
+<script>/*APP*/</script>
+
+</body>
+</html>
