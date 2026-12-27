@@ -2,7 +2,7 @@
 
 **Inventory forecasting · Olivia N. Wright · Last Slice Pizzeria 02**
 
-[**See the 7 PM warning**](https://wrig8202.github.io/inventory-count-tool/forecast/#brief) · [Test a busier dinner](https://wrig8202.github.io/inventory-count-tool/forecast/#simulate) · [Explore both cases](https://wrig8202.github.io/inventory-count-tool/)
+[**See the 7 PM warning**](https://wrig8202.github.io/inventory-count-tool/forecast/#brief) · [Test a busier dinner](https://wrig8202.github.io/inventory-count-tool/forecast/#simulate) · [Explore the series](https://wrig8202.github.io/inventory-count-tool/)
 
 I wanted another planner to see a shortage coming between physical counts without calling me. I designed a browser-based forecast that separates observed stock, expected arrivals and confirmed receipts, then calculates the first service window the kitchen cannot cover.
 
@@ -23,6 +23,14 @@ Open `forecast/index.html` in a browser and select **Try the demo**, or [start w
 3. Select **Test a change**, then **+30% rush**. Friday's dinner now falls short by 3.2 kg. Test a 4 PM pickup and check what happens to the shaded shortage window.
 4. Select **Delay 6 hours**. Saturday's truck now arrives after lunch. Look at the other ingredients, too. A busier Friday affects the whole kitchen.
 5. Review **Action center**. Print a shift plan or export its 21 daily inventory rows. The tool never places an order.
+
+## Follow the same shelf into Case 03
+
+The forecast uses the 4 kg physically counted. [Behind the Counter](../accuracy/) investigates why the record still showed 12 kg. Testing an earlier transfer time in that report never changes the planning quantity.
+
+## Follow the dairy order into Case 04
+
+[At the Back Door](../receiving/) uses this service model to compare two choices at one receiving door. Its v2 receipt carries the confirmed amount and original due time. Use its shift log for the exact Saturday gate and unload times.
 
 ## Bring your own opening count
 

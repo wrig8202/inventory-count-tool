@@ -1,0 +1,876 @@
+/* Case 03 shares the paper, type, ink and receipt with the opening count. */
+#accuracyApp {
+  --faint: #eef1e9;
+  --soft: #f7e3d8;
+  --sub: #526250;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#accuracyApp :is(section, div)[tabindex="-1"] {
+  scroll-margin: 14px;
+  outline: 0;
+}
+#accuracyApp .fine {
+  color: var(--sub);
+  font-size: 13px;
+}
+#accuracyApp .hero {
+  padding: 46px 0 48px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 7%;
+}
+#accuracyApp .hero h1 {
+  font-size: clamp(62px, 6.6vw, 90px);
+  margin-top: 18px;
+  line-height: 0.98;
+}
+#accuracyApp h2 {
+  margin-top: 10px;
+  text-wrap: balance;
+}
+#accuracyApp h3 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  letter-spacing: -0.03em;
+}
+#accuracyApp .hero .lead {
+  font-size: 19px;
+  color: var(--ink);
+  line-height: 1.55;
+  max-width: 45ch;
+  margin-top: 21px;
+}
+.ac-question {
+  font: bold 17px/1.5 var(--sans);
+  margin-top: 19px;
+}
+#accuracyApp .actions,
+.ac-links,
+.ac-between,
+.ac-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+#accuracyApp .actions {
+  margin-top: 17px;
+}
+#accuracyApp .actions .button span {
+  font-weight: 400;
+  white-space: nowrap;
+}
+#accuracyApp .button.red:hover {
+  background: #963220;
+}
+#accuracyApp .button.light:hover {
+  background: var(--sage);
+}
+.ac-links {
+  margin-top: 18px;
+  gap: 6px 24px;
+}
+.ac-links a,
+.ac-links button,
+.ac-text {
+  border: 0;
+  padding: 4px 0;
+  color: var(--ink);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: 600 14px/1.45 var(--sans);
+}
+.ac-links :is(a, button):hover,
+.ac-text:hover {
+  color: var(--red);
+}
+.ac-between {
+  justify-content: space-between;
+}
+#acOrigin {
+  margin-top: 13px;
+}
+#accuracyApp .receipt-wrap {
+  padding: 32px 26px 35px;
+  border-radius: 155px 155px 8px 8px;
+}
+#accuracyApp .receipt {
+  padding: 30px 29px 21px;
+  box-shadow: 0 16px 24px #263d3212;
+}
+#accuracyApp .receipt-name {
+  font-size: 37px;
+}
+#accuracyApp .receipt-sub {
+  margin: 10px 0 18px;
+  letter-spacing: 0.14em;
+}
+.ac-totals,
+.ac-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 13px;
+  text-align: center;
+}
+.ac-totals {
+  padding: 18px 0 5px;
+  border-top: 1px dashed #aeb8a7;
+}
+.ac-totals strong {
+  display: block;
+  font: clamp(34px, 3.75vw, 53px)/1.25 var(--serif);
+  letter-spacing: -0.055em;
+  position: relative;
+  margin-bottom: 8px;
+}
+.ac-totals svg {
+  position: absolute;
+  width: 92%;
+  max-width: 150px;
+  height: 126%;
+  left: 50%;
+  top: -9%;
+  transform: translateX(-50%) rotate(-4deg);
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+.ac-rline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 8px 0;
+}
+#accuracyApp .ac-rline.fine {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  padding: 0 0 4px;
+}
+.ac-rline:not(.fine) > span:first-child {
+  min-width: 90px;
+}
+.ac-rline b {
+  min-width: 52px;
+  text-align: right;
+}
+.ac-bar {
+  position: relative;
+  background: var(--faint);
+  flex: 1;
+  height: 9px;
+}
+.ac-bar i {
+  position: absolute;
+  height: 100%;
+  top: 0;
+}
+.ac-bar:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  background: #889780;
+}
+.ac-bottom {
+  padding-top: 14px;
+  margin-top: 12px;
+}
+.ac-bottom b {
+  display: block;
+  font: 32px/1.2 var(--serif);
+  letter-spacing: -0.05em;
+}
+.ac-bottom > div + div,
+.ac-totals > div + div {
+  border-left: 1px solid var(--line);
+}
+.ac-red {
+  color: var(--red);
+}
+.ac-split,
+.ac-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  padding: 48px 0;
+}
+.ac-split > *,
+.ac-columns > * {
+  min-width: 0;
+}
+#acLead,
+#acStory,
+#acReport {
+  border-bottom: 1px solid var(--line);
+}
+.ac-evidence,
+.ac-compare,
+.ac-docket,
+#acStage {
+  background: var(--white);
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.ac-evidence p {
+  margin: 8px 0 18px;
+}
+.ac-line {
+  display: grid;
+  grid-template-columns: 92px 1fr 52px;
+  align-items: center;
+  font-size: 14px;
+  gap: 14px;
+  padding: 8px 0;
+}
+.ac-line b {
+  text-align: right;
+}
+.ac-track {
+  background: var(--faint);
+  height: 15px;
+}
+.ac-track i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+.ac-track .is-over {
+  background: var(--ink);
+}
+.ac-docket {
+  transform: rotate(1.5deg);
+  box-shadow: 0 8px 16px #263d3210;
+  font:
+    14px/1.5 "Courier New",
+    monospace;
+}
+.ac-docket .ac-between {
+  letter-spacing: 0.08em;
+}
+.ac-clock {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.ac-clock:before {
+  content: "";
+  background: var(--line);
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 18px;
+  height: 1px;
+}
+.ac-clock div {
+  position: relative;
+  text-align: center;
+  background: var(--white);
+  padding: 0 5px;
+}
+.ac-clock div:nth-child(2) {
+  color: var(--red);
+}
+.ac-clock b {
+  display: block;
+  font-size: 23px;
+}
+#acTickets {
+  padding-bottom: 48px;
+}
+.ac-pair {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+.ac-pair button,
+.ac-dates button {
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid #a6b19f;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 43px;
+  border-radius: 4px 0 0 4px;
+}
+.ac-pair button + button,
+.ac-dates button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.ac-pair [aria-pressed="true"],
+.ac-dates button:enabled:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.ac-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ac-table tr {
+  border-bottom: 1px solid var(--line);
+}
+.ac-table th,
+.ac-table td {
+  padding: 13px 8px;
+  text-align: right;
+}
+.ac-table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.ac-table td:last-child,
+.ac-table th:last-child {
+  padding-right: 0;
+}
+.ac-table thead {
+  font-size: 11px;
+  color: var(--sub);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ac-table small {
+  display: block;
+  font-weight: 400;
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.ac-ticket {
+  margin-top: 14px;
+}
+#acResult {
+  margin-top: 18px;
+  background: var(--sage);
+  border-left: 3px solid var(--ink);
+  padding: 14px 20px;
+  font-size: 15px;
+}
+#acNext {
+  max-width: 690px;
+  margin: 38px 0 0;
+}
+#acReport {
+  padding: 46px 0;
+}
+#acSource,
+#acRows p.fine {
+  margin-top: 10px;
+}
+#acStage {
+  margin-top: 20px;
+}
+#acStage p {
+  margin: 6px 0;
+}
+#acStage [role="alert"] {
+  color: var(--red);
+}
+#acStage label {
+  display: block;
+  margin: 16px 0;
+}
+.ac-controls {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.ac-controls label {
+  font-size: 12px;
+  font-weight: bold;
+  flex: auto;
+}
+.ac-controls select,
+#acStage select {
+  display: block;
+  background: var(--white);
+  padding: 9px 12px;
+  font-size: 15px;
+  color: var(--ink);
+  border: 1px solid #a6b19f;
+  border-radius: 4px;
+  width: 100%;
+  height: 46px;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 5px;
+}
+.ac-dates {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: stretch;
+  margin-top: 5px;
+}
+.ac-dates select {
+  margin: 0;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}
+.ac-dates button {
+  font-size: 25px;
+  line-height: 1;
+  padding: 0;
+  background: var(--white);
+}
+.ac-controls .button {
+  min-height: 46px;
+}
+.ac-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 24px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 22px 0;
+  border-radius: 5px;
+}
+.ac-metrics > div {
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+}
+.ac-metrics > div + div {
+  border-left: 1px solid #ffffff42;
+}
+.ac-metrics span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ac-metrics b {
+  font: clamp(32px, 3.55vw, 46px)/1.15 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+}
+.ac-metrics small {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--sage);
+}
+.ac-columns {
+  align-items: start;
+  gap: 5%;
+  padding: 38px 0;
+}
+#acCalendar .ac-between {
+  font-size: 13px;
+  margin: 10px 0 16px;
+  color: var(--sub);
+}
+.ac-daily {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+  align-items: stretch;
+}
+.ac-daily > b {
+  font-size: 12px;
+  font-weight: 500;
+}
+.ac-daily button,
+.ac-blank {
+  border: none;
+  border-radius: 4px;
+  min-height: 56px;
+  background: #dfe9d9;
+  color: var(--ink);
+  display: grid;
+  align-content: center;
+  font-size: 15px;
+  padding: 4px 0;
+  line-height: 1.5;
+}
+.ac-blank {
+  background: transparent;
+}
+.ac-daily button span {
+  font-size: 12px;
+}
+.ac-daily .ac-gap {
+  color: #972e1a;
+  background: var(--soft);
+}
+.ac-daily .ac-empty {
+  background: #e4e2dc;
+}
+.ac-daily button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.ac-daily [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ac-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  font-size: 12px;
+}
+.ac-legend span:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  background: #cad9bf;
+}
+.ac-legend span:nth-child(2):before {
+  background: #e6bba5;
+}
+.ac-legend span:last-child:before {
+  background: #d4d2ca;
+}
+.ac-stops {
+  margin-top: 8px;
+}
+.ac-findings p {
+  font-size: 14px;
+  margin-top: 11px;
+}
+.ac-info {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 14px;
+}
+.ac-info summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.ac-info p,
+.ac-info ul {
+  max-width: 85ch;
+}
+.ac-why {
+  align-items: start;
+}
+.ac-why p:first-child {
+  margin-top: 0;
+}
+@media (max-width: 950px) {
+  #accuracyApp .hero {
+    gap: 4%;
+    grid-template-columns: 1.1fr 1fr;
+    padding: 34px 0;
+  }
+  #accuracyApp .hero .lead {
+    font-size: 17px;
+  }
+  #accuracyApp .receipt-wrap {
+    padding: 24px 15px 28px;
+  }
+  #accuracyApp .receipt {
+    padding: 24px 18px 20px;
+  }
+  #accuracyApp .actions {
+    gap: 8px;
+  }
+  #accuracyApp .actions .button {
+    font-size: 13px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .ac-split {
+    gap: 4%;
+  }
+  .ac-daily {
+    gap: 4px;
+  }
+  .ac-daily button span {
+    font-size: 11px;
+  }
+  .ac-table th,
+  .ac-table td {
+    padding: 12px 5px;
+  }
+  .ac-metrics > div {
+    padding: 0 14px;
+  }
+  .ac-rline {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .ac-columns {
+    grid-template-columns: 1fr 1.04fr;
+    gap: 3%;
+  }
+  .ac-docket,
+  .ac-evidence,
+  .ac-compare {
+    padding: 21px;
+  }
+  .ac-clock b {
+    font-size: 19px;
+  }
+}
+@media (max-width: 760px) {
+  #accuracyApp .hero,
+  .ac-columns,
+  .ac-split {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 30px 0;
+  }
+  #accuracyApp .hero h1 {
+    font-size: clamp(51px, 12vw, 68px);
+    margin-top: 12px;
+  }
+  #accuracyApp .hero .lead {
+    margin-top: 16px;
+  }
+  #accuracyApp .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+  }
+  #accuracyApp .actions .button {
+    flex: 1 1 auto;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .ac-links {
+    gap: 4px 16px;
+    margin-top: 12px;
+  }
+  .ac-links a,
+  .ac-links button {
+    font-size: 13px;
+  }
+  .ac-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .ac-metrics {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+    padding: 18px 0;
+  }
+  .ac-metrics > div:nth-child(3) {
+    border: 0;
+  }
+  .ac-ticket {
+    font-size: 13px;
+  }
+  #acReport {
+    padding: 32px 0 22px;
+  }
+  #acReport > .ac-between {
+    gap: 0;
+  }
+  #acTickets {
+    padding-bottom: 30px;
+  }
+  .ac-daily button span {
+    font-size: 12px;
+  }
+  .ac-pair button {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .ac-ticket,
+  .ac-ticket tbody {
+    display: block;
+  }
+  .ac-ticket thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ac-ticket tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    padding: 14px 0;
+  }
+  .ac-ticket td,
+  .ac-ticket th {
+    padding: 0;
+    text-align: left;
+  }
+  .ac-ticket td:before {
+    content: attr(data-l);
+    display: block;
+    color: var(--sub);
+    font-size: 11px;
+  }
+  .ac-ticket th {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ac-ticket th small {
+    margin: 0;
+  }
+  .ac-ticket {
+    margin-top: 4px;
+  }
+  .ac-evidence,
+  .ac-compare,
+  .ac-docket,
+  #acStage {
+    padding: 17px 15px;
+  }
+  .ac-line {
+    gap: 6px;
+  }
+  .ac-metrics {
+    row-gap: 18px;
+  }
+  .ac-metrics span {
+    font-size: 10px;
+    letter-spacing: 0.045em;
+  }
+  .ac-metrics b {
+    font-size: 28px;
+  }
+  .ac-metrics small,
+  .ac-daily button span {
+    font-size: 11px;
+  }
+  .ac-table thead {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .ac-table th,
+  .ac-table td {
+    font-size: 13px;
+  }
+  .ac-stops th:first-child {
+    width: 37%;
+  }
+  .ac-table small {
+    font-size: 11px;
+  }
+  .ac-dates select,
+  .ac-controls select {
+    font-size: 16px;
+    padding: 8px;
+  }
+  .ac-clock {
+    font-size: 12px;
+  }
+  .ac-clock div {
+    padding: 0 2px;
+  }
+  .ac-docket {
+    transform: none;
+  }
+}
+@media (max-width: 390px) {
+  #accuracyApp .actions .button {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+  .ac-daily {
+    gap: 3px;
+  }
+  .ac-daily button span {
+    font-size: 10px;
+  }
+  .ac-rline {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .ac-rline:not(.fine) > span:first-child {
+    min-width: 75px;
+  }
+  .ac-rline b {
+    min-width: 42px;
+  }
+  .ac-dates {
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+  }
+  .ac-clock b {
+    font-size: 17px;
+  }
+  .ac-metrics > div {
+    padding: 0 9px;
+  }
+  .ac-totals {
+    font-size: 11px;
+  }
+  .ac-totals strong {
+    font-size: 31px;
+  }
+  .ac-table td,
+  .ac-table th {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .ac-stops th:first-child {
+    width: 34%;
+  }
+  .ac-pair button {
+    font-size: 12px;
+    padding: 9px 7px;
+  }
+}
+
+.ac-balance {
+  margin: 20px 0 0;
+  font-size: 14px;
+}
+.ac-balance .ac-between {
+  gap: 2px 14px;
+}
+#acRemaining {
+  font-weight: bold;
+  color: var(--red);
+}
+.ac-balance > div:last-child {
+  margin-top: 8px;
+  background: #d8e6cf;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+}
+#acBar {
+  display: block;
+  height: 11px;
+  background: var(--red);
+  transition: width 380ms ease-out;
+}
+@media (max-width: 560px) {
+  .ac-balance {
+    font-size: 13px;
+    margin-top: 14px;
+  }
+  .ac-daily button {
+    min-height: 53px;
+  }
+}
+
+#acContext {
+  font-size: 14px;
+  margin-top: 16px;
+}
+#acContext .ac-text {
+  margin-left: 3px;
+}
+#acContext:not([hidden]) + .ac-columns {
+  padding-top: 24px;
+}

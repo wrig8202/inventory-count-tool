@@ -1,0 +1,130 @@
+<section id="accuracyApp" hidden aria-label="Behind the Counter">
+  <div id="acHero" class="hero" tabindex="-1">
+    <div>
+      <div class="eyebrow">Last Slice Pizzeria / Case study 03</div>
+      <h1>Behind the<br><em>counter.</em></h1>
+      <div id="acBrief">
+        <p class="lead">It’s 8 AM on Friday. The cooler is short 8 kg of mozzarella. There’s 9 kg of tomato sauce nobody expected. On paper, the kitchen is a kilo ahead.</p>
+        <p class="ac-question">Which gap would you investigate first?</p>
+        <div class="actions">
+          <button class="button" data-ac="cheese">Mozzarella <span>−8 kg</span></button>
+          <button class="button red" data-ac="sauce">Tomato sauce <span>+9 kg</span></button>
+        </div>
+      </div>
+      <div id="acUser" hidden></div>
+      <div class="ac-links">
+        <button data-ac="report">Open accuracy report</button>
+        <button data-ac="files">Import counts</button>
+        <a id="acReturn" hidden>Back to count</a>
+      </div>
+      <p class="fine" id="acOrigin"></p>
+    </div>
+    <div class="receipt-wrap" id="acSlip"></div>
+  </div>
+  <div class="checker" aria-hidden="true"></div>
+  <div id="acStory" hidden>
+    <section id="acLead" class="ac-split" tabindex="-1" aria-label="Investigation"></section>
+    <section id="acTickets" hidden tabindex="-1" aria-label="Transfer tickets">
+      <div class="ac-split">
+        <div>
+          <div class="eyebrow">02 / Check the transfer time</div>
+          <h2>What was on file at <em>8 AM?</em></h2>
+          <p>The prep team took cheese out before the count. The transfer hit the records afterward. Move the posting time to the moment the cheese left the cooler and see which gaps remain.</p>
+        </div>
+        <div class="ac-docket" id="acDocket"></div>
+      </div>
+      <div class="ac-compare">
+        <div class="ac-between">
+          <h3>Friday cooler checks</h3>
+          <div class="ac-pair" role="group" aria-label="When to record the transfer">
+            <button data-ac="as-is" aria-pressed="true">As recorded</button>
+            <button data-ac="what-if" aria-pressed="false">Post at transfer</button>
+          </div>
+        </div>
+        <div class="ac-balance"><div class="ac-between"><b id="acWhat" aria-live="polite"></b><span id="acRemaining"></span></div>
+          <div aria-hidden="true"><i id="acBar"></i></div></div>
+        <div id="acTicketTable"></div>
+        <div id="acResult" aria-live="polite"></div>
+      </div>
+      <div id="acNext" hidden>
+        <div class="eyebrow">03 / Hand it to the next shift</div>
+        <h2>Leave the last <em>2 kg</em> open.</h2>
+        <p>Recount the cooler and check the prep station for another transfer. For the next three Fridays, record each move as it happens. At 8 AM, compare the shelf with the record and log any remaining gap.</p>
+        <div class="actions">
+          <button class="button" data-ac="note">Save shift note</button>
+          <button class="button light" data-ac="ledger">Check all 22 openings</button>
+        </div>
+        <p class="fine">These 2 kg are unexplained stock. The 2 kg in the dinner forecast are unmet demand. The forecast still starts with the 4 kg physically counted.</p>
+      </div>
+    </section>
+  </div>
+  <section id="acReport" tabindex="-1" aria-labelledby="acReportTitle">
+    <div class="ac-between">
+      <div>
+        <div class="eyebrow">Inventory accuracy / Full openings</div>
+        <h2 id="acReportTitle">The opening ledger</h2>
+      </div>
+      <div class="ac-links">
+        <button data-ac="example">Sample CSV</button>
+        <button data-ac="files">Import counts</button>
+        <button data-ac="reset" hidden>Restore example</button>
+      </div>
+    </div>
+    <input type="file" hidden id="acInput" accept=".csv,text/csv" multiple aria-label="Choose Case 01 opening CSVs">
+    <p id="acSource" class="fine"></p>
+    <div id="acStage" hidden tabindex="-1" aria-label="Review import"></div>
+    <div class="ac-controls">
+      <label>Opening date
+        <span class="ac-dates">
+          <button data-ac="prev" aria-label="Previous opening">‹</button>
+          <select id="acDate" aria-label="Opening date"></select>
+          <button data-ac="next" aria-label="Next opening">›</button>
+        </span>
+      </label>
+      <label>Location
+        <select id="acStop">
+          <option value="-1">Whole kitchen</option>
+          <option value="0">Cooler · Mozzarella</option>
+          <option value="1">Dry storage · Flour</option>
+          <option value="2">Prep · Tomato sauce</option>
+        </select>
+      </label>
+      <button class="button" data-ac="export">Export through date</button>
+    </div>
+    <div id="acMetrics" class="ac-metrics" aria-live="polite" aria-atomic="true"></div>
+    <div id="acContext" hidden><span id="acInterpret"></span> <button class="ac-text" data-ac="isolate"></button></div>
+    <div class="ac-columns">
+      <div>
+        <h3>Agreement by day</h3>
+        <div id="acCalendar"></div>
+      </div>
+      <div>
+        <h3 id="acDayTitle"></h3>
+        <div id="acRows"></div>
+      </div>
+    </div>
+    <details class="ac-info">
+      <summary>How the numbers work</summary>
+      <div id="acMath"></div>
+      <p>Each stop contributes the smaller weight to the amount in agreement and the larger weight to the comparison total. Both weights at zero count as an exact match. If every weight is zero, there’s no percentage to report.</p>
+      <p>Net difference adds signed gaps. Total gap adds their absolute values. A repeat means the same ingredient and location had the same kind of discrepancy on an earlier eligible date. A quantity difference can change direction. Only history through your selection counts.</p>
+      <p>Off book means stock was found where the record showed zero. Missing means the count found zero against positive stock. Quantity means both were positive and different.</p>
+    </details>
+    <details class="ac-info" id="acReview">
+      <summary id="acReviewTitle">Check included counts</summary>
+      <p>Import one or more Case 01 version 2 opening CSVs together. Each assisted count must cover all three locations before deliveries. Choose one count per date. Review snapshots, partial counts and blind counts stay out of the score. Imports replace the current report for this session.</p>
+      <div id="acQuality"></div>
+    </details>
+  </section>
+  <section class="ac-split ac-why">
+    <div>
+      <div class="eyebrow">Design notes / Olivia N. Wright</div>
+      <h2>Why keep the original count?</h2>
+    </div>
+    <div>
+      <p>When I followed a physical count in manufacturing, I saw how much work it took to retrace a discrepancy. A correction gets the next shift moving. I wanted to answer a harder question. Why do our records keep drifting?</p>
+      <p>I kept the original observation, the record at opening and the transfer time separate. That lets a shift lead test an explanation without erasing what the team actually found.</p>
+      <div class="ac-links"><a id="acSeries" href="../index.html">All cases</a><button data-ac="top">Back to the opening</button></div>
+    </div>
+  </section>
+</section>

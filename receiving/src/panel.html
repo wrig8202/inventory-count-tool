@@ -1,0 +1,71 @@
+<section id="bay" hidden aria-label="At the Back Door">
+<div class="hero" id="bayIntro" tabindex="-1">
+ <div><div class="eyebrow">Last Slice Pizzeria / Case study 04</div>
+ <h1>At the<br><em>back door.</em></h1>
+ <p class="lead">It’s 11:30 on Saturday. The flour van has been waiting 25 minutes. The dairy van is still on the road. You have one door and a line of lunch orders.</p>
+ <p id="bayQuestion"></p>
+ <div class="actions"><button class="button" data-b="flour">Unload flour now</button><button class="button red" data-b="dairy">Wait for dairy</button></div>
+ <div class="bLinks"><button data-b="board">View receiving board</button><button data-b="watch">Watch replay</button><button data-b="import">Import count</button><a id="bayBack" hidden>Back to count</a></div>
+ <p class="fine" id="baySource"></p>
+ </div>
+ <div class="bPoster">
+ <svg viewBox="0 0 460 274" role="img" aria-label="The Field Mill flour van waits outside the striped awning of the pizzeria’s single receiving door." xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <pattern id="bayBrick" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M0 0H46M0 13H46M14 0V13M36 13V26" stroke="#d7d3b7" fill="none"/></pattern>
+ <pattern id="bayStripe" width="38" height="40" patternUnits="userSpaceOnUse"><rect width="38" height="40" fill="#fff6db"/><rect width="19" height="40" fill="#b63e2b"/></pattern>
+ <pattern id="bayChecks" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0H7V7H0ZM7 7H14V14H7Z" fill="#b63e2b"/></pattern>
+ <g id="bayWheel"><circle r="22" fill="#20392f"/><circle r="12" fill="#f8efd7"/><circle r="7" fill="#899983"/><circle r="3" fill="#263d32"/></g>
+ </defs>
+ <path fill="#e2e8d8" d="M0 0H460V274H0Z"/>
+ <circle cx="92" cy="77" r="43" fill="#f1c67f"/>
+ <path d="M0 140V91H31V71H52V114H103V96H140V61H184V211H0Z" fill="#bac7ad"/>
+ <path d="M160 0H460V224H160Z" fill="#efe6cc"/><path d="M160 0H460V218H160Z" fill="url(#bayBrick)"/>
+ <path d="M160 0V218M172 0V218" stroke="#657965" stroke-width="5"/>
+ <rect x="196" y="44" width="221" height="54" rx="4" fill="#263d32"/>
+ <text x="306" y="79" font-family="Georgia,serif" text-anchor="middle" font-size="33" font-weight="bold" letter-spacing="-1.5" fill="#fff7de">Last Slice</text>
+ <path d="M201 102H412V224H201Z" fill="#58755f"/><path d="M216 114H396V224H216Z" fill="#22382e"/>
+ <path d="M219 128H393M219 134H393M219 140H393M219 146H393M219 152H393" stroke="#81947b" stroke-width="4"/>
+ <path d="M196 94H417L435 120H178Z" fill="url(#bayStripe)" stroke="#263d32" stroke-width="1.5"/>
+ <path d="M178 120H435V130H178Z" fill="url(#bayStripe)" stroke="#263d32" stroke-width="1.5"/>
+ <path d="M0 220H460V274H0Z" fill="#aebca2"/><path d="M0 233H460V274H0Z" fill="#7f9481"/>
+ <path stroke="#f6e9cb" stroke-width="3" d="M397 231L347 274M431 231L393 274M0 264H150"/>
+ <ellipse cx="194" cy="242" rx="161" ry="9" fill="#253c32" opacity=".46"/>
+ <g stroke="#243d32" stroke-width="3" stroke-linejoin="round">
+ <rect x="40" y="110" width="197" height="119" rx="8" fill="#fdf7e7"/>
+ <path d="M237 139H285Q293 139 299 150L319 182L347 190L354 202V227H237Z" fill="#b63e2b"/>
+ <path d="M254 149H286L306 181H254Z" fill="#dae4d4"/><path d="M263 151L281 180" stroke="white" stroke-width="4"/>
+ <path d="M265 191H254M240 218H348" fill="none"/><path d="M344 199H353V208H344Z" fill="#ffd888"/>
+ <rect x="334" y="219" width="24" height="11" rx="2" fill="#fbefd7"/><path d="M34 218H239V230H34Z" fill="#395547"/>
+ </g>
+ <path d="M42 196H235V210H42Z" fill="url(#bayChecks)"/>
+ <g fill="#263d32" text-anchor="middle"><text x="138" y="156" font-size="32" font-family="Georgia,serif" font-weight="bold" font-style="italic">Field Mill</text><text x="138" y="177" font-size="10" font-weight="bold" letter-spacing="3">FLOUR · F-12</text></g>
+ <use href="#bayWheel" x="87" y="227"/><use href="#bayWheel" x="297" y="227"/>
+ <g fill="#b63e2b"><path d="M397 240L406 199H411L422 240Z"/><path d="M393 239H426V244H393Z"/></g><path d="M404 210H414L416 218H402Z" fill="#fff9e9"/>
+ </svg>
+ <div class="receipt"><div class="bRow"><span class="eyebrow">Receiving / Door 01</span><b>11:30 AM</b></div>
+ <div class="receipt-rule"><div class="bRow bLabels"><span>Van / Load</span><span>Arrival</span><span>Unload</span></div><div class="bRow"><b>F-12 · Flour</b><span>On site</span><b>45 min</b></div>
+ <div class="bRow"><b>D-07 · Mozzarella</b><span id="bayETA"></span><b>15 min</b></div></div>
+ <div id="bayCall"></div>
+ </div></div>
+</div>
+<div class="checker" aria-hidden="true"></div>
+<section id="bayPlan" hidden tabindex="-1" aria-label="Compare unloading sequences"></section>
+<section id="bayBoard" tabindex="-1" aria-label="Saturday receiving board">
+<div class="bRow bHeading"><div><div class="eyebrow">Last Slice / Saturday simulation</div><h2>Receiving board</h2></div>
+<div class="bLinks"><button data-b="import">Import count</button><button data-b="reset">Restart shift</button><button data-b="watch" id="bayWatch">Watch replay</button><button data-b="tv" id="bayTV">TV view</button></div></div>
+<div id="bayPlayback" hidden><b>Sample replay</b><span id="bayFrame"></span><button class="bText" data-b="pause">Pause</button><button class="bText" data-b="forward">Next event</button><button class="bText" data-b="stop">Return to my shift</button></div>
+<div id="bayDisplay"></div>
+</section>
+<div id="bayNotice" role="status"></div>
+<div class="bNotes">
+<div><div class="eyebrow">Design notes / Olivia N. Wright</div><h2>A truck can be here while the shelf is <em>empty.</em></h2></div>
+<div><p>I designed this board around the question a receiver can act on right now. Which load will protect the next service? A truck number, an ingredient and the time left to act belong together.</p>
+<p>I kept the gate scan, manifest and physical count separate. That way the team can see what’s waiting outside without promising the kitchen stock it can’t use yet.</p>
+<details><summary>How Saturday follows Friday</summary><p>Case 02’s 30% Friday dinner rush follows a 4 kg local pickup. In the example, 4 kg at opening plus 4 kg collected minus 7.2 kg used leaves 0.8 kg on Saturday. At lunch the kitchen uses 2 kg evenly from 11 AM to 2 PM. That puts the first uncovered order at 12:12 PM.</p>
+<p>For this receiving exercise, the delayed 8 kg dairy order is expected at 11:45 AM. The regular flour and sauce orders move up to Saturday. One crew unloads one entire van at a time. Gate and count checks take no simulated time. The shift clock advances with your actions. Watch replay runs a separate, automated example.</p></details>
+<details><summary>How I set priorities</summary><p>HOT means usable stock is below one day of positive demand. Coverage divides modeled stock by Saturday’s daily demand. With no demand there’s no coverage ratio. The board subtracts service demand as time passes and counts only confirmed receipts.</p><p>The two schedules use ordered quantities and put the disputed sauce van last, assuming its ID is corrected by then. The recommendation minimizes the sum of minutes each ingredient is unavailable during lunch. Simultaneous gaps count separately. A tie favors the waiting flour van. Check HOT items separately if neither plan can cover lunch.</p></details>
+<div class="bLinks"><a href="../index.html">All cases</a><button data-b="intro">Back to the decision</button></div></div>
+</div>
+<input type="file" id="bayInput" hidden accept=".csv,text/csv" aria-label="Import a Case 01 opening CSV">
+<dialog id="bayModal" aria-labelledby="bayTitle"><div id="bayPrompt"></div><button class="bText" data-b="cancel">Cancel</button></dialog>
+</section>

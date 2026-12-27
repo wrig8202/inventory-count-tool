@@ -126,12 +126,19 @@
     panel.close();
     openWork();
   }
-  const route = () => location.hash.slice(1) || document.body.dataset.home;
+  const route = () => location.hash.slice(1) || document.body.dataset.entry || document.body.dataset.home;
   function sampleBrief() {
     if (beforeSample) return;
     beforeSample = { a, screen, activeTab };
     a = create();
-    stops.forEach((s, i) => save(a, i, String(s.seen), "containers", ""));
+    const opening = new Date(2026, 11, 18, 8);
+    a.date = date(opening);
+    a.started = opening.toISOString();
+    a.startTime = formatTime(opening);
+    stops.forEach((s, i) => {
+      save(a, i, String(s.seen), "containers", "");
+      a.data[i].time = a.started;
+    });
     screen = "brief";
     activeTab = "compare";
   }
@@ -142,17 +149,20 @@
   }
   function show() {
     const key = route();
+    const receiving = key === "receiving" && $("bay");
+    const accuracy = key === "accuracy" && $("accuracyApp");
     if (panel.open) panel.close();
     if (key === "sample") sampleBrief();
-    else leaveSample();
-    const target =
-      (key === "walk" || key === "sample") && a
-        ? "live"
-        : key === "case" || key === "process"
-          ? key
-          : "start";
+    else if (!accuracy && !receiving) leaveSample();
+    let target = "start";
+    if (receiving) target = "bay";
+    else if (accuracy) target = "accuracyApp";
+    else if ((key === "walk" || key === "sample") && a) target = "live";
+    else if (key === "case" || key === "process") target = key;
     document.body.classList.toggle("count-live", target === "live");
-    for (const id of ["case", "process", "start", "live"]) $(id).hidden = id !== target;
+    for (const id of ["case", "process", "start", "live", "accuracyApp","bay"]) {
+      if ($(id)) $(id).hidden = id !== target;
+    }
     if (target === "start") welcome();
     if (target === "live") render();
     $("demoLink").innerHTML = target === "live" ? "Demo home ↗" : "Try the demo ↗";
@@ -427,6 +437,35 @@
   const observed = () => a.scope.map((i) => row(a, i));
   const resolved = () => observed().filter((x) => x.ok);
 
+  function reviewAccuracy() {
+    if (!window.openAccuracy || !a || a.mode !== "Assisted" || !ready(a)) return;
+    const seen = new Set([a.id]);
+    const previous = [];
+    for (const { audit } of archives()) {
+      if (seen.has(audit.id) || audit.date >= a.date || audit.mode !== "Assisted" || !ready(audit))
+        continue;
+      seen.add(audit.id);
+      previous.push(exportCount(audit));
+    }
+    window.openAccuracy({
+      current: exportCount(a),
+      previous,
+      sample: !!beforeSample,
+      returnHash: location.hash,
+    });
+  }
+
+  function accuracyLink() {
+    // A deep link to #sample renders before the accuracy script runs.
+    const connected = !!$("accuracyApp");
+    const explanation = beforeSample
+      ? "Compare this count with the previous three Fridays to see which differences keep coming back."
+      : "Compare the shelf with the record and look for repeat differences in earlier saved counts.";
+    return `<div class="receipt-rule"><h3>Behind the Counter</h3>
+ <p class="fine">${connected ? explanation : "Download the count CSV above, then import it in case 03 to check inventory accuracy."}</p>
+ ${connected ? btn("accuracy", "Review accuracy ↗", "light wide") : '<a class="button light wide" href="../accuracy/index.html">Review accuracy ↗</a>'}</div>`;
+  }
+
   function summary() {
     const rs = resolved(),
       h = health(a),
@@ -479,7 +518,10 @@
  ${tool("health", "Review inventory health", "link")}
  <div class="receipt-rule"><h3>Before the Dinner Rush</h3><p class="fine">${window.openOutlook ? "Carry this count and demand into the forecast. A delivery update keeps your planning edits. A new count or demand change starts a fresh scenario." : "Download this verified opening count. Choose <b>Import count CSV</b> in <a href='../forecast/index.html#start'>case 02</a> to forecast the week with these quantities and demand rates."}</p>
  ${window.openOutlook && !beforeSample ? btn("outlook", "Open dinner forecast ↗", "red wide") : ""}
- <button class="button ${window.openOutlook ? "light" : "red"} wide" id="guideCSV" data-act="export">Download count CSV</button></div>`
+ <button class="button ${window.openOutlook ? "light" : "red"} wide" id="guideCSV" data-act="export">Download count CSV</button></div>
+ ${blind ? "" : accuracyLink()}
+ <div class="receipt-rule"><h3>At the Back Door</h3><p class="fine">Start a separate Saturday receiving simulation with this opening count. Delivery edits stay here.</p>
+ ${$("bay") ? btn("receiving","Choose a delivery ↗","light wide") : '<a class="button light wide" href="../receiving/index.html">Import your count in case 04 ↗</a>'}</div>`
      : `<h2>${a.scope.length} of 3 stops<br><em>in scope.</em></h2><p>You can investigate these observations now. The other locations remain unknown, so this review can’t seed a kitchen forecast.</p><div class="actions">${btn("extend", "Finish the full kitchen ↗", "red")}</div>`
  }
  </aside></div></div>${controls()}`;
@@ -765,10 +807,20 @@
         if (ready(a) && window.openOutlook)
           window.openOutlook(exportCount(a), a.dock.step > 0 ? deliverySnapshot() : undefined);
         break;
+      case "receiving":
+        if(ready(a)&&window.openReceiving) window.openReceiving(exportCount(a),location.hash);
+        break;
+      case "accuracy":
+        reviewAccuracy();
+        break;
       case "export":
         if (ready(a)) {
           download("Last Slice_KITCHEN_count_" + a.date + ".csv", exportCount(a));
-          notify("Opening count downloaded. Import it in Before the Dinner Rush.");
+          notify(
+            a.mode === "Assisted"
+              ? "Opening count downloaded. Import it in case 02, 03 or 04."
+              : "Opening count downloaded. Import it in case 02 or 04.",
+          );
         }
         break;
       case "undo":
@@ -835,6 +887,7 @@
   $("close").onclick = () => panel.close();
   document.addEventListener("submit", (e) => {
     const form = e.target;
+    if (form.closest("#accuracyApp,#bay")) return;
     e.preventDefault();
     if (form.id === "guideForm") return commit();
     if (form.id === "settings") {
@@ -877,6 +930,7 @@
     }
   });
   document.addEventListener("click", (e) => {
+    if (e.target.closest("#accuracyApp,#bay")) return;
     if (e.target.closest("[data-sample-brief]")) {
       e.preventDefault();
       location.hash = "sample";

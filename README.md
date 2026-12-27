@@ -1,6 +1,6 @@
 # Last Slice Pizzeria
 
-**Inventory reconciliation and supply planning** · An interactive case study by [Olivia N. Wright](https://oliviawright.me)
+**Inventory reconciliation, planning, accuracy and receiving** · An interactive series by [Olivia N. Wright](https://oliviawright.me)
 
 [**Try the connected demo →**](https://wrig8202.github.io/inventory-count-tool/) · [Count the kitchen yourself](https://wrig8202.github.io/inventory-count-tool/#start) · [Test a busier dinner](https://wrig8202.github.io/inventory-count-tool/forecast/#simulate)
 
@@ -10,38 +10,54 @@ The kitchen has a kilo more inventory than the records show. Can it get through 
 
 I built Last Slice around a question I had while working in manufacturing. Could another planner spot a shortage between physical counts without repeating the walk or calling me? I recreated that decision in a fictional pizzeria so you can follow the same observation from a cooler shelf to a shift plan.
 
-## Try It in Two Minutes
+## Try the Series
 
 1. **Switch the opening balance.** On the [landing page](https://wrig8202.github.io/inventory-count-tool/), toggle between **On file** and **Counted**. Friday demand stays at 6 kg. Changing the opening balance from 12 kg to 4 kg moves the kitchen from a comfortable surplus to a 7 PM shortage.
 2. **Follow the count.** Choose **Review the count**, then **Open dinner forecast**. The 8 kg inventory discrepancy and the 2 kg service shortage answer different questions. One tells the team what to investigate. The other tells the shift lead how much cheese to pick up.
 3. **Challenge the plan.** One 2 kg case by 4 PM covers a normal Friday. Try a 30% dinner rush and a six-hour delivery delay. Even two cases leave 1.2 kg of demand uncovered at Saturday lunch.
+4. **Look back over four Fridays.** Choose **03 · Accuracy** and follow one of the two discrepancies. Use the prep tickets to test whether a delay in recording transfers could explain the recurring shortage.
 
-## Explore the Two Case Studies
+5. **Pick the next delivery.** In **04 · Receiving**, compare two door schedules, test a later ETA and verify the physical tally. Choose **Watch replay** for a one-minute demonstration.
+
+## Explore the Four Case Studies
 
 | Case study | Decision | Go deeper |
 | --- | --- | --- |
 | [**01 · Before the First Order**](https://wrig8202.github.io/inventory-count-tool/count/) | Where did the inventory discrepancy occur? Verify each location, count blind or with system guidance, and reconcile units. | [Counting rules](count/README.md) · [Model](count/src/count.js) |
 | [**02 · Before the Dinner Rush**](https://wrig8202.github.io/inventory-count-tool/forecast/) | When will stock run out? Test pickups, supplier delays and demand changes, then export a seven-day shift plan. | [Forecast assumptions](forecast/README.md) · [Model](forecast/src/forecast.js) · [Python check](forecast/analysis/friday-check.ipynb) |
+| [**03 · Behind the Counter**](https://wrig8202.github.io/inventory-count-tool/#accuracy) | Why do our records keep drifting? Compare the latest opening with earlier counts, then test a transfer timing explanation against four Friday shortages. | [Accuracy rules](accuracy/README.md) · [Model](accuracy/src/model.js) · [Opening history](accuracy/examples/opening-history.csv) |
+| [**04 · At the Back Door**](https://wrig8202.github.io/inventory-count-tool/#receiving) | Which deliveries need attention first? Choose a door sequence, resolve a vehicle mismatch and post a short delivery. | [Board rules](receiving/README.md) · [Model](receiving/src/model.js) · [Browser tests](tests/receiving.cjs) |
 
-The connected demo passes a completed count directly to the forecast. To use the tools separately, download the opening CSV from the count and select **Import count CSV** in the forecast. You can also try a [sample opening CSV](forecast/examples/opening-count-v2.csv). Earlier count exports remain supported.
+In the connected demo, a full opening can start the forecast and receiving simulation. An assisted full opening can also start the accuracy review. Open the local [series](index.html) and choose **03 · Accuracy** or use [the standalone case](accuracy/index.html). To use the tools separately, download the opening CSV from the count and select **Import count CSV** in the forecast. You can also try a [sample opening CSV](forecast/examples/opening-count-v2.csv). The forecast also accepts older exports. The accuracy report requires version 2 so it can verify the scope and status of each audit.
 
 ## What I Designed
 
 - **A count the next shift can trace.** Each observation keeps its location, unit, time and audit ID. An empty shelf is a verified zero. A skipped shelf is still unknown.
 - **A forecast that distinguishes a promise from a receipt.** A scheduled delivery can affect a projection. Only a confirmed receipt changes observed stock. A late truck cannot erase an earlier shortage.
+- **A way to investigate repeat gaps.** A match on a heavy flour shelf can hide a problem in the cooler. The ledger shows agreement by weight beside the exact stop count and preserves the original observations during timing tests.
 - **A way to check the decision.** The shift export carries the original audit ID. A separate Python notebook reproduces the Friday calculation independently of the JavaScript model.
 
 I designed the workflow, defined the inventory and forecasting rules, and tested the handoff. I used AI assistance for implementation and testing. All quantities and service outcomes are simulated. In a live operation, I would track warning time, missed shortages and repeat counts across comparable shifts.
 
+## Where the story goes next
+
+The first four cases follow the same ingredients from the cooler to the dinner plan, through the count history and out to the receiving door. Three planned cases extend the same kitchen.
+
+| Planned case | Decision |
+| --- | --- |
+| 05 · The Missing Ingredient | Can we rely on our suppliers? |
+| 06 · The Friday Effect | Are we ordering differently because demand changed? |
+| 07 · Beyond the First Location | How do we allocate demand across multiple locations? |
+
 ## Run Locally
 
-Open [index.html](index.html) from a downloaded copy of this repository. The connected experience works offline as a single file, without an account, server or build step. The two standalone entry points are [count/index.html](count/index.html) and [forecast/index.html](forecast/index.html).
+Open [index.html](index.html) from a downloaded copy of this repository. The connected experience works offline as a single file, without an account, server or build step. The four standalone entry points are [count/index.html](count/index.html), [forecast/index.html](forecast/index.html), [accuracy/index.html](accuracy/index.html) and [receiving/index.html](receiving/index.html).
 
-Use fictional data. The browser stores count drafts and snapshots locally. Export the shift plan before refreshing the forecast. Older walkthrough entries are shown for reference when available, and the new count starts with fresh observations.
+Use fictional data. The browser stores count drafts and snapshots locally. Export the shift plan, accuracy history or receiving log before refreshing those views. Older walkthrough entries are shown for reference when available, and the new count starts with fresh observations.
 
 ## Build and Verify
 
-Edit the [landing page](portfolio/), [count source](count/src/) or [forecast source](forecast/src/), then regenerate the three HTML files with Node.js 20 or newer. The [build scripts](scripts/) embed the models and interface in each page. The original `demo.html` and `project-writeup.html` links still open the count and its design notes.
+Edit the [landing page](portfolio/), [count source](count/src/), [forecast source](forecast/src/), [accuracy source](accuracy/src/) or [receiving source](receiving/src/), then regenerate the five HTML files with Node.js 20 or newer. The [build scripts](scripts/) embed the models and interface in each page. The original `demo.html` and `project-writeup.html` links still open the count and its design notes.
 
 ```sh
 npm run build

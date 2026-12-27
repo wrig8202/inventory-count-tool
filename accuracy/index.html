@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Work through 22 fictional opening counts and trace a recurring mozzarella shortage. An interactive inventory accuracy case study by Olivia N. Wright.">
+<title>Behind the Counter · Last Slice · Olivia N. Wright</title>
+<style>/* Shared visual language of Before the First Order. */
+
+:root {
+  --paper: #f7f3e9;
+  --ink: #263d32;
+  --muted: #657065;
+  --red: #b63e2b;
+  --line: #d8ddce;
+  --sage: #e8eddf;
+  --white: #fffef9;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b63e2b;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  padding: 12px;
+  background: white;
+  z-index: 900;
+}
+.skip:focus {
+  top: 10px;
+}
+.shell {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 32px;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.identity {
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 19px;
+}
+.identity small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+}
+.nav-links a {
+  text-decoration: none;
+}
+.nav-links a:hover {
+  text-decoration: underline;
+}
+.eyebrow {
+  font: 11px/1.6 var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(44px, 5.9vw, 78px);
+  letter-spacing: -0.055em;
+}
+h2 {
+  font-size: clamp(31px, 3.8vw, 48px);
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: 25px;
+}
+em {
+  color: var(--red);
+}
+p {
+  margin-top: 16px;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #556354;
+  max-width: 58ch;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: white;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.button:hover {
+  background: #3b5847;
+}
+.button.light {
+  background: transparent;
+  color: var(--ink);
+  border-color: #bbc5b6;
+}
+.button.red {
+  background: var(--red);
+  border-color: var(--red);
+}
+.fine {
+  font-size: 12px;
+  color: #647060;
+  line-height: 1.6;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 70px;
+  padding: 64px 0 58px;
+  align-items: center;
+}
+.hero h1 {
+  margin-top: 22px;
+}
+.receipt-wrap {
+  position: relative;
+  padding: 28px 22px;
+  background: var(--sage);
+  border-radius: 100px 100px 8px 8px;
+}
+.receipt {
+  background: var(--white);
+  padding: 30px;
+  box-shadow: 0 14px 30px #263d3212;
+  position: relative;
+}
+.receipt:after {
+  content: "";
+  position: absolute;
+  height: 10px;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  background:
+    linear-gradient(135deg, var(--white) 5px, transparent 0) 0 0/10px 10px,
+    linear-gradient(225deg, var(--white) 5px, transparent 0) 0 0/10px 10px;
+}
+.receipt-name {
+  font: bold 34px/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.receipt-sub {
+  text-align: center;
+  letter-spacing: 0.15em;
+  font-size: 10px;
+  margin: 10px 0 26px;
+}
+.receipt-rule {
+  border-top: 1px dashed #aeb8a7;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+  padding: 7px 0;
+}
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.receipt-total strong {
+  font: 44px/1.3 var(--serif);
+  color: var(--red);
+}
+.stamp {
+  display: inline-block;
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 7px 12px;
+  transform: rotate(-6deg);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  margin-top: 18px;
+}
+.checker {
+  height: 12px;
+  background: conic-gradient(var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0) 0 0/24px
+    24px;
+  opacity: 0.9;
+}
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meta span {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.meta strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.section {
+  padding: 66px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 32px;
+  align-items: end;
+}
+.section-head h2 {
+  margin-top: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 26px;
+}
+.card .num {
+  display: block;
+  color: var(--red);
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+.card h3 {
+  font-size: 27px;
+}
+.card p {
+  font-size: 14px;
+  color: #5b6759;
+}
+.quote {
+  font: italic 34px/1.35 var(--serif);
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 12px 0;
+}
+.quote small {
+  display: block;
+  font: 11px var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 22px;
+  color: var(--red);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.callout {
+  background: var(--sage);
+  border-radius: 8px;
+  padding: 28px;
+}
+.callout h3 {
+  font-size: 28px;
+}
+.callout p {
+  font-size: 14px;
+}
+.calc-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 18px 0 5px;
+}
+.calc-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #aeb9a6;
+  border-radius: 4px;
+  background: var(--white);
+  padding: 8px 12px;
+  color: var(--ink);
+}
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.calc-result {
+  font: 42px/1.1 var(--serif);
+  margin-top: 22px;
+}
+.calc-result small {
+  font: 13px/1.6 var(--sans);
+  display: block;
+  margin-top: 10px;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.article {
+  max-width: 760px;
+  margin: auto;
+  padding: 58px 0;
+}
+.article h1 {
+  font-size: clamp(43px, 6vw, 67px);
+  margin-top: 18px;
+}
+.article section {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.article h2 {
+  font-size: 35px;
+  margin-top: 12px;
+}
+.article ul {
+  padding-left: 22px;
+}
+.article li {
+  margin: 14px 0;
+}
+.article .lead {
+  margin-top: 22px;
+}
+.table-wrap {
+  overflow: auto;
+}
+table.story {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table.story th,
+table.story td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.story th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0 20px;
+  }
+  .nav {
+    padding: 18px 0;
+    align-items: flex-start;
+  }
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 180px;
+    font-size: 12px;
+  }
+  .identity {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .identity small {
+    font-size: 8px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 38px 0;
+  }
+  .receipt-wrap {
+    max-width: 470px;
+    width: 100%;
+    margin: auto;
+  }
+  .hero h1 {
+    font-size: clamp(46px, 9vw, 70px);
+  }
+  .meta {
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+  .meta span {
+    display: inline;
+    margin-right: 12px;
+  }
+  .section {
+    padding: 44px 0;
+  }
+  .section-head,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card .num {
+    margin-bottom: 14px;
+  }
+  .section-head {
+    margin-bottom: 24px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .quote {
+    font-size: 28px;
+  }
+  .article {
+    padding-top: 38px;
+  }
+  .receipt {
+    padding: 24px;
+  }
+  .actions .button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+/* Case 03 shares the paper, type, ink and receipt with the opening count. */
+#accuracyApp {
+  --faint: #eef1e9;
+  --soft: #f7e3d8;
+  --sub: #526250;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#accuracyApp :is(section, div)[tabindex="-1"] {
+  scroll-margin: 14px;
+  outline: 0;
+}
+#accuracyApp .fine {
+  color: var(--sub);
+  font-size: 13px;
+}
+#accuracyApp .hero {
+  padding: 46px 0 48px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 7%;
+}
+#accuracyApp .hero h1 {
+  font-size: clamp(62px, 6.6vw, 90px);
+  margin-top: 18px;
+  line-height: 0.98;
+}
+#accuracyApp h2 {
+  margin-top: 10px;
+  text-wrap: balance;
+}
+#accuracyApp h3 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  letter-spacing: -0.03em;
+}
+#accuracyApp .hero .lead {
+  font-size: 19px;
+  color: var(--ink);
+  line-height: 1.55;
+  max-width: 45ch;
+  margin-top: 21px;
+}
+.ac-question {
+  font: bold 17px/1.5 var(--sans);
+  margin-top: 19px;
+}
+#accuracyApp .actions,
+.ac-links,
+.ac-between,
+.ac-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+#accuracyApp .actions {
+  margin-top: 17px;
+}
+#accuracyApp .actions .button span {
+  font-weight: 400;
+  white-space: nowrap;
+}
+#accuracyApp .button.red:hover {
+  background: #963220;
+}
+#accuracyApp .button.light:hover {
+  background: var(--sage);
+}
+.ac-links {
+  margin-top: 18px;
+  gap: 6px 24px;
+}
+.ac-links a,
+.ac-links button,
+.ac-text {
+  border: 0;
+  padding: 4px 0;
+  color: var(--ink);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: 600 14px/1.45 var(--sans);
+}
+.ac-links :is(a, button):hover,
+.ac-text:hover {
+  color: var(--red);
+}
+.ac-between {
+  justify-content: space-between;
+}
+#acOrigin {
+  margin-top: 13px;
+}
+#accuracyApp .receipt-wrap {
+  padding: 32px 26px 35px;
+  border-radius: 155px 155px 8px 8px;
+}
+#accuracyApp .receipt {
+  padding: 30px 29px 21px;
+  box-shadow: 0 16px 24px #263d3212;
+}
+#accuracyApp .receipt-name {
+  font-size: 37px;
+}
+#accuracyApp .receipt-sub {
+  margin: 10px 0 18px;
+  letter-spacing: 0.14em;
+}
+.ac-totals,
+.ac-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 13px;
+  text-align: center;
+}
+.ac-totals {
+  padding: 18px 0 5px;
+  border-top: 1px dashed #aeb8a7;
+}
+.ac-totals strong {
+  display: block;
+  font: clamp(34px, 3.75vw, 53px)/1.25 var(--serif);
+  letter-spacing: -0.055em;
+  position: relative;
+  margin-bottom: 8px;
+}
+.ac-totals svg {
+  position: absolute;
+  width: 92%;
+  max-width: 150px;
+  height: 126%;
+  left: 50%;
+  top: -9%;
+  transform: translateX(-50%) rotate(-4deg);
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+.ac-rline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 8px 0;
+}
+#accuracyApp .ac-rline.fine {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  padding: 0 0 4px;
+}
+.ac-rline:not(.fine) > span:first-child {
+  min-width: 90px;
+}
+.ac-rline b {
+  min-width: 52px;
+  text-align: right;
+}
+.ac-bar {
+  position: relative;
+  background: var(--faint);
+  flex: 1;
+  height: 9px;
+}
+.ac-bar i {
+  position: absolute;
+  height: 100%;
+  top: 0;
+}
+.ac-bar:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  background: #889780;
+}
+.ac-bottom {
+  padding-top: 14px;
+  margin-top: 12px;
+}
+.ac-bottom b {
+  display: block;
+  font: 32px/1.2 var(--serif);
+  letter-spacing: -0.05em;
+}
+.ac-bottom > div + div,
+.ac-totals > div + div {
+  border-left: 1px solid var(--line);
+}
+.ac-red {
+  color: var(--red);
+}
+.ac-split,
+.ac-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  padding: 48px 0;
+}
+.ac-split > *,
+.ac-columns > * {
+  min-width: 0;
+}
+#acLead,
+#acStory,
+#acReport {
+  border-bottom: 1px solid var(--line);
+}
+.ac-evidence,
+.ac-compare,
+.ac-docket,
+#acStage {
+  background: var(--white);
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.ac-evidence p {
+  margin: 8px 0 18px;
+}
+.ac-line {
+  display: grid;
+  grid-template-columns: 92px 1fr 52px;
+  align-items: center;
+  font-size: 14px;
+  gap: 14px;
+  padding: 8px 0;
+}
+.ac-line b {
+  text-align: right;
+}
+.ac-track {
+  background: var(--faint);
+  height: 15px;
+}
+.ac-track i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+.ac-track .is-over {
+  background: var(--ink);
+}
+.ac-docket {
+  transform: rotate(1.5deg);
+  box-shadow: 0 8px 16px #263d3210;
+  font:
+    14px/1.5 "Courier New",
+    monospace;
+}
+.ac-docket .ac-between {
+  letter-spacing: 0.08em;
+}
+.ac-clock {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.ac-clock:before {
+  content: "";
+  background: var(--line);
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 18px;
+  height: 1px;
+}
+.ac-clock div {
+  position: relative;
+  text-align: center;
+  background: var(--white);
+  padding: 0 5px;
+}
+.ac-clock div:nth-child(2) {
+  color: var(--red);
+}
+.ac-clock b {
+  display: block;
+  font-size: 23px;
+}
+#acTickets {
+  padding-bottom: 48px;
+}
+.ac-pair {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+.ac-pair button,
+.ac-dates button {
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid #a6b19f;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 43px;
+  border-radius: 4px 0 0 4px;
+}
+.ac-pair button + button,
+.ac-dates button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.ac-pair [aria-pressed="true"],
+.ac-dates button:enabled:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.ac-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ac-table tr {
+  border-bottom: 1px solid var(--line);
+}
+.ac-table th,
+.ac-table td {
+  padding: 13px 8px;
+  text-align: right;
+}
+.ac-table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.ac-table td:last-child,
+.ac-table th:last-child {
+  padding-right: 0;
+}
+.ac-table thead {
+  font-size: 11px;
+  color: var(--sub);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ac-table small {
+  display: block;
+  font-weight: 400;
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.ac-ticket {
+  margin-top: 14px;
+}
+#acResult {
+  margin-top: 18px;
+  background: var(--sage);
+  border-left: 3px solid var(--ink);
+  padding: 14px 20px;
+  font-size: 15px;
+}
+#acNext {
+  max-width: 690px;
+  margin: 38px 0 0;
+}
+#acReport {
+  padding: 46px 0;
+}
+#acSource,
+#acRows p.fine {
+  margin-top: 10px;
+}
+#acStage {
+  margin-top: 20px;
+}
+#acStage p {
+  margin: 6px 0;
+}
+#acStage [role="alert"] {
+  color: var(--red);
+}
+#acStage label {
+  display: block;
+  margin: 16px 0;
+}
+.ac-controls {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.ac-controls label {
+  font-size: 12px;
+  font-weight: bold;
+  flex: auto;
+}
+.ac-controls select,
+#acStage select {
+  display: block;
+  background: var(--white);
+  padding: 9px 12px;
+  font-size: 15px;
+  color: var(--ink);
+  border: 1px solid #a6b19f;
+  border-radius: 4px;
+  width: 100%;
+  height: 46px;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 5px;
+}
+.ac-dates {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: stretch;
+  margin-top: 5px;
+}
+.ac-dates select {
+  margin: 0;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}
+.ac-dates button {
+  font-size: 25px;
+  line-height: 1;
+  padding: 0;
+  background: var(--white);
+}
+.ac-controls .button {
+  min-height: 46px;
+}
+.ac-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 24px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 22px 0;
+  border-radius: 5px;
+}
+.ac-metrics > div {
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+}
+.ac-metrics > div + div {
+  border-left: 1px solid #ffffff42;
+}
+.ac-metrics span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ac-metrics b {
+  font: clamp(32px, 3.55vw, 46px)/1.15 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+}
+.ac-metrics small {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--sage);
+}
+.ac-columns {
+  align-items: start;
+  gap: 5%;
+  padding: 38px 0;
+}
+#acCalendar .ac-between {
+  font-size: 13px;
+  margin: 10px 0 16px;
+  color: var(--sub);
+}
+.ac-daily {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+  align-items: stretch;
+}
+.ac-daily > b {
+  font-size: 12px;
+  font-weight: 500;
+}
+.ac-daily button,
+.ac-blank {
+  border: none;
+  border-radius: 4px;
+  min-height: 56px;
+  background: #dfe9d9;
+  color: var(--ink);
+  display: grid;
+  align-content: center;
+  font-size: 15px;
+  padding: 4px 0;
+  line-height: 1.5;
+}
+.ac-blank {
+  background: transparent;
+}
+.ac-daily button span {
+  font-size: 12px;
+}
+.ac-daily .ac-gap {
+  color: #972e1a;
+  background: var(--soft);
+}
+.ac-daily .ac-empty {
+  background: #e4e2dc;
+}
+.ac-daily button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.ac-daily [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ac-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  font-size: 12px;
+}
+.ac-legend span:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  background: #cad9bf;
+}
+.ac-legend span:nth-child(2):before {
+  background: #e6bba5;
+}
+.ac-legend span:last-child:before {
+  background: #d4d2ca;
+}
+.ac-stops {
+  margin-top: 8px;
+}
+.ac-findings p {
+  font-size: 14px;
+  margin-top: 11px;
+}
+.ac-info {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 14px;
+}
+.ac-info summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.ac-info p,
+.ac-info ul {
+  max-width: 85ch;
+}
+.ac-why {
+  align-items: start;
+}
+.ac-why p:first-child {
+  margin-top: 0;
+}
+@media (max-width: 950px) {
+  #accuracyApp .hero {
+    gap: 4%;
+    grid-template-columns: 1.1fr 1fr;
+    padding: 34px 0;
+  }
+  #accuracyApp .hero .lead {
+    font-size: 17px;
+  }
+  #accuracyApp .receipt-wrap {
+    padding: 24px 15px 28px;
+  }
+  #accuracyApp .receipt {
+    padding: 24px 18px 20px;
+  }
+  #accuracyApp .actions {
+    gap: 8px;
+  }
+  #accuracyApp .actions .button {
+    font-size: 13px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .ac-split {
+    gap: 4%;
+  }
+  .ac-daily {
+    gap: 4px;
+  }
+  .ac-daily button span {
+    font-size: 11px;
+  }
+  .ac-table th,
+  .ac-table td {
+    padding: 12px 5px;
+  }
+  .ac-metrics > div {
+    padding: 0 14px;
+  }
+  .ac-rline {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .ac-columns {
+    grid-template-columns: 1fr 1.04fr;
+    gap: 3%;
+  }
+  .ac-docket,
+  .ac-evidence,
+  .ac-compare {
+    padding: 21px;
+  }
+  .ac-clock b {
+    font-size: 19px;
+  }
+}
+@media (max-width: 760px) {
+  #accuracyApp .hero,
+  .ac-columns,
+  .ac-split {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 30px 0;
+  }
+  #accuracyApp .hero h1 {
+    font-size: clamp(51px, 12vw, 68px);
+    margin-top: 12px;
+  }
+  #accuracyApp .hero .lead {
+    margin-top: 16px;
+  }
+  #accuracyApp .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+  }
+  #accuracyApp .actions .button {
+    flex: 1 1 auto;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .ac-links {
+    gap: 4px 16px;
+    margin-top: 12px;
+  }
+  .ac-links a,
+  .ac-links button {
+    font-size: 13px;
+  }
+  .ac-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .ac-metrics {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+    padding: 18px 0;
+  }
+  .ac-metrics > div:nth-child(3) {
+    border: 0;
+  }
+  .ac-ticket {
+    font-size: 13px;
+  }
+  #acReport {
+    padding: 32px 0 22px;
+  }
+  #acReport > .ac-between {
+    gap: 0;
+  }
+  #acTickets {
+    padding-bottom: 30px;
+  }
+  .ac-daily button span {
+    font-size: 12px;
+  }
+  .ac-pair button {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .ac-ticket,
+  .ac-ticket tbody {
+    display: block;
+  }
+  .ac-ticket thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ac-ticket tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    padding: 14px 0;
+  }
+  .ac-ticket td,
+  .ac-ticket th {
+    padding: 0;
+    text-align: left;
+  }
+  .ac-ticket td:before {
+    content: attr(data-l);
+    display: block;
+    color: var(--sub);
+    font-size: 11px;
+  }
+  .ac-ticket th {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ac-ticket th small {
+    margin: 0;
+  }
+  .ac-ticket {
+    margin-top: 4px;
+  }
+  .ac-evidence,
+  .ac-compare,
+  .ac-docket,
+  #acStage {
+    padding: 17px 15px;
+  }
+  .ac-line {
+    gap: 6px;
+  }
+  .ac-metrics {
+    row-gap: 18px;
+  }
+  .ac-metrics span {
+    font-size: 10px;
+    letter-spacing: 0.045em;
+  }
+  .ac-metrics b {
+    font-size: 28px;
+  }
+  .ac-metrics small,
+  .ac-daily button span {
+    font-size: 11px;
+  }
+  .ac-table thead {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .ac-table th,
+  .ac-table td {
+    font-size: 13px;
+  }
+  .ac-stops th:first-child {
+    width: 37%;
+  }
+  .ac-table small {
+    font-size: 11px;
+  }
+  .ac-dates select,
+  .ac-controls select {
+    font-size: 16px;
+    padding: 8px;
+  }
+  .ac-clock {
+    font-size: 12px;
+  }
+  .ac-clock div {
+    padding: 0 2px;
+  }
+  .ac-docket {
+    transform: none;
+  }
+}
+@media (max-width: 390px) {
+  #accuracyApp .actions .button {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+  .ac-daily {
+    gap: 3px;
+  }
+  .ac-daily button span {
+    font-size: 10px;
+  }
+  .ac-rline {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .ac-rline:not(.fine) > span:first-child {
+    min-width: 75px;
+  }
+  .ac-rline b {
+    min-width: 42px;
+  }
+  .ac-dates {
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+  }
+  .ac-clock b {
+    font-size: 17px;
+  }
+  .ac-metrics > div {
+    padding: 0 9px;
+  }
+  .ac-totals {
+    font-size: 11px;
+  }
+  .ac-totals strong {
+    font-size: 31px;
+  }
+  .ac-table td,
+  .ac-table th {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .ac-stops th:first-child {
+    width: 34%;
+  }
+  .ac-pair button {
+    font-size: 12px;
+    padding: 9px 7px;
+  }
+}
+
+.ac-balance {
+  margin: 20px 0 0;
+  font-size: 14px;
+}
+.ac-balance .ac-between {
+  gap: 2px 14px;
+}
+#acRemaining {
+  font-weight: bold;
+  color: var(--red);
+}
+.ac-balance > div:last-child {
+  margin-top: 8px;
+  background: #d8e6cf;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+}
+#acBar {
+  display: block;
+  height: 11px;
+  background: var(--red);
+  transition: width 380ms ease-out;
+}
+@media (max-width: 560px) {
+  .ac-balance {
+    font-size: 13px;
+    margin-top: 14px;
+  }
+  .ac-daily button {
+    min-height: 53px;
+  }
+}
+
+#acContext {
+  font-size: 14px;
+  margin-top: 16px;
+}
+#acContext .ac-text {
+  margin-left: 3px;
+}
+#acContext:not([hidden]) + .ac-columns {
+  padding-top: 24px;
+}</style>
+</head>
+<body data-standalone="accuracy">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="nav">
+<a class="identity" href="../index.html">Olivia N. Wright<small>Operations × design × technology</small></a>
+<nav class="nav-links" aria-label="Case studies"><a href="../index.html">All cases</a><a href="../count/index.html">01 · Count</a><a href="../forecast/index.html">02 · Forecast</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<noscript>Enable JavaScript to run this offline case study.</noscript>
+<section id="accuracyApp" hidden aria-label="Behind the Counter">
+  <div id="acHero" class="hero" tabindex="-1">
+    <div>
+      <div class="eyebrow">Last Slice Pizzeria / Case study 03</div>
+      <h1>Behind the<br><em>counter.</em></h1>
+      <div id="acBrief">
+        <p class="lead">It’s 8 AM on Friday. The cooler is short 8 kg of mozzarella. There’s 9 kg of tomato sauce nobody expected. On paper, the kitchen is a kilo ahead.</p>
+        <p class="ac-question">Which gap would you investigate first?</p>
+        <div class="actions">
+          <button class="button" data-ac="cheese">Mozzarella <span>−8 kg</span></button>
+          <button class="button red" data-ac="sauce">Tomato sauce <span>+9 kg</span></button>
+        </div>
+      </div>
+      <div id="acUser" hidden></div>
+      <div class="ac-links">
+        <button data-ac="report">Open accuracy report</button>
+        <button data-ac="files">Import counts</button>
+        <a id="acReturn" hidden>Back to count</a>
+      </div>
+      <p class="fine" id="acOrigin"></p>
+    </div>
+    <div class="receipt-wrap" id="acSlip"></div>
+  </div>
+  <div class="checker" aria-hidden="true"></div>
+  <div id="acStory" hidden>
+    <section id="acLead" class="ac-split" tabindex="-1" aria-label="Investigation"></section>
+    <section id="acTickets" hidden tabindex="-1" aria-label="Transfer tickets">
+      <div class="ac-split">
+        <div>
+          <div class="eyebrow">02 / Check the transfer time</div>
+          <h2>What was on file at <em>8 AM?</em></h2>
+          <p>The prep team took cheese out before the count. The transfer hit the records afterward. Move the posting time to the moment the cheese left the cooler and see which gaps remain.</p>
+        </div>
+        <div class="ac-docket" id="acDocket"></div>
+      </div>
+      <div class="ac-compare">
+        <div class="ac-between">
+          <h3>Friday cooler checks</h3>
+          <div class="ac-pair" role="group" aria-label="When to record the transfer">
+            <button data-ac="as-is" aria-pressed="true">As recorded</button>
+            <button data-ac="what-if" aria-pressed="false">Post at transfer</button>
+          </div>
+        </div>
+        <div class="ac-balance"><div class="ac-between"><b id="acWhat" aria-live="polite"></b><span id="acRemaining"></span></div>
+          <div aria-hidden="true"><i id="acBar"></i></div></div>
+        <div id="acTicketTable"></div>
+        <div id="acResult" aria-live="polite"></div>
+      </div>
+      <div id="acNext" hidden>
+        <div class="eyebrow">03 / Hand it to the next shift</div>
+        <h2>Leave the last <em>2 kg</em> open.</h2>
+        <p>Recount the cooler and check the prep station for another transfer. For the next three Fridays, record each move as it happens. At 8 AM, compare the shelf with the record and log any remaining gap.</p>
+        <div class="actions">
+          <button class="button" data-ac="note">Save shift note</button>
+          <button class="button light" data-ac="ledger">Check all 22 openings</button>
+        </div>
+        <p class="fine">These 2 kg are unexplained stock. The 2 kg in the dinner forecast are unmet demand. The forecast still starts with the 4 kg physically counted.</p>
+      </div>
+    </section>
+  </div>
+  <section id="acReport" tabindex="-1" aria-labelledby="acReportTitle">
+    <div class="ac-between">
+      <div>
+        <div class="eyebrow">Inventory accuracy / Full openings</div>
+        <h2 id="acReportTitle">The opening ledger</h2>
+      </div>
+      <div class="ac-links">
+        <button data-ac="example">Sample CSV</button>
+        <button data-ac="files">Import counts</button>
+        <button data-ac="reset" hidden>Restore example</button>
+      </div>
+    </div>
+    <input type="file" hidden id="acInput" accept=".csv,text/csv" multiple aria-label="Choose Case 01 opening CSVs">
+    <p id="acSource" class="fine"></p>
+    <div id="acStage" hidden tabindex="-1" aria-label="Review import"></div>
+    <div class="ac-controls">
+      <label>Opening date
+        <span class="ac-dates">
+          <button data-ac="prev" aria-label="Previous opening">‹</button>
+          <select id="acDate" aria-label="Opening date"></select>
+          <button data-ac="next" aria-label="Next opening">›</button>
+        </span>
+      </label>
+      <label>Location
+        <select id="acStop">
+          <option value="-1">Whole kitchen</option>
+          <option value="0">Cooler · Mozzarella</option>
+          <option value="1">Dry storage · Flour</option>
+          <option value="2">Prep · Tomato sauce</option>
+        </select>
+      </label>
+      <button class="button" data-ac="export">Export through date</button>
+    </div>
+    <div id="acMetrics" class="ac-metrics" aria-live="polite" aria-atomic="true"></div>
+    <div id="acContext" hidden><span id="acInterpret"></span> <button class="ac-text" data-ac="isolate"></button></div>
+    <div class="ac-columns">
+      <div>
+        <h3>Agreement by day</h3>
+        <div id="acCalendar"></div>
+      </div>
+      <div>
+        <h3 id="acDayTitle"></h3>
+        <div id="acRows"></div>
+      </div>
+    </div>
+    <details class="ac-info">
+      <summary>How the numbers work</summary>
+      <div id="acMath"></div>
+      <p>Each stop contributes the smaller weight to the amount in agreement and the larger weight to the comparison total. Both weights at zero count as an exact match. If every weight is zero, there’s no percentage to report.</p>
+      <p>Net difference adds signed gaps. Total gap adds their absolute values. A repeat means the same ingredient and location had the same kind of discrepancy on an earlier eligible date. A quantity difference can change direction. Only history through your selection counts.</p>
+      <p>Off book means stock was found where the record showed zero. Missing means the count found zero against positive stock. Quantity means both were positive and different.</p>
+    </details>
+    <details class="ac-info" id="acReview">
+      <summary id="acReviewTitle">Check included counts</summary>
+      <p>Import one or more Case 01 version 2 opening CSVs together. Each assisted count must cover all three locations before deliveries. Choose one count per date. Review snapshots, partial counts and blind counts stay out of the score. Imports replace the current report for this session.</p>
+      <div id="acQuality"></div>
+    </details>
+  </section>
+  <section class="ac-split ac-why">
+    <div>
+      <div class="eyebrow">Design notes / Olivia N. Wright</div>
+      <h2>Why keep the original count?</h2>
+    </div>
+    <div>
+      <p>When I followed a physical count in manufacturing, I saw how much work it took to retrace a discrepancy. A correction gets the next shift moving. I wanted to answer a harder question. Why do our records keep drifting?</p>
+      <p>I kept the original observation, the record at opening and the transfer time separate. That lets a shift lead test an explanation without erasing what the team actually found.</p>
+      <div class="ac-links"><a id="acSeries" href="../index.html">All cases</a><button data-ac="top">Back to the opening</button></div>
+    </div>
+  </section>
+</section>
+</main>
+<footer class="footer"><a href="../index.html">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.3.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
+</div>
+<script>/* Case 03 reads the pre-delivery snapshot from Case 01. No external dependencies. */
+const AccuracyImport = (() => {
+  "use strict";
+  const stations = [
+    ["Mozzarella", "Walk-in cooler / Shelf A", 2],
+    ["Flour", "Dry storage / Shelf B", 25],
+    ["Tomato sauce", "Prep station / Counter", 3],
+  ];
+  const required = [
+    "date",
+    "mode",
+    "location_type",
+    "where",
+    "bol",
+    "ingredient",
+    "sys_kg",
+    "counted_kg",
+    "audit_id",
+    "audit_scope",
+    "audit_status",
+    "snapshot_type",
+    "stops_expected",
+    "stops_checked",
+    "schema_version",
+  ];
+
+  // Keep quoted commas, escaped quotes and newlines inside cells. Structural
+  // errors fail the file because the audit ID column may no longer be reliable.
+  function split(raw) {
+    if (typeof raw !== "string" || raw.includes("\0")) throw Error("Choose a UTF-8 count CSV.");
+    if (raw.length > 2 * 1024 * 1024) throw Error("Choose a smaller CSV (up to 2 million characters).");
+    const records = [];
+    let row = [],
+      cell = "",
+      quoted = false,
+      closed = false;
+    for (let i = raw.charCodeAt(0) === 0xfeff ? 1 : 0; i <= raw.length; i++) {
+      const c = i === raw.length ? "\n" : raw[i];
+      if (quoted) {
+        if (c !== '"') cell += c;
+        else if (raw[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          quoted = false;
+          closed = true;
+        }
+      } else if (c === "," || c === "\n" || c === "\r") {
+        row.push(cell.trim());
+        if (row.length > 80) throw Error("The CSV has more than 80 columns.");
+        cell = "";
+        closed = false;
+        if (c !== ",") {
+          if (row.length > 1 || row[0]) records.push(row);
+          if (records.length > 3001) throw Error("Import up to 3,000 count rows at a time.");
+          if (c === "\r" && raw[i + 1] === "\n") i++;
+          row = [];
+        }
+      } else if (c === '"' && !cell && !closed) quoted = true;
+      else if (closed && (c === " " || c === "\t")) continue;
+      else if (closed || c === '"') throw Error("Broken CSV quoting. Export the count again.");
+      else cell += c;
+      if (cell.length > 4096) throw Error("A CSV field exceeds 4,096 characters.");
+    }
+    if (quoted) throw Error("Unclosed CSV quote. Export the count again.");
+    if (records.length < 2) throw Error("No count rows found. Choose a Case 01 opening CSV.");
+    return records;
+  }
+
+  function quantity(value) {
+    if (!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(value) || +value > 100000)
+      throw Error("Use a recorded and a counted kg value from 0 to 100,000 with up to two decimals.");
+    return +value;
+  }
+
+  function readAudit(id, group) {
+    const date = group[0].date;
+    if (
+      !/^\d{4}-\d\d-\d\d$/.test(date) ||
+      !Number.isFinite(Date.parse(date)) ||
+      new Date(date).toISOString().slice(0, 10) !== date
+    )
+      throw Error("Invalid date. Use YYYY-MM-DD.");
+    const byStop = new Map();
+    for (const r of group) {
+      if (r.schema_version !== "2") throw Error("Use version 2 of the Case 01 export.");
+      if (r.date !== date) throw Error("One audit ID contains different dates.");
+      if (r.audit_scope !== "FULL") throw Error("Area check or missing full-kitchen scope.");
+      if (r.audit_status !== "COMPLETE") throw Error("Incomplete audit. Finish the opening count.");
+      if (r.snapshot_type !== "OPENING") throw Error("Use the opening count, not a review snapshot.");
+      if (r.mode !== "Assisted")
+        throw Error("Only assisted counts qualify. Blind counts lack book balances.");
+      if (r.stops_expected !== "3" || r.stops_checked !== "3")
+        throw Error("Verify all three stops in Case 01.");
+      if (r.location_type !== "Station" || r.bol) throw Error("Use station counts before any delivery.");
+      if (["counter", "family", "start_time"].some((k) => r[k] !== group[0][k]))
+        throw Error("Conflicting count sessions share this ID.");
+      const stop = stations.find(([name]) => name === r.ingredient);
+      if (!stop) throw Error("Unknown ingredient. Use the Last Slice kitchen.");
+      const [ingredient, where, pack] = stop;
+      if (where !== r.where) throw Error("Wrong location for " + ingredient + ".");
+      if (byStop.has(ingredient)) throw Error("Duplicate stop for " + ingredient + ".");
+      const book = quantity(r.sys_kg),
+        actual = quantity(r.counted_kg);
+      for (const [units, kg] of [
+        [r.system_units, book],
+        [r.counted_units, actual],
+      ]) {
+        if (units && Math.abs(quantity(units) * pack - kg) > 0.005)
+          throw Error(ingredient + " containers disagree with kg.");
+      }
+      byStop.set(ingredient, { ingredient, where, book, actual });
+    }
+    if (byStop.size !== stations.length)
+      throw Error("Missing stops. Include all three kitchen locations.");
+    return { id, date, rows: stations.map(([name]) => byStop.get(name)) };
+  }
+
+  function parse(raw) {
+    const [header, ...rows] = split(raw);
+    const keys = header.map((name) => name.toLowerCase());
+    if (keys.includes("") || new Set(keys).size !== keys.length)
+      throw Error("Blank or duplicate column name. Choose a fresh opening CSV.");
+    const missing = required.find((name) => !keys.includes(name));
+    if (missing) throw Error("Missing " + missing + ". Use a Case 01 version 2 opening CSV.");
+    const groups = new Map(),
+      audits = [],
+      excluded = [];
+    for (const [i, row] of rows.entries()) {
+      if (row.length !== header.length)
+        throw Error("Wrong number of fields in CSV record " + (i + 2) + ".");
+      const record = Object.create(null);
+      keys.forEach((k, j) => {
+        record[k] = row[j];
+      });
+      const id = record.audit_id;
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push(record);
+    }
+    for (const [id, group] of groups) {
+      if (!/^[a-z0-9][a-z0-9-]{0,63}$/i.test(id)) {
+        excluded.push({ id: "Unknown", reason: "Missing or invalid audit ID." });
+        continue;
+      }
+      try {
+        audits.push(readAudit(id, group));
+      } catch (error) {
+        excluded.push({ id, reason: error.message });
+      }
+    }
+    return { audits, excluded };
+  }
+  return { parse };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = AccuracyImport;
+;
+/* Pure, offline inventory accuracy model. An audit is one opening, a date gets one vote.
+ * All additive comparisons use hundredths of kg. Percentages are rounded by the view.
+ */
+const AccuracyModel = (() => {
+  "use strict";
+  const reader = typeof AccuracyImport === "undefined" ? require("./import.js") : AccuracyImport;
+  const place = ["Walk-in cooler / Shelf A", "Dry storage / Shelf B", "Prep station / Counter"];
+  const names = ["Mozzarella", "Flour", "Tomato sauce"];
+  const cents = (v) => Math.round(v * 100);
+  function csv(records) {
+    return records
+      .map((r) => r.map((v) => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(","))
+      .join("\r\n");
+  }
+  // Twenty-two consecutive openings, plus two deliberately ineligible visits.
+  function exampleCSV() {
+    const out = [
+      [
+        "Date",
+        "Counter",
+        "Family",
+        "Mode",
+        "Start_Time",
+        "Count_Time",
+        "Location_Type",
+        "Where",
+        "BOL",
+        "Ingredient",
+        "System_Units",
+        "SYS_kg",
+        "Counted_Units",
+        "Counted_kg",
+        "Variance_Units",
+        "Variance_kg",
+        "Status",
+        "Extra_Flag",
+        "Note",
+        "Age_Days",
+        "Audit_ID",
+        "Audit_Scope",
+        "Audit_Status",
+        "Snapshot_Type",
+        "Stops_Expected",
+        "Stops_Checked",
+        "Schema_Version",
+        "Daily_Demand_kg",
+      ],
+    ];
+    for (let i = 0; i < 22; i++) {
+      const date = new Date(Date.UTC(2026, 10, 27 + i)).toISOString().slice(0, 10);
+      const id = i === 21 ? "LS-SAMPLE-Assisted" : "LS-" + date;
+      const book = [12, 100, i === 21 ? 0 : 6];
+      const seen = [
+        12 - (i % 7 === 0 ? 2 * (i / 7 + 1) : 0),
+        100,
+        i === 21 ? 9 : i === 3 ? 0 : i === 12 ? 3 : 6,
+      ];
+      for (let j = 0; j < 3; j++) {
+        const u = [2, 25, 3][j],
+          diff = seen[j] - book[j];
+        const status =
+          diff === 0 ? "MATCH" : seen[j] === 0 ? "MISSING" : book[j] === 0 ? "ADDED" : "DISCREPANCY";
+        out.push([
+          date,
+          "Demo visitor",
+          "Kitchen ingredients",
+          "Assisted",
+          "08:00 AM",
+          "08:00 AM",
+          "Station",
+          place[j],
+          "",
+          names[j],
+          book[j] / u,
+          book[j],
+          seen[j] / u,
+          seen[j],
+          diff / u,
+          diff,
+          status,
+          "",
+          "",
+          "",
+          id,
+          "FULL",
+          "COMPLETE",
+          "OPENING",
+          3,
+          3,
+          2,
+          [6, 25, 3][j],
+        ]);
+      }
+      if (i === 5)
+        out.push([
+          date,
+          "Demo visitor",
+          "Kitchen ingredients",
+          "Assisted",
+          "09:15 AM",
+          "09:15 AM",
+          "Station",
+          place[0],
+          "",
+          names[0],
+          6,
+          12,
+          2,
+          4,
+          -4,
+          -8,
+          "DISCREPANCY",
+          "",
+          "",
+          "",
+          "LS-AREA-1202",
+          "AREA",
+          "COMPLETE",
+          "REVIEW",
+          1,
+          1,
+          2,
+          6,
+        ]);
+      if (i === 17)
+        for (let j = 0; j < 3; j++) {
+          const row = out[out.length - 3].slice();
+          row[3] = "Blind";
+          row[4] = row[5] = "09:00 AM";
+          row[10] = row[11] = row[14] = row[15] = "";
+          row[16] = "COUNTED";
+          row[20] = "LS-BLIND-1214";
+          out.push(row);
+        }
+    }
+    return csv(out);
+  }
+  function prepare(files) {
+    const ids = new Map(),
+      dates = new Map(),
+      excluded = [];
+    let duplicates = 0;
+    for (const data of files) {
+      const parsed = reader.parse(data);
+      excluded.push(...parsed.excluded);
+      for (const a of parsed.audits) {
+        if (ids.has(a.id)) {
+          const old = ids.get(a.id);
+          if (JSON.stringify(a) !== JSON.stringify(old))
+            throw Error("Conflicting data for " + a.id + ". Choose one version and retry.");
+          duplicates++;
+          continue;
+        }
+        ids.set(a.id, a);
+        if (!dates.has(a.date)) dates.set(a.date, []);
+        dates.get(a.date).push(a);
+      }
+    }
+    // An upload is staged. No same-day revisions are mixed or chosen implicitly.
+    const groups = [...dates.entries()].sort(([a], [b]) => a.localeCompare(b));
+    return { groups, duplicates, excluded };
+  }
+  function resolve(staged, choices = {}) {
+    const days = staged.groups.map(([date, options]) => {
+      if (options.length === 1) return options[0];
+      const selected = options.find((a) => a.id === choices[date]);
+      if (!selected) throw Error("Choose the count for " + date + ".");
+      return selected;
+    });
+    return {
+      days,
+      excluded: staged.excluded,
+      duplicates: staged.duplicates,
+      otherVersions: staged.groups.reduce((n, [, a]) => n + a.length - 1, 0),
+    };
+  }
+  function kind({ book, actual }) {
+    return book === actual ? "Match" : !book ? "Off book" : !actual ? "Missing" : "Quantity";
+  }
+  function score(rows) {
+    let base = 0,
+      gross = 0,
+      book = 0,
+      actual = 0,
+      matches = 0;
+    for (const r of rows) {
+      const b = cents(r.book),
+        a = cents(r.actual);
+      base += Math.max(b, a);
+      gross += Math.abs(a - b);
+      book += b;
+      actual += a;
+      matches += Number(b === a);
+    }
+    return {
+      book: book / 100,
+      actual: actual / 100,
+      net: (actual - book) / 100,
+      gross: gross / 100,
+      base: base / 100,
+      shared: (base - gross) / 100,
+      pct: base ? (100 * (base - gross)) / base : null,
+      matches,
+      total: rows.length,
+    };
+  }
+  function inspect(days, ix, stop = -1) {
+    if (!days[ix] || !Number.isInteger(stop) || stop < -1 || stop > 2)
+      throw Error("Select a valid opening and stop.");
+    const d = days[ix],
+      prior = days.slice(0, ix);
+    const rows = d.rows
+      .map((r, i) => {
+        const type = kind(r);
+        // Compare the same station, ingredient and finding class, even outside a chart window.
+        const earlier =
+          type === "Match"
+            ? []
+            : prior
+                .filter(
+                  (p) =>
+                    p.rows[i].ingredient === r.ingredient &&
+                    p.rows[i].where === r.where &&
+                    kind(p.rows[i]) === type,
+                )
+                .map((p) => p.date);
+        return {
+          ...r,
+          i,
+          type,
+          delta: (cents(r.actual) - cents(r.book)) / 100,
+          earlier,
+          repeat: earlier.length > 0,
+        };
+      })
+      .filter((r) => stop < 0 || r.i === stop);
+    const older = days[ix - 1];
+    const before = older ? score(stop < 0 ? older.rows : [older.rows[stop]]) : null;
+    return {
+      date: d.date,
+      id: d.id,
+      rows,
+      stats: score(rows),
+      before,
+      repeats: rows.filter((r) => r.repeat).length,
+    };
+  }
+  function trend(days, ix, stop = -1, n = 22) {
+    return days
+      .slice(0, ix + 1)
+      .slice(-n)
+      .map((d, j, list) => ({
+        date: d.date,
+        ix: ix + 1 - list.length + j,
+        ...score(stop < 0 ? d.rows : [d.rows[stop]]),
+      }));
+  }
+  function detailCSV(days, ix, stop = -1) {
+    const results = [
+      [
+        "Date",
+        "Audit_ID",
+        "Scope",
+        "Ingredient",
+        "Where",
+        "On_file_kg",
+        "Counted_kg",
+        "Delta_kg",
+        "Absolute_kg",
+        "Finding",
+        "Prior_dates_same_type",
+        "Repeat",
+        "Scope_agreement_pct",
+        "Scope_matched",
+        "Scope_stops",
+      ],
+    ];
+    for (let i = 0; i <= ix; i++) {
+      const r = inspect(days, i, stop);
+      for (const row of r.rows)
+        results.push([
+          r.date,
+          r.id,
+          stop === -1 ? "Kitchen" : names[stop],
+          row.ingredient,
+          row.where,
+          row.book,
+          row.actual,
+          row.delta,
+          Math.abs(row.delta),
+          row.type,
+          row.earlier.join(" | "),
+          row.repeat ? "Yes" : "No",
+          r.stats.pct === null ? "" : r.stats.pct.toFixed(4),
+          r.stats.matches,
+          r.stats.total,
+        ]);
+    }
+    return csv(results);
+  }
+  // Independent fictional tickets for the guided investigation only. No imported
+  // count ever inherits these assumptions. Reported book stock is never rewritten.
+  const tickets = [
+    ["2026-11-27", "T-031", "07:45", "08:10", 2],
+    ["2026-12-04", "T-052", "07:52", "08:12", 4],
+    ["2026-12-11", "T-074", "07:48", "08:06", 6],
+    ["2026-12-18", "T-095", "07:50", "08:14", 6],
+  ];
+  function trace(sample) {
+    return tickets.map(([date, id, moved, posted, kg]) => {
+      const day = sample.days.find((d) => d.date === date);
+      const { book, actual } = day.rows[0];
+      const expected = book - (moved < "08:00" && posted > "08:00" ? kg : 0);
+      return {
+        date,
+        id,
+        moved,
+        posted,
+        kg,
+        book,
+        actual,
+        expected,
+        delta: actual - book,
+        residual: actual - expected,
+      };
+    });
+  }
+  return {
+    names,
+    place,
+    prepare,
+    resolve,
+    kind,
+    score,
+    inspect,
+    trend,
+    detailCSV,
+    exampleCSV,
+    trace,
+    csv,
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = AccuracyModel;
+;
+/* A guided case and an independent report share the same calculation engine. */
+(() => {
+  "use strict";
+  const M = AccuracyModel,
+    root = document.getElementById("accuracyApp");
+  const $ = (id) => root.querySelector("#ac" + id);
+  const find = (act) => root.querySelector('[data-ac="' + act + '"]');
+  const standalone = document.body.dataset.standalone === "accuracy";
+  const html = (x) =>
+    String(x)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  const day = (date, form = "short") =>
+    new Date(date + "T12:00:00Z").toLocaleDateString("en-US", {
+      timeZone: "UTC",
+      month: "short",
+      day: "numeric",
+      ...(form === "full"
+        ? { weekday: "short", year: "numeric" }
+        : form === "weekday"
+          ? { weekday: "short" }
+          : {}),
+    });
+  const num = (x) => x.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  const sign = (x) => (x < 0 ? "−" : x > 0 ? "+" : "") + num(Math.abs(x));
+  const pct = (n) =>
+    n === null
+      ? "—"
+      : n > 0 && n < 0.05
+        ? "&lt;0.1%"
+        : n < 100 && n >= 99.95
+          ? "&gt;99.9%"
+          : n.toFixed(1) + "%";
+  const plural = (n, s) => n + " " + s + (n === 1 ? "" : "s");
+  const sample = M.resolve(M.prepare([M.exampleCSV()]));
+  const trace = M.trace(sample);
+  const last = sample.days.at(-1);
+  const sourceTitle = {
+    example: "Fictional case",
+    guided: "Case 01 sample with fictional history",
+    csv: "Imported CSVs",
+    count: "Case 01 count history",
+  };
+  let dataset = sample,
+    source = "example",
+    ix = sample.days.length - 1,
+    stop = -1,
+    staged = null,
+    from = "",
+    pending = false,
+    initialized = false,
+    loadId = 0;
+  const guided = () => source === "example" || source === "guided";
+  const go = (el) => {
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "start" });
+  };
+  const download = (name, data, type = "text/csv") => {
+    const href = URL.createObjectURL(new Blob([data], { type: type + ";charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 1500);
+  };
+  // This opening slip always describes the latest complete count, even while browsing the past.
+  function hero() {
+    const { days } = dataset,
+      { date, stats: s, rows, repeats } = M.inspect(days, days.length - 1);
+    $("Brief").hidden = !guided();
+    $("User").hidden = guided();
+    $("Story").hidden = true;
+    $("Tickets").hidden = true;
+    $("Return").hidden = !from;
+    if (from) $("Return").href = from;
+    $("Origin").textContent =
+      sourceTitle[source] +
+      " · " +
+      plural(days.length, "opening") +
+      " · " +
+      (guided() ? "About 3 minutes" : "This tab only");
+    if (!guided()) {
+      $("User").innerHTML =
+        `<p class="lead">${day(date, "full")} · ${s.matches} of ${s.total} stops match. ${s.gross ? "The differences add up to " + num(s.gross) + " kg across the kitchen." : "All observed weights agree with the records."}</p>
+        <p>${days.length === 1 ? "One opening sets the baseline. Import earlier openings together with this count to check for repeats." : repeats ? plural(repeats, "repeat finding") + " in the latest opening. Check the earlier dates in the ledger." : "No repeat findings in the latest opening."}</p>
+        <div class="actions"><button class="button" data-ac="report">Review this count</button><button class="button light" data-ac="reset">Try the fictional case</button></div>`;
+    } else $("User").replaceChildren();
+    const max = Math.max(1, ...rows.map((r) => Math.abs(r.delta)));
+    $("Slip").innerHTML = `<div class="receipt"><div class="receipt-name">Last Slice</div>
+      <div class="receipt-sub">PIZZERIA &nbsp; / &nbsp; ${day(date, "full").toUpperCase()}</div>
+      <div class="ac-totals"><div><strong>${pct(s.pct)}</strong>Agreement by weight</div><div>
+        <strong>${s.matches} of ${s.total}<svg viewBox="0 0 148 72" aria-hidden="true"><path d="M126 11C102 -2 4 6 5 39 C6 78 144 65 142 31 C140 11 88 1 41 12 M116 9C65 -2 6 19 9 39"/></svg></strong>Exact matches</div></div>
+      <div class="receipt-rule"><div class="ac-rline fine"><span>Opening count</span><span>Difference</span></div>
+        ${rows
+          .map(
+            (
+              r,
+            ) => `<div class="ac-rline"><span>${r.ingredient}</span><span class="ac-bar" aria-hidden="true"><i style="${r.delta < 0 ? "right" : "left"}:50%;width:${(Math.abs(r.delta) / max) * 48}%;background:${r.delta < 0 ? "var(--red)" : "var(--ink)"}"></i></span>
+        <b class="${r.delta < 0 ? "ac-red" : ""}">${sign(r.delta)} kg</b></div>`,
+          )
+          .join("")}</div>
+      <div class="receipt-rule ac-bottom"><div>Net difference<b>${sign(s.net)} kg</b></div><div>Total gap<b>${num(s.gross)} kg</b></div></div></div>`;
+  }
+  function lead(cheese) {
+    if (!guided()) return;
+    $("Story").hidden = false;
+    $("Tickets").hidden = true;
+    const checks = dataset.days
+      .map((d) => ({ date: d.date, ...d.rows[cheese ? 0 : 2] }))
+      .filter((d) => d.actual !== d.book);
+    $("Lead").innerHTML =
+      `<div><div class="eyebrow">01 / ${cheese ? "Walk-in cooler" : "Prep counter"}</div>
+      <h2>${cheese ? "Four Fridays.<br><em>Four shortages.</em>" : "Nine kilos with<br><em>no record.</em>"}</h2>
+      <p>${cheese ? "Mozzarella came up short every Friday. On the other 18 mornings, the count matched exactly. What happens in this cooler before the Friday count?" : "Three tubs of sauce are sitting on the counter. Check the batch log and recount them before correcting the balance. This is the only time in 22 openings that sauce was found against a zero balance."}</p>
+      ${cheese ? "" : "<p>The other two sauce gaps were shortages. A different ingredient shows the same problem every week.</p>"}
+      <div class="actions"><button class="button red" data-ac="${cheese ? "tickets" : "cheese"}">${cheese ? "Check the prep tickets" : "Follow the mozzarella"}</button><button class="ac-text" data-ac="${cheese ? "sauce" : "ledger"}">${cheese ? "Compare sauce" : "Check the ledger"}</button></div></div>
+      <div class="ac-evidence"><h3>${cheese ? "Mozzarella" : "Tomato sauce"} discrepancies</h3>
+      <p class="fine">Counted weight − recorded weight · kg</p>
+      ${checks.map((r) => `<div class="ac-line"><span>${day(r.date, "weekday")}</span><span class="ac-track"><i class="${r.actual > r.book ? "is-over" : ""}" style="width:${(Math.abs(r.actual - r.book) / 9) * 100}%"></i></span><b>${sign(r.actual - r.book)} kg</b></div>`).join("")}
+      <div class="receipt-rule fine">${cheese ? "Four of four Fridays short · All 18 other days matched" : "Two shortages · One off-book finding · 19 matches"}</div></div>`;
+    go($("Lead"));
+  }
+  function showTickets() {
+    const t = trace.at(-1);
+    $("Docket").innerHTML =
+      `<div class="ac-between"><b>PREP TRANSFER</b><b>${t.id}</b></div><div class="receipt-rule">${day(t.date, "full")} &nbsp; / &nbsp; Mozzarella &nbsp; / &nbsp; ${t.kg} kg</div>
+    <div class="ac-clock"><div><b>${t.moved}</b>Left cooler</div><div><b>08:00</b>Count</div><div><b>${t.posted}</b>Posted</div></div>`;
+    $("Tickets").hidden = false;
+    compare(false);
+    go($("Tickets"));
+  }
+  function compare(sim) {
+    find("as-is").setAttribute("aria-pressed", String(!sim));
+    find("what-if").setAttribute("aria-pressed", String(sim));
+    const t = trace.at(-1);
+    const original = trace.reduce((sum, r) => sum + Math.abs(r.delta), 0);
+    const remaining = sim ? trace.reduce((sum, r) => sum + Math.abs(r.residual), 0) : original;
+    $("What").textContent = sim
+      ? "Posting delays could explain " + (original - remaining) + " of " + original + " kg"
+      : "Total shortage across four Fridays";
+    $("Remaining").textContent = remaining + " kg open";
+    $("Bar").style.width = (100 * remaining) / original + "%";
+    $("TicketTable").innerHTML =
+      `<table class="ac-table ac-ticket"><caption class="sr-only">Fictional transfers with observed times and ${sim ? "adjusted" : "original"} cooler balances in kg</caption>
+      <thead><tr><th>Friday</th><th>Moved</th><th>Posted</th><th>Moved kg</th><th>${sim ? "Revised" : "On file"} kg</th><th>Count kg</th><th>Gap kg</th></tr></thead>
+      <tbody>${trace
+        .map(
+          (r) => `<tr><th>${day(r.date)}<small>${r.id}</small></th>
+      <td data-l="Moved">${r.moved}</td><td data-l="Posted">${r.posted}</td><td data-l="Moved kg">${r.kg}</td>
+      <td data-l="${sim ? "Revised" : "On file"} kg">${sim ? r.expected : r.book}</td><td data-l="Count kg">${r.actual}</td>
+      <td data-l="Gap kg"><b class="${(sim ? r.residual : r.delta) ? "ac-red" : ""}">${sign(sim ? r.residual : r.delta)}</b></td></tr>`,
+        )
+        .join("")}</tbody></table>
+      <p class="fine">Moved and posted show the original ticket times. ${sim ? "Revised kg subtracts each transfer before the count. The original ledger is unchanged." : "On file is the recorded 8 AM balance."}</p>`;
+    $("Result").innerHTML = sim
+      ? `<b>${trace.filter((r) => !r.residual).length} of 4 Fridays reconcile.</b> On Dec 18, taking ${t.kg} kg from ${t.book} kg leaves ${t.expected} kg on file. The counter saw ${t.actual} kg. Timing alone can’t explain the other ${Math.abs(t.residual)} kg.`
+      : `<b>All four postings came after 8 AM.</b> Select “Post at transfer” to test how much of each gap the timing could explain.`;
+    $("Next").hidden = !sim;
+  }
+  function saveNote() {
+    const t = trace.at(-1);
+    download(
+      "Last-Slice-Friday-handoff.txt",
+      [
+        "LAST SLICE PIZZERIA / FICTIONAL SHIFT HANDOFF",
+        day(last.date, "full") + " / 8 AM / " + dataset.days.at(-1).id,
+        "Walk-in cooler / Shelf A / Mozzarella",
+        "",
+        "Keep the observed 4 kg for planning. The opening balance was 12 kg.",
+        "Ticket " + t.id + " shows 6 kg moved at " + t.moved + " and posted at " + t.posted + ".",
+        "Posting at transfer would leave 6 kg on file and 2 kg still unexplained.",
+        "This timing test does not change any source records.",
+        "",
+        "Shift lead — recount the cooler and verify the destination and batch log before adjusting stock.",
+        "Prep lead — post transfers as they happen. Check the next three Friday openings for a zero gap and document exceptions.",
+        "Separately, verify the three tubs of sauce against the batch log.",
+        "",
+        "Friday | ticket | moved | posted | transfer kg | actual gap kg | modeled gap kg",
+        ...trace.map((r) => [r.date, r.id, r.moved, r.posted, r.kg, r.delta, r.residual].join(" | ")),
+      ].join("\r\n"),
+      "text/plain",
+    );
+  }
+
+  function setup() {
+    const { days, excluded, duplicates, otherVersions } = dataset;
+    $("Review").open = false;
+    $("Report").querySelector(".ac-info").open = false;
+    ix = days.length - 1;
+    stop = -1;
+    staged = null;
+    $("Stage").hidden = true;
+    $("Stage").replaceChildren();
+    hero();
+    $("Stop").value = "-1";
+    $("Date").innerHTML = days
+      .map((d, i) => `<option value="${i}">${day(d.date, "full")}</option>`)
+      .reverse()
+      .join("");
+    $("Report").querySelector('[data-ac="reset"]').hidden = guided();
+    $("Source").textContent =
+      sourceTitle[source] +
+      " · " +
+      plural(days.length, "opening") +
+      " · " +
+      plural(excluded.length, "excluded count") +
+      " · Select a day to inspect the original records.";
+    $("ReviewTitle").textContent =
+      "Count eligibility · " + days.length + " included, " + excluded.length + " excluded";
+    $("Quality").innerHTML =
+      `<p>${plural(duplicates, "duplicate export")} ignored · ${plural(otherVersions, "alternate version")} set aside</p>` +
+      (excluded.length
+        ? `<ul>${excluded.map((x) => `<li><b>${html(x.id)}</b> · ${html(x.reason)}</li>`).join("")}</ul>`
+        : "");
+    report();
+  }
+  function calendar() {
+    // Lay out up to four true calendar weeks. Chronological gaps stay empty.
+    const { days } = dataset;
+    const week = 86400000 * 7;
+    const monday = (date) => {
+      const time = Date.parse(date);
+      return time - ((new Date(time).getUTCDay() + 6) % 7) * 86400000;
+    };
+    const end =
+      monday(days.at(-1).date) -
+      Math.floor((monday(days.at(-1).date) - monday(days[ix].date)) / (4 * week)) * 4 * week;
+    const start = end - 3 * week;
+    const visible = days
+      .map((d, i) => ({ ...d, i }))
+      .filter((d) => Date.parse(d.date) >= start && Date.parse(d.date) < end + week);
+    const begin = visible[0].i,
+      finish = visible.at(-1).i;
+    const trend = M.trend(days, finish, stop, visible.length);
+    const firstWeek = monday(visible[0].date),
+      lastWeek = monday(visible.at(-1).date);
+    let cells = "";
+    for (let w = firstWeek; w <= lastWeek; w += week) {
+      for (let j = 0; j < 7; j++) {
+        const date = new Date(w + j * 86400000).toISOString().slice(0, 10);
+        const d = trend.find((d) => d.date === date);
+        if (!d) {
+          cells += '<span class="ac-blank" aria-hidden="true"></span>';
+          continue;
+        }
+        const label =
+          day(date, "full") +
+          " · " +
+          (d.pct === null ? "No weight" : pct(d.pct) + " agreement") +
+          " · " +
+          num(d.gross) +
+          " kg total gap";
+        cells += `<button data-ac="day" data-i="${d.ix}" title="${label}" aria-label="${label}" aria-pressed="${ix === d.ix}" class="${d.gross ? "ac-gap" : d.pct === null ? "ac-empty" : ""}"><b>${Number(date.slice(-2))}</b><span>${d.pct === null ? "—" : d.pct === 100 ? "100%" : d.pct === 0 ? "0%" : pct(d.pct)}</span></button>`;
+      }
+    }
+    $("Calendar").innerHTML =
+      `<div class="ac-between"><span>${day(days[begin].date)}${finish !== begin ? " – " + day(days[finish].date) : ""}</span>
+      ${begin > 0 ? `<button class="ac-text" data-ac="day" data-i="${begin - 1}">Earlier</button>` : ""}
+      ${finish < days.length - 1 ? `<button class="ac-text" data-ac="day" data-i="${finish + 1}">Later</button>` : ""}</div>
+      <div class="ac-daily">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((x) => "<b>" + x + "</b>").join("")}${cells}</div>
+      <div class="ac-legend"><span>Exact</span><span>Gap</span><span>No weight</span></div>`;
+  }
+  function report() {
+    const { days } = dataset;
+    const r = M.inspect(days, ix, stop),
+      s = r.stats;
+    $("Date").value = String(ix);
+    $("Stop").value = String(stop);
+    find("prev").disabled = ix === 0;
+    find("next").disabled = ix === days.length - 1;
+    const diff =
+      r.before && r.before.pct !== null && s.pct !== null ? +(s.pct - r.before.pct).toFixed(1) : null;
+    const metric = (title, note, detail) =>
+      `<div><span>${title}</span><b>${note}</b><small>${detail}</small></div>`;
+    $("Metrics").innerHTML =
+      metric(
+        "Weight agreement",
+        pct(s.pct),
+        s.pct === null
+          ? "No weight to score"
+          : diff === null
+            ? "No prior score"
+            : sign(diff) + " pts vs " + day(days[ix - 1].date),
+      ) +
+      metric("Exact matches", s.matches + " of " + s.total, plural(r.repeats, "repeat finding")) +
+      metric(
+        "Net difference",
+        sign(s.net) + " kg",
+        num(s.actual) + " counted − " + num(s.book) + " on file",
+      ) +
+      metric("Total gap", num(s.gross) + " kg", "Sum of absolute differences");
+    $("Context").hidden = !guided() || ix !== days.length - 1;
+    if (!$("Context").hidden) {
+      $("Interpret").textContent = [
+        "Flour accounts for 100 of the 104 kg in agreement. How accurate is the cooler on its own?",
+        "Only 4 of the 12 kg on file were in the cooler. Look down the Friday column for earlier gaps.",
+        "All 100 kg of flour matched. This one shelf accounts for most of the kitchen’s weight.",
+        "All 9 kg of sauce were off book. The two earlier sauce gaps were shortages.",
+      ][stop + 1];
+      find("isolate").textContent = stop < 0 ? "Isolate the cooler" : "Show the whole kitchen";
+    }
+    calendar();
+    $("DayTitle").textContent =
+      day(r.date, "weekday") + " · " + (stop < 0 ? "Whole kitchen" : M.names[stop]);
+    const findings = r.rows.filter((row) => row.delta !== 0);
+    $("Rows").innerHTML = `<p class="fine">Audit ${html(r.id)}</p><table class="ac-table ac-stops">
+      <caption class="sr-only">Opening measurements in kilograms for ${day(r.date, "full")}</caption>
+      <thead><tr><th>Stop</th><th>File kg</th><th>Count kg</th><th>Gap kg</th></tr></thead>
+      <tbody>${r.rows
+        .map(
+          (
+            x,
+          ) => `<tr><th>${x.ingredient}<small>${x.where}</small></th><td>${num(x.book)}</td><td>${num(x.actual)}</td>
+      <td><b class="${x.delta ? "ac-red" : ""}">${sign(x.delta)}</b><small>${x.type}</small></td></tr>`,
+        )
+        .join("")}</tbody></table>
+      <div class="ac-findings">${
+        findings.length
+          ? findings
+              .map(
+                (
+                  x,
+                ) => `<p><b>${x.ingredient} · ${x.repeat ? "Repeat" : "First " + (x.type === "Off book" ? "off-book" : x.type.toLowerCase()) + " finding"}</b>
+        ${x.repeat ? "<br>Same finding on " + x.earlier.map((date) => `<button class="ac-text" data-ac="day" data-i="${days.findIndex((d) => d.date === date)}">${day(date)}${date.slice(0, 4) !== r.date.slice(0, 4) ? ", " + date.slice(0, 4) : ""}</button>`).join(", ") : ""}</p>`,
+              )
+              .join("")
+          : "<p>Every selected stop matches.</p>"
+      }</div>`;
+    if (ix === 0)
+      $("Rows").insertAdjacentHTML(
+        "beforeend",
+        '<p class="fine">This is the first opening in this history. No prior comparison is available.</p>',
+      );
+    $("Math").innerHTML =
+      `<p><b>${s.base ? num(s.shared) + " kg in agreement ÷ " + num(s.base) + " kg compared = " + pct(s.pct) : "There is no weight to compare."}</b> ${guided() && ix === days.length - 1 && stop < 0 ? "Flour supplies 100 of the 104 kg in agreement. That one heavy shelf carries most of the score." : ""}</p>`;
+  }
+  function changeDay(index, focus = false) {
+    if (!dataset.days[index]) return;
+    ix = index;
+    report();
+    if (focus) root.querySelector('.ac-daily [aria-pressed="true"]').focus({ preventScroll: true });
+  }
+  function errorState(message) {
+    staged = null;
+    $("Stage").innerHTML =
+      `<p role="alert"><b>Report unchanged.</b> ${html(message)}</p><button class="ac-text" data-ac="cancel">Dismiss</button>`;
+    $("Stage").hidden = false;
+  }
+  function stage(data, origin) {
+    const { groups, excluded, duplicates } = data;
+    staged = { data, origin };
+    const choices = groups.filter(([, v]) => v.length > 1);
+    $("Stage").hidden = false;
+    $("Stage").innerHTML =
+      `<h3>${groups.length ? "Review the new history" : "No eligible opening counts"}</h3>
+      <p>${plural(groups.length, "eligible date")} · ${excluded.length} excluded · ${plural(duplicates, "duplicate")} ignored</p>
+      ${excluded.length ? "<ul>" + excluded.map((x) => `<li>${html(x.id)} · ${html(x.reason)}</li>`).join("") + "</ul>" : ""}
+      ${choices.length ? "<p>Choose one opening per date. Check the audit ID and counted quantities in kg.</p>" : ""}
+      ${choices
+        .map(
+          ([date, options]) => `<label>${day(date, "full")} · Cheese / Flour / Sauce
+        <select data-date="${date}" aria-label="Choose an audit for ${date}"><option value="">Select one count</option>
+          ${options.map((a) => `<option value="${html(a.id)}">${html(a.id)} · ${a.rows.map((r) => num(r.actual)).join(" / ")}</option>`).join("")}</select></label>`,
+        )
+        .join("")}
+      <div role="alert"></div>
+      ${groups.length ? "<p>This replaces the current report in this tab. Source files and saved counts stay unchanged.</p>" : ""}
+      <div class="actions">${groups.length ? '<button class="button" data-ac="apply">Use these counts</button>' : ""}<button class="button light" data-ac="cancel">Cancel</button></div>`;
+  }
+  function apply() {
+    if (!staged) return;
+    const choices = Object.fromEntries(
+      [...$("Stage").querySelectorAll("select")].map((el) => [el.dataset.date, el.value]),
+    );
+    let result;
+    try {
+      result = M.resolve(staged.data, choices);
+    } catch (e) {
+      $("Stage").querySelector('[role="alert"]').textContent = e.message;
+      return;
+    }
+    dataset = result;
+    source = staged.origin;
+    if (source === "csv") from = "";
+    setup();
+    go($("Report"));
+  }
+  $("Input").addEventListener("change", async (e) => {
+    const files = [...e.target.files];
+    e.target.value = "";
+    if (!files.length) return;
+    const job = ++loadId;
+    try {
+      if (files.length > 100 || files.reduce((n, f) => n + f.size, 0) > 2097152)
+        throw Error("Select up to 100 CSVs totaling 2 MB.");
+      const raw = await Promise.all(files.map((f) => f.text()));
+      if (job !== loadId) return;
+      const data = M.prepare(raw);
+      if (data.groups.length > 1000) throw Error("Choose a history of up to 1,000 openings.");
+      stage(data, "csv");
+    } catch (e) {
+      if (job !== loadId) return;
+      errorState(e.message);
+    }
+    if (!root.hidden) go($("Stage"));
+  });
+  $("Stop").addEventListener("change", (e) => {
+    stop = Number(e.target.value);
+    report();
+  });
+  $("Date").addEventListener("change", (e) => changeDay(Number(e.target.value)));
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ac]");
+    if (!b) return;
+    const act = b.dataset.ac;
+    switch (act) {
+      case "cheese":
+      case "sauce":
+        lead(act === "cheese");
+        break;
+      case "tickets":
+        if (guided()) showTickets();
+        break;
+      case "as-is":
+      case "what-if":
+        if (guided()) compare(act === "what-if");
+        break;
+      case "note":
+        if (guided()) saveNote();
+        break;
+      case "top":
+        go($("Hero"));
+        break;
+      case "report":
+        go($("Report"));
+        break;
+      case "ledger":
+        stop = -1;
+        changeDay(dataset.days.length - 1);
+        go($("Report"));
+        break;
+      case "isolate":
+        stop = stop < 0 ? 0 : -1;
+        report();
+        break;
+      case "day":
+        changeDay(Number(b.dataset.i), true);
+        break;
+      case "next":
+        changeDay(ix + 1);
+        break;
+      case "prev":
+        changeDay(ix - 1);
+        break;
+      case "files":
+        $("Input").click();
+        break;
+      case "apply":
+        apply();
+        break;
+      case "cancel":
+        ++loadId;
+        staged = null;
+        $("Stage").hidden = true;
+        $("Stage").replaceChildren();
+        go($("Report"));
+        break;
+      case "reset":
+        ++loadId;
+        dataset = sample;
+        source = "example";
+        from = "";
+        setup();
+        go($("Hero"));
+        break;
+      case "example":
+        download("Last-Slice-opening-history.csv", M.exampleCSV());
+        break;
+      case "export":
+        download(
+          "Last-Slice-accuracy-" + dataset.days[ix].date + ".csv",
+          M.detailCSV(dataset.days, ix, stop),
+        );
+        break;
+    }
+  });
+  window.openAccuracy = ({ current, previous = [], sample: isSample, returnHash }) => {
+    ++loadId;
+    if (!initialized) {
+      setup();
+      initialized = true;
+    }
+    from = ["#sample", "#walk"].includes(returnHash) ? returnHash : "";
+    $("Return").hidden = !from;
+    if (from) $("Return").href = from;
+    try {
+      const input = M.resolve(M.prepare([current]));
+      const d = input.days[0];
+      if (!d) throw Error(input.excluded[0]?.reason || "Finish the opening first.");
+      if (isSample && d.date === last.date && JSON.stringify(d.rows) === JSON.stringify(last.rows)) {
+        dataset = { ...sample, days: [...sample.days.slice(0, -1), d] };
+        source = "guided";
+        setup();
+      } else {
+        const data = M.prepare([current, ...(isSample ? [] : previous)]);
+        if (data.groups.some(([, v]) => v.length > 1)) stage(data, "count");
+        else {
+          dataset = M.resolve(data);
+          source = "count";
+          setup();
+        }
+      }
+    } catch (e) {
+      errorState(e.message);
+    }
+    pending = !$("Stage").hidden;
+    if (location.hash === "#accuracy") window.activateAccuracy();
+    else location.hash = "accuracy";
+  };
+  window.activateAccuracy = () => {
+    if (!initialized) {
+      setup();
+      initialized = true;
+    }
+    if (!standalone) $("Series").href = "#overview";
+    if (pending) {
+      pending = false;
+      go($("Stage"));
+    }
+  };
+  if (standalone) {
+    root.hidden = false;
+    window.activateAccuracy();
+  }
+})();</script>
+</body>
+</html>

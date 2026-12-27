@@ -80,6 +80,35 @@
   font-size: clamp(29px, 3.4vw, 42px);
   letter-spacing: -0.045em;
 }
+#story .journey {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+}
+#story .journey section {
+  display: flex;
+  flex-direction: column;
+}
+#story .journey h2 {
+  text-wrap: balance;
+}
+@media (min-width: 761px) {
+  #story .journey h2 {
+    max-width: 6em;
+  }
+}
+#story .storyLead .fine a {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: bold;
+  text-underline-offset: 3px;
+}
+#story .journey .storyLinks {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+}
 #story .authorship {
   border-top: 1px solid var(--line);
 }
@@ -120,16 +149,29 @@
   text-decoration: none;
   font-size: 13px;
 }
-body.showStory .nav-links {
+#seriesNav [aria-current="page"] {
+  color: var(--red);
+  text-decoration: underline;
+}
+body.showStory .nav-links,
+body.showAccuracy .nav-links,
+body.showAccuracy #saveNotice {
   display: none;
 }
-body:not(.showStory) #seriesNav {
+body:not(.showStory):not(.showAccuracy) #seriesNav {
   display: none;
 }
 #story .fine {
   color: #566551;
 }
 @media (max-width: 950px) {
+  #story .journey .eyebrow {
+    letter-spacing: 0.08em;
+    font-size: 10px;
+  }
+  #story .journey p {
+    font-size: 15px;
+  }
   #story .storyLead {
     gap: 26px;
     grid-template-columns: 1fr 1fr;
@@ -192,6 +234,13 @@ body:not(.showStory) #seriesNav {
     gap: 16px;
   }
 }
+@media (max-width: 440px) {
+  #seriesNav {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+}
 @media (max-width: 390px) {
   #story .storyLead .button {
     padding: 10px 8px;
@@ -207,13 +256,6 @@ body:not(.showStory) #seriesNav {
   }
   #story .receipt {
     padding: 20px 14px;
-  }
-  #seriesNav {
-    gap: 10px;
-  }
-  #seriesNav a,
-  #seriesNav button {
-    font-size: 11px;
   }
 }
 
@@ -241,7 +283,11 @@ body:not(.showStory) #seriesNav {
   #story .fine {
     display: none;
   }
-  #story .journey,
+  #story .journey {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 15px 0;
+    gap: 20px;
+  }
   #story .authorship {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -257,4 +303,14 @@ body:not(.showStory) #seriesNav {
     font-size: 14px;
     line-height: 1.4;
   }
+}
+
+@media(min-width:761px){
+  #story .journey {grid-template-columns:1fr 1fr;gap:40px 7%}
+  #story .journey .storyLinks {flex-direction:row;gap:8px 20px}
+}
+@media(max-width:650px){
+  body:is(.showStory,.showAccuracy) .nav {flex-wrap:wrap;gap:10px}
+  #seriesNav {flex:1 0 100%;justify-content:space-between;gap:6px}
+  #seriesNav a,#seriesNav button {font-size:clamp(10px,2.8vw,12px)}
 }

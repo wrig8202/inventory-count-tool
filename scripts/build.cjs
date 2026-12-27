@@ -1,4 +1,4 @@
-// Build the two independent case studies and a portable, connected landing page.
+// Build four independent case studies and a portable, connected landing page.
 const fs = require("node:fs"),
   path = require("node:path");
 const root = path.resolve(__dirname, "..");
@@ -7,6 +7,7 @@ const embed = require("./build-pair.cjs");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 const count = (name) => read("count/src/" + name).trim();
 const forecast = (name) => read("forecast/src/" + name).trim();
+const accuracy = (name) => read("accuracy/src/" + name).trim();
 const story = (ext) => read("portfolio/story." + ext).trim();
 const icons = (html) =>
   html
@@ -16,9 +17,9 @@ function inject(html, key, contents) {
   if (!html.includes(key)) throw new Error("Missing template marker " + key);
   return html.replace(key, () => contents);
 }
-function buildCase(template, parts) {
+function buildCase(template, parts, decorate = icons) {
   for (const [key, value] of Object.entries(parts)) template = inject(template, key, value);
-  return icons(inject(template, "<!--VERSION-->", version));
+  return decorate(inject(template, "<!--VERSION-->", version));
 }
 const countHTML = buildCase(count("page.html"), {
   "/*STYLES*/": count("base.css") + "\n" + count("style.css"),
@@ -47,7 +48,37 @@ const dinner = inject(
   "<!--RECEIPT-->",
   icons(forecast("receipt.html").replaceAll("stripeID", "stripeCase")),
 );
-const nav = `<nav id="seriesNav" aria-label="Case studies"><a href="#case">01 · Count</a><button data-jump-forecast="case">02 · Forecast</button><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio ↗</a></nav>`;
+const panel = accuracy("panel.html");
+const accuracyCSS = accuracy("style.css");
+const accuracyJS = ["import.js", "model.js", "app.js"].map(accuracy).join("\n;\n");
+const accuracyHTML = buildCase(
+  accuracy("page.html"),
+  {
+    "<!--APP-->": panel,
+    "/*STYLES*/": count("base.css") + "\n" + accuracyCSS,
+    "/*SCRIPTS*/": accuracyJS,
+  },
+  (html) => html,
+);
+const bay = (name) => read("receiving/src/" + name).trim();
+const bayJS =
+  bay("model.js") +
+  "\n;\n" +
+  inject(
+    bay("app.js"),
+    '"BUILTIN_OPENING"',
+    JSON.stringify(read("count/examples/opening-assisted.csv")).replaceAll("<", "\\u003c"),
+  );
+const bayHTML = buildCase(
+  bay("page.html"),
+  {
+    "<!--APP-->": bay("panel.html"),
+    "/*STYLES*/": count("base.css") + "\n" + bay("style.css"),
+    "/*SCRIPTS*/": forecast("forecast.js") + "\n;\n" + bayJS,
+  },
+  (html) => html,
+);
+const nav = `<nav id="seriesNav" aria-label="Case studies"><a href="#case">01 · Count</a><button data-jump-forecast="case">02 · Forecast</button><a href="#accuracy">03 · Accuracy</a><a href="#receiving">04 · Receiving</a><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio ↗</a></nav>`;
 const integrated = countHTML
   .replace(
     /<title>.*?<\/title>/,
@@ -55,24 +86,34 @@ const integrated = countHTML
   )
   .replace(
     /<meta name="description".*?>/,
-    '<meta name="description" content="Follow a physical inventory count into a shortage forecast and a shift plan. Two interactive supply chain case studies by Olivia N. Wright.">',
+    '<meta name="description" content="Count the kitchen, forecast a dinner shortage, trace a recurring inventory gap and prioritize deliveries. Four interactive supply chain case studies by Olivia N. Wright.">',
   )
   .replace('data-home="case"', 'data-home="start"')
-  .replace("</head>", () => "<style>" + story("css") + "</style></head>")
+  .replace(
+    "</head>",
+    () => "<style>" + story("css") + "\n" + accuracyCSS + bay("style.css") + "</style></head>",
+  )
   .replace('<a class="identity" href="#case">', '<a class="identity" href="#overview">')
   .replace('<nav class="nav-links"', () => icons(nav) + '<nav class="nav-links"')
+  .replace(
+    '<div id="case" hidden>',
+    () => bay("panel.html") + panel + "\n" + icons(story("html")) + '<div id="case" hidden>',
+  )
   .replaceAll('href="../index.html"', 'href="#overview"')
-  .replace('<div id="case" hidden>', () => icons(story("html")) + '<div id="case" hidden>')
   .replace("<script>", () => embed(dinner) + "\n<script>")
   .replace(
     "</body>",
     () =>
-      "<script>" + forecast("forecast.js") + "</script>\n<script>" + story("js") + "</script></body>",
+      [forecast("forecast.js"), accuracyJS, bayJS, story("js")]
+        .map((js) => "<script>" + js + "</script>")
+        .join("\n") + "</body>",
   );
 for (const [file, html] of Object.entries({
   "index.html": integrated,
   "count/index.html": countHTML,
   "forecast/index.html": dinner,
+  "accuracy/index.html": accuracyHTML,
+  "receiving/index.html": bayHTML,
 })) {
   const dest = path.join(root, file);
   if (process.argv.includes("--check")) {

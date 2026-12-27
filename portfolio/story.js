@@ -32,10 +32,25 @@
   }
   let route = null;
   function switchPage() {
-    const story = !location.hash || location.hash === "#overview";
+    const accuracy = !pick("#accuracyApp").hidden;
+    const receiving = !pick("#bay").hidden;
+    const link = pick('#seriesNav [href="#receiving"]');
+    if (receiving) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+    const story = !receiving && !accuracy && (!location.hash || location.hash === "#overview");
     doc.body.classList.toggle("showStory", story);
+    doc.body.classList.toggle("showAccuracy", accuracy || receiving);
     pick("#story").hidden = !story;
-    if (story) {
+    const accuracyLink = pick('#seriesNav [href="#accuracy"]');
+    if (accuracy) accuracyLink.setAttribute("aria-current", "page");
+    else accuracyLink.removeAttribute("aria-current");
+    if (receiving) {
+      doc.title = "At the Back Door · Last Slice · Olivia N. Wright";
+      window.activateReceiving();
+    } else if (accuracy) {
+      doc.title = "Behind the Counter · Last Slice · Olivia N. Wright";
+      window.activateAccuracy();
+    } else if (story) {
       pick("#start").hidden = true;
       doc.title = "Last Slice Pizzeria · Supply planning by Olivia N. Wright";
       showResult("stock");

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 460 274" role="img" aria-label="The Field Mill flour van waits outside the striped awning of the pizzeria’s single receiving door." xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <pattern id="bayBrick" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M0 0H46M0 13H46M14 0V13M36 13V26" stroke="#d7d3b7" fill="none"/></pattern>
+ <pattern id="bayStripe" width="38" height="40" patternUnits="userSpaceOnUse"><rect width="38" height="40" fill="#fff6db"/><rect width="19" height="40" fill="#b63e2b"/></pattern>
+ <pattern id="bayChecks" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0H7V7H0ZM7 7H14V14H7Z" fill="#b63e2b"/></pattern>
+ <g id="bayWheel"><circle r="22" fill="#20392f"/><circle r="12" fill="#f8efd7"/><circle r="7" fill="#899983"/><circle r="3" fill="#263d32"/></g>
+ </defs>
+ <path fill="#e2e8d8" d="M0 0H460V274H0Z"/>
+ <circle cx="92" cy="77" r="43" fill="#f1c67f"/>
+ <path d="M0 140V91H31V71H52V114H103V96H140V61H184V211H0Z" fill="#bac7ad"/>
+ <path d="M160 0H460V224H160Z" fill="#efe6cc"/><path d="M160 0H460V218H160Z" fill="url(#bayBrick)"/>
+ <path d="M160 0V218M172 0V218" stroke="#657965" stroke-width="5"/>
+ <rect x="196" y="44" width="221" height="54" rx="4" fill="#263d32"/>
+ <text x="306" y="79" font-family="Georgia,serif" text-anchor="middle" font-size="33" font-weight="bold" letter-spacing="-1.5" fill="#fff7de">Last Slice</text>
+ <path d="M201 102H412V224H201Z" fill="#58755f"/><path d="M216 114H396V224H216Z" fill="#22382e"/>
+ <path d="M219 128H393M219 134H393M219 140H393M219 146H393M219 152H393" stroke="#81947b" stroke-width="4"/>
+ <path d="M196 94H417L435 120H178Z" fill="url(#bayStripe)" stroke="#263d32" stroke-width="1.5"/>
+ <path d="M178 120H435V130H178Z" fill="url(#bayStripe)" stroke="#263d32" stroke-width="1.5"/>
+ <path d="M0 220H460V274H0Z" fill="#aebca2"/><path d="M0 233H460V274H0Z" fill="#7f9481"/>
+ <path stroke="#f6e9cb" stroke-width="3" d="M397 231L347 274M431 231L393 274M0 264H150"/>
+ <ellipse cx="194" cy="242" rx="161" ry="9" fill="#253c32" opacity=".46"/>
+ <g stroke="#243d32" stroke-width="3" stroke-linejoin="round">
+ <rect x="40" y="110" width="197" height="119" rx="8" fill="#fdf7e7"/>
+ <path d="M237 139H285Q293 139 299 150L319 182L347 190L354 202V227H237Z" fill="#b63e2b"/>
+ <path d="M254 149H286L306 181H254Z" fill="#dae4d4"/><path d="M263 151L281 180" stroke="white" stroke-width="4"/>
+ <path d="M265 191H254M240 218H348" fill="none"/><path d="M344 199H353V208H344Z" fill="#ffd888"/>
+ <rect x="334" y="219" width="24" height="11" rx="2" fill="#fbefd7"/><path d="M34 218H239V230H34Z" fill="#395547"/>
+ </g>
+ <path d="M42 196H235V210H42Z" fill="url(#bayChecks)"/>
+ <g fill="#263d32" text-anchor="middle"><text x="138" y="156" font-size="32" font-family="Georgia,serif" font-weight="bold" font-style="italic">Field Mill</text><text x="138" y="177" font-size="10" font-weight="bold" letter-spacing="3">FLOUR · F-12</text></g>
+ <use href="#bayWheel" x="87" y="227"/><use href="#bayWheel" x="297" y="227"/>
+ <g fill="#b63e2b"><path d="M397 240L406 199H411L422 240Z"/><path d="M393 239H426V244H393Z"/></g><path d="M404 210H414L416 218H402Z" fill="#fff9e9"/>
+ </svg>

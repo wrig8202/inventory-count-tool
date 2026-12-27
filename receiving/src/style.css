@@ -1,0 +1,781 @@
+#bay {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#bay [tabindex="-1"] {
+  outline: none;
+  scroll-margin-top: 14px;
+}
+#bay .hero {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7%;
+  padding: 43px 0 48px;
+}
+#bay h1 {
+  font-size: clamp(61px, 6.5vw, 90px);
+  line-height: 0.98;
+  margin-top: 16px;
+}
+#bay .lead {
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.55;
+  margin-top: 22px;
+  max-width: 45ch;
+}
+#bay .fine {
+  font-size: 13px;
+  color: #536452;
+}
+#bay h2 {
+  margin: 10px 0 0;
+  text-wrap: balance;
+}
+#bay h3 {
+  letter-spacing: -0.035em;
+}
+#bay .actions,
+.bLinks,
+.bRow,
+.bControls,
+#bayCount {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#bay .actions {
+  margin-top: 18px;
+}
+.bRow {
+  justify-content: space-between;
+}
+.bLinks {
+  gap: 7px 22px;
+  margin-top: 18px;
+}
+.bLinks a,
+.bLinks button,
+.bText {
+  background: none;
+  border: 0;
+  font: 600 14px/1.45 var(--sans);
+  padding: 4px 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bLinks a:hover,
+.bLinks button:hover,
+.bText:hover {
+  color: var(--red);
+}
+#bay .button.light:hover {
+  background: var(--sage);
+}
+#bay .button.red:hover {
+  background: #942f20;
+}
+#bayQuestion {
+  font-weight: bold;
+  font-size: 17px;
+}
+.bPoster {
+  padding: 0 22px 32px;
+  background: #e2e8d8;
+  border-radius: 170px 170px 8px 8px;
+  overflow: hidden;
+}
+.bPoster svg {
+  display: block;
+  width: calc(100% + 44px);
+  margin: 0 -22px;
+}
+#bay .bPoster .receipt {
+  padding: 18px 24px 14px;
+  box-shadow: 0 10px 15px #263d3215;
+}
+.bPoster .receipt > .bRow > b {
+  font: 24px/1.2 var(--serif);
+  letter-spacing: -0.045em;
+}
+.bPoster .receipt-rule {
+  padding-top: 8px;
+  margin-top: 10px;
+}
+.bPoster .receipt-rule .bRow {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr auto;
+  gap: 5px;
+  font-size: 14px;
+  padding: 5px 0;
+}
+.bPoster .receipt-rule span {
+  text-align: center;
+}
+#bay .bPoster .fine {
+  font-size: 11px;
+  margin-top: 6px;
+  text-align: right;
+}
+#bayPlan,
+#bayBoard,
+.bNotes {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--line);
+}
+#bayPlan > p {
+  max-width: 83ch;
+}
+.bDelay {
+  margin: 28px 0 20px;
+}
+.bDelay > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.bDelay button {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid #aab79f;
+  padding: 8px 14px;
+  min-height: 42px;
+  font-size: 14px;
+  border-radius: 4px;
+}
+.bDelay [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.bSchedules {
+  padding: 10px 26px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+}
+.bQueue {
+  display: grid;
+  grid-template-columns: 120px 1fr 140px;
+  gap: 20px;
+  align-items: center;
+  padding: 18px 0;
+}
+.bQueue + .bQueue {
+  border-top: 1px solid var(--line);
+}
+.bQueue > div:last-child {
+  text-align: right;
+}
+#bay small {
+  display: block;
+  font: 13px/1.45 var(--sans);
+  color: #536452;
+  margin-top: 3px;
+}
+.bLane {
+  position: relative;
+  background: repeating-linear-gradient(125deg, #e5eadf 0 4px, #f4f6ed 4px 8px);
+  height: 43px;
+}
+.bLane span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+}
+.bLane i {
+  position: absolute;
+  top: -9px;
+  height: 61px;
+  border-left: 3px solid var(--red);
+  box-shadow: 1px 0 white;
+}
+.bVan0 {
+  background: #294738;
+}
+.bVan1 {
+  background: #8b6226;
+}
+.bRed,
+#bayError {
+  color: var(--red);
+}
+.bHeading {
+  margin: 0 0 24px;
+}
+#bayDisplay {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid #c3cdbb;
+}
+.bTop,
+.bFoot {
+  background: #233d32;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 20px;
+  align-items: center;
+  padding: 13px 24px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.bTop b {
+  font: bold 28px/1.25 var(--serif);
+  letter-spacing: -0.045em;
+  vertical-align: middle;
+}
+.bTop div + div b {
+  font-weight: normal;
+}
+.bHot {
+  display: flex;
+  align-items: center;
+  gap: 18px 32px;
+  background: #fae5d9;
+  color: #822814;
+  padding: 18px 24px;
+  flex-wrap: wrap;
+}
+.bHot.bOK {
+  background: #e1ecda;
+  color: var(--ink);
+}
+.bHot strong {
+  padding: 7px 14px;
+  background: var(--red);
+  color: white;
+  letter-spacing: 0.08em;
+  font-size: 0.9em;
+  border-radius: 4px;
+}
+.bOK strong {
+  background: var(--ink);
+}
+.bHot > div {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 16px;
+  flex-wrap: wrap;
+}
+.bHot b {
+  font-size: 1.14em;
+}
+#bay .bHot small {
+  color: inherit;
+  font-size: 0.9em;
+  margin: 0;
+}
+.bPipe {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.bPipe div {
+  border-right: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  gap: 14px;
+  font-size: 0.9em;
+  font-weight: bold;
+}
+.bPipe b {
+  font: 2.3em/1 var(--serif);
+}
+.bPanels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.bPanels article {
+  padding: 22px;
+  border-right: 1px solid var(--line);
+}
+.bPanels article:last-child,
+.bPipe div:last-child {
+  border-right: 0;
+}
+#bay .bPanels h3 {
+  font-size: 1.6em;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+.bLoad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.94em;
+}
+.bLoad > :last-child {
+  text-align: right;
+}
+#bay .bLoad small {
+  font-size: 0.86em;
+}
+.bLoad .bText {
+  font-size: 1em;
+  color: var(--red);
+}
+.bPanels p,
+.bAction p {
+  margin-top: 8px;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+.bPanels h4 {
+  margin: 18px 0 0;
+  font: 700 0.73em var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #546353;
+}
+.bAction {
+  background: var(--sage);
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.bAction > div:first-child {
+  flex: 1 1 330px;
+}
+#bay .bAction h3 {
+  font-size: 1.75em;
+  margin-top: 6px;
+}
+.bAction .button,
+.bControls .bText {
+  font-size: 0.94em;
+}
+.bControls {
+  justify-content: flex-end;
+}
+.bTally {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85em;
+  flex-wrap: wrap;
+}
+.bTally span {
+  padding: 6px 10px;
+  border: 1px dashed #788370;
+  background: #fffef9;
+}
+#bayCount label {
+  font-size: 0.88em;
+}
+#bayCount input {
+  width: 78px;
+  min-height: 46px;
+  padding: 7px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #849378;
+  border-radius: 4px;
+}
+#bay .bControls:has(form) {
+  display: grid;
+  gap: 10px;
+}
+.bFoot {
+  letter-spacing: 0;
+  font-size: 0.8em;
+}
+.bReceipt {
+  padding: 24px;
+}
+.bReceipt p {
+  font-size: 15px;
+}
+.bNotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+}
+.bNotes p:first-child {
+  margin-top: 0;
+}
+.bNotes details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  font-size: 14px;
+}
+.bNotes p + details {
+  margin-top: 24px;
+}
+.bNotes summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+#bayModal {
+  max-width: min(460px, 92vw);
+  padding: 26px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#bayModal::backdrop {
+  background: #12291eb3;
+}
+#bayModal .bText {
+  margin-top: 20px;
+}
+body.bayTV {
+  overflow: hidden;
+}
+body.bayTV :is(.nav, .footer, .skip),
+#bay.wall > :not(#bayBoard, dialog, input) {
+  display: none;
+}
+#bay.wall #bayBoard {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  overflow: auto;
+  padding: 1.3vw 2vw;
+  background: var(--paper);
+  font-size: clamp(15px, min(1.4vw, 2.35vh), 36px);
+}
+#bay.wall .bHeading {
+  margin: 0 0 10px;
+}
+#bay.wall .bHeading > div:first-child,
+#bay.wall .bHeading [data-b="import"] {
+  display: none;
+}
+#bay.wall .bLinks {
+  margin: 0;
+}
+#bay.wall .bLinks button {
+  font-size: 0.86em;
+}
+#bay.wall .bTop b {
+  font-size: 2.1em;
+}
+#bay.wall .bTop {
+  font-size: 0.72em;
+}
+#bay.wall .bPanels article {
+  padding: 1em;
+}
+#bay.wall .bHot {
+  padding: 1em 1.4em;
+}
+#bay.wall .bAction {
+  padding: 1em 1.4em;
+}
+#bay.wall .bPanels h4 {
+  margin-top: 1em;
+}
+#bay.wall .bAction .eyebrow {
+  font-size: 0.72em;
+}
+@media (max-width: 970px) {
+  #bay .hero {
+    gap: 4%;
+    grid-template-columns: 1fr 1fr;
+  }
+  #bay .lead {
+    font-size: 17px;
+  }
+  #bay .actions .button {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+  #bay .bPoster .receipt {
+    padding: 16px;
+  }
+  .bPoster .receipt-rule .bRow {
+    font-size: 12px;
+  }
+  .bPoster .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+  }
+  .bPanels article {
+    padding: 15px;
+  }
+  .bPanels .bLoad {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .bHot > div {
+    justify-content: flex-start;
+  }
+  .bQueue {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  #bay .hero,
+  .bNotes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 30px 0;
+  }
+  #bay h1 {
+    font-size: clamp(52px, 12vw, 68px);
+    margin-top: 12px;
+  }
+  #bay .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .bPoster {
+    max-width: 460px;
+    margin: auto;
+    border-radius: 115px 115px 6px 6px;
+  }
+  .bLinks {
+    margin-top: 12px;
+    gap: 6px 14px;
+  }
+  .bLinks button,
+  .bLinks a {
+    font-size: 13px;
+  }
+  #bayPlan,
+  #bayBoard {
+    padding: 30px 0;
+  }
+  .bQueue {
+    grid-template-columns: 1fr 1.35fr;
+    font-size: 14px;
+  }
+  .bLane {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .bSchedules {
+    padding: 0 14px;
+  }
+  .bLane span {
+    font-size: 11px;
+  }
+  .bDelay button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .bPanels {
+    grid-template-columns: 1fr;
+  }
+  .bPanels article {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .bPanels article:nth-child(2) {
+    order: -1;
+  }
+  .bPanels .bLoad {
+    font-size: 15px;
+  }
+  #bay .bPanels h3 {
+    font-size: 23px;
+    padding-bottom: 10px;
+  }
+  .bTop,
+  .bFoot,
+  .bHot,
+  .bAction,
+  .bReceipt {
+    padding: 15px;
+  }
+  .bHot {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .bHeading .bLinks {
+    margin-top: 0;
+  }
+  .bHeading {
+    margin-bottom: 15px;
+  }
+  .bTop {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .bTop b {
+    font-size: 22px;
+  }
+  .bPipe div {
+    display: grid;
+    gap: 4px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .bControls {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .bAction .button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .bAction {
+    border-bottom: 1px solid var(--line);
+  }
+  #bayDisplay {
+    display: flex;
+    flex-direction: column;
+  }
+  .bPanels {
+    order: 2;
+  }
+  .bAction {
+    order: 1;
+  }
+  .bFoot {
+    order: 3;
+  }
+  .bReceipt {
+    order: 4;
+  }
+}
+@media (max-width: 390px) {
+  #bay .actions .button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .bPoster {
+    padding: 0 10px 22px;
+  }
+  #bay .bPoster .receipt {
+    padding: 12px;
+  }
+  .bPoster .receipt-rule .bRow {
+    grid-template-columns: 1.6fr 1fr auto;
+    font-size: 11px;
+  }
+  .bPoster .receipt > .bRow > b {
+    font-size: 20px;
+  }
+  .bPoster svg {
+    width: calc(100% + 20px);
+    margin: 0 -10px;
+  }
+  .bPipe div {
+    font-size: 10px;
+  }
+  .bTally span {
+    padding: 4px 6px;
+  }
+}
+#bay .bPoster .bLabels {
+  color: #526250;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#bay .bPoster .bLabels span:first-child {
+  text-align: left;
+}
+#bayCall {
+  font-size: 13px;
+  color: #993724;
+  font-weight: bold;
+  margin-top: 9px;
+  border-top: 1px dashed #b0bda8;
+  padding-top: 11px;
+  text-align: center;
+}
+.bVan2 {
+  background: #526a7b;
+}
+#bayPlayback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  padding: 5px 0 14px;
+}
+#bayFrame {
+  margin-right: auto;
+}
+#bayPlayback button {
+  font-size: 0.9em;
+}
+#bay.watching .bHeading {
+  display: none;
+}
+#bay.wall .bControls > b {
+  font-size: 0.84em;
+}
+@media (max-width: 540px) {
+  #bayCall {
+    font-size: 11px;
+  }
+  .bLane span {
+    font-size: 10px;
+  }
+  .bHeading .bLinks {
+    gap: 4px 12px;
+  }
+  .bHeading .bLinks button {
+    font-size: 12px;
+  }
+}
+.bReceipt p + h3 {
+  margin-top: 22px;
+}
+
+@media (min-width: 960px) {
+  #bay.wall #bayBoard {
+    padding: 1vh 1.5vw;
+    line-height: 1.42;
+  }
+  #bay.wall #bayPlayback {
+    padding: 0 0 1vh;
+  }
+  #bay.wall .bTop,
+  #bay.wall .bFoot {
+    padding: 0.95vh 1.5vw;
+  }
+  #bay.wall .bHot,
+  #bay.wall .bAction {
+    padding: 1.45vh 1.5vw;
+  }
+  #bay.wall .bPanels article {
+    padding: 1.6vh 1.4vw;
+  }
+  #bay.wall .bPanels h3 {
+    padding-bottom: 1.25vh;
+  }
+  #bay.wall .bPipe div {
+    padding: 1.15vh 0;
+  }
+  #bay.wall .bLoad {
+    padding: 1.25vh 0;
+  }
+  #bay.wall .bPanels p,
+  #bay.wall .bAction p {
+    margin-top: 0.55vh;
+  }
+  #bay.wall .bControls {
+    gap: 6px;
+  }
+}
+@media (min-width: 960px) and (max-height: 630px) {
+  #bay.wall #bayBoard {
+    font-size: 14px;
+  }
+  #bay.wall .bLoad {
+    padding: 1vh 0;
+  }
+}

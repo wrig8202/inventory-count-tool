@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 244" width="860" height="244" role="img" aria-labelledby="title desc">
+<title id="title">Behind the Counter · Four Friday mozzarella shortages</title>
+<desc id="desc">In four fictional 8 AM counts, the cooler was short 20 kg in total. If the team had recorded each transfer when it happened, the modeled gaps would total 2 kg. Recorded and modeled shortages in kilograms were 2 and 0 on November 27, 4 and 0 on December 4, 6 and 0 on December 11, and 8 and 2 on December 18, 2026.</desc>
+<rect width="860" height="244" fill="#f7f3e9" rx="12"/>
+<g fill="#263d32" font-family="Arial,Helvetica,sans-serif">
+<text x="32" y="36" font-size="14" fill="#a63827" font-weight="bold" letter-spacing="2">03 / INVENTORY ACCURACY</text>
+<text x="32" y="80" font-family="Georgia,serif" font-size="32" letter-spacing="-1">Four Fridays.</text>
+<g font-size="17">
+<text x="32" y="114">20 kg short across four counts.</text>
+<text x="32" y="140">2 kg short if the team logged</text>
+<text x="32" y="163">each transfer as it happened.</text>
+</g>
+<text x="32" y="210" font-size="14">Last Slice Pizzeria · Sample data</text>
+<path d="M315 26V218" stroke="#c2cabb" stroke-dasharray="5 5"/>
+<text x="344" y="38" font-size="16" font-weight="bold">Mozzarella shortage at 8 AM (kg)</text>
+<g font-size="14" font-weight="bold">
+<text x="344" y="70">Friday</text><text x="435" y="70">As recorded</text><text x="636" y="70">If posted at transfer</text>
+</g>
+<path d="M435 84V218M636 84V218" stroke="#82947f"/>
+<g font-size="16">
+<text x="344" y="103">Nov 27</text><text x="344" y="139">Dec 4</text><text x="344" y="175">Dec 11</text><text x="344" y="211">Dec 18</text>
+</g>
+<g fill="#b63e2b">
+<rect x="435" y="89" width="36" height="16" rx="3"/>
+<rect x="435" y="125" width="72" height="16" rx="3"/>
+<rect x="435" y="161" width="108" height="16" rx="3"/>
+<rect x="435" y="197" width="144" height="16" rx="3"/>
+</g>
+<g fill="#345642">
+<circle cx="636" cy="97" r="4"/><circle cx="636" cy="133" r="4"/><circle cx="636" cy="169" r="4"/>
+<rect x="636" y="197" width="36" height="16" rx="3"/>
+</g>
+<g font-weight="bold" font-size="16">
+<g fill="#a63827"><text x="481" y="103">2</text><text x="517" y="139">4</text><text x="553" y="175">6</text><text x="589" y="211">8</text></g>
+<text x="646" y="103">0</text><text x="646" y="139">0</text><text x="646" y="175">0</text><text x="682" y="211">2</text>
+</g>
+</g></svg>

@@ -2,7 +2,7 @@
 
 **Inventory reconciliation · Olivia N. Wright · Last Slice Pizzeria 01**
 
-[**See the opening results**](https://wrig8202.github.io/inventory-count-tool/count/#sample) · [Try the count](https://wrig8202.github.io/inventory-count-tool/count/#start) · [Explore both cases](https://wrig8202.github.io/inventory-count-tool/)
+[**See the opening results**](https://wrig8202.github.io/inventory-count-tool/count/#sample) · [Try the count](https://wrig8202.github.io/inventory-count-tool/count/#start) · [Explore the series](https://wrig8202.github.io/inventory-count-tool/)
 
 I shadowed a manufacturing inventory count and saw the team lose time tracking a disagreement back to its source. I built a workflow that keeps the physical observation, location and expected quantity together. A second person can investigate without repeating the walk.
 
@@ -26,7 +26,11 @@ Open `count/index.html` and select **Try the demo**, or use the links above. **S
 
 Save each stop, review the opening brief, then select **Download count CSV**. Choose **Import count CSV** in *Before the Dinner Rush* to start a seven-day forecast with your own counts.
 
+In the connected demo, choose **Review accuracy** after a full assisted opening. [Behind the Counter](../accuracy/) preserves the audit ID and compares it with earlier full openings. In the standalone version choose **Import counts** in the accuracy report and select the opening CSVs together.
+
 Try changing the first two quantities to six cases and zero bags. Flour becomes the first planning concern. A shift lead should see the issue that needs attention even when it changes.
+
+A full opening also unlocks **Choose a delivery** in the connected series. [At the Back Door](../receiving/) uses the opening weights and rates for a separate Saturday shift. Edits to this case’s delivery review remain separate.
 
 ## How the decisions work
 

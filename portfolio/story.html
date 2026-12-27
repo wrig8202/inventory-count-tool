@@ -4,12 +4,12 @@
       <div class="eyebrow">Last Slice Pizzeria / Supply Chain Analytics</div>
       <h1>One kilo ahead.<br><em>Out by 7 PM.</em></h1>
       <p class="lead">The opening count found 9 kg of extra sauce and 8 kg less mozzarella than expected. The kitchen comes out ahead on paper. It still runs out of cheese during dinner.</p>
-      <p>I built two tools around a problem I saw in manufacturing. How could the next planner spot a shortage without repeating the count or calling me?</p>
+      <p>I built this series around a problem I saw in manufacturing. How could the next planner spot a shortage without repeating the count or calling me?</p>
       <div class="actions">
         <a class="button red" id="sampleLink" href="#sample">Review the count <span aria-hidden="true">↗</span></a>
         <button class="button light" data-jump-forecast>See the forecast <span aria-hidden="true">↗</span></button>
       </div>
-      <p class="fine">Both paths use the same fictional Friday. No account or file needed.</p>
+      <p class="fine">One fictional Friday. Three shelves. <a href="#accuracy">Which gap keeps coming back? ↗</a></p>
     </div>
     <div class="receipt-wrap">
       <div class="receipt">
@@ -41,9 +41,21 @@
       <p>I modeled usage between deliveries so a shift lead could plan around a shortage. A 2 kg pickup covers a normal Friday. Even two extra cases can leave a gap at Saturday lunch if dinner is busier and the truck is late.</p>
       <div class="storyLinks"><button data-jump-forecast="case">Read the case study ↗</button><button data-jump-forecast="simulate">Test a busier dinner ↗</button></div>
     </section>
+    <section>
+      <div class="eyebrow">03 / Inventory accuracy</div>
+      <h2>Behind the Counter</h2>
+      <p>Friday’s count shows 86.0% agreement by weight. Only one of three shelves matches exactly. The extra 9 kg of sauce is the biggest gap, but when I lined up four Fridays, mozzarella was short every time.</p>
+      <div class="storyLinks"><a href="#accuracy">Investigate the repeat gap ↗</a><a href="#sample">Check the opening count ↗</a></div>
+    </section>
+    <section>
+      <div class="eyebrow">04 / Receiving priorities</div>
+      <h2>At the Back Door</h2>
+      <p>Saturday lunch has started. One van is waiting with flour. Another is bringing the cheese. I built a receiving board to show when leaving the only door empty can protect more orders.</p>
+      <div class="storyLinks"><a href="#receiving">Choose the first delivery ↗</a></div>
+    </section>
   </div>
   <section class="authorship">
     <div><div class="eyebrow">My contribution</div><h2>From floor observation<br>to shift handoff.</h2></div>
-    <div><p>I designed the workflow and defined the counting, forecasting and reconciliation rules. I used AI to help implement the interface and tests. The browser runs both JavaScript models locally, with a separate Python check for the Friday calculation.</p><p>I would measure warning time, repeat counts and missed shortages on comparable shifts. All results here are illustrative.</p></div>
+    <div><p>I designed the workflow and defined the counting, forecasting, inventory accuracy and receiving rules. I used AI to help implement the interface and tests. All four tools run locally in the browser, with a separate Python check for the Friday forecast.</p><p>I would measure warning time, repeat counts and missed shortages on comparable shifts. All results here are illustrative.</p></div>
   </section>
 </section>
