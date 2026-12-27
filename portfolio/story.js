@@ -34,17 +34,20 @@
   function switchPage() {
     const accuracy = !pick("#accuracyApp").hidden;
     const receiving = !pick("#bay").hidden;
-    const link = pick('#seriesNav [href="#receiving"]');
-    if (receiving) link.setAttribute("aria-current","page");
-    else link.removeAttribute("aria-current");
-    const story = !receiving && !accuracy && (!location.hash || location.hash === "#overview");
+    const suppliers = !pick("#suppliersApp").hidden;
+    const story = !receiving && !accuracy && !suppliers && (!location.hash || location.hash === "#overview");
     doc.body.classList.toggle("showStory", story);
-    doc.body.classList.toggle("showAccuracy", accuracy || receiving);
+    doc.body.classList.toggle("showAccuracy", accuracy || receiving || suppliers);
     pick("#story").hidden = !story;
-    const accuracyLink = pick('#seriesNav [href="#accuracy"]');
-    if (accuracy) accuracyLink.setAttribute("aria-current", "page");
-    else accuracyLink.removeAttribute("aria-current");
-    if (receiving) {
+    for (const [key, active] of Object.entries({ accuracy, receiving, suppliers })) {
+      const link = pick(`#seriesNav [href="#${key}"]`);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    if (suppliers) {
+      doc.title = "The Missing Ingredient · Last Slice · Olivia N. Wright";
+      window.activateSuppliers();
+    } else if (receiving) {
       doc.title = "At the Back Door · Last Slice · Olivia N. Wright";
       window.activateReceiving();
     } else if (accuracy) {

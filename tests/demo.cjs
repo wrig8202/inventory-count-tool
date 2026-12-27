@@ -9,6 +9,9 @@ const pages = [
   "",
   "count/",
   "forecast/",
+  "accuracy/",
+  "receiving/",
+  "suppliers/",
   "index.html",
   "count/index.html",
   "forecast/index.html",
@@ -79,6 +82,10 @@ const server = http.createServer((req, res) => {
       await visit("count/#sample", "#sampleNotice");
       await page.locator('#live a[href*="forecast/index.html"]').click();
       await page.locator("#begin").waitFor();
+      await visit("accuracy/", "#accuracyApp");
+      await visit("receiving/", "#bay");
+      await visit("suppliers/", "#suppliersApp");
+      await visit("#suppliers", "#spScore");
       await visit("forecast/", "#case");
       await visit("forecast/#brief", ".briefgrid");
       await visit("forecast/#simulate", "#stress");

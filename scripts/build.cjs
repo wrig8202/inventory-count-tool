@@ -1,4 +1,4 @@
-// Build four independent case studies and a portable, connected landing page.
+// Build five independent case studies and a portable, connected landing page.
 const fs = require("node:fs"),
   path = require("node:path");
 const root = path.resolve(__dirname, "..");
@@ -78,7 +78,28 @@ const bayHTML = buildCase(
   },
   (html) => html,
 );
-const nav = `<nav id="seriesNav" aria-label="Case studies"><a href="#case">01 · Count</a><button data-jump-forecast="case">02 · Forecast</button><a href="#accuracy">03 · Accuracy</a><a href="#receiving">04 · Receiving</a><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio ↗</a></nav>`;
+const suppliers = (name) => read("suppliers/src/" + name).trim();
+const supplierPanel = suppliers("panel.html");
+const supplierCSS = suppliers("style.css");
+const supplierJS = ["log.js", "model.js", "app.js"].map(suppliers).join("\n;\n");
+const supplierHTML = buildCase(
+  suppliers("page.html"),
+  {
+    "<!--APP-->": supplierPanel,
+    "/*STYLES*/": count("base.css") + "\n" + supplierCSS,
+    "/*SCRIPTS*/": supplierJS,
+  },
+  (html) => html,
+);
+const number = (n) => `<span class="ordinal">0${n}<span> · </span></span>`;
+const nav = `<nav id="seriesNav" aria-label="Case studies">
+  <a href="#case">${number(1)}Count</a>
+  <button data-jump-forecast="case">${number(2)}Forecast</button>
+  <a href="#accuracy">${number(3)}Accuracy</a>
+  <a href="#receiving">${number(4)}Receiving</a>
+  <a href="#suppliers">${number(5)}Suppliers</a>
+  <a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio ↗</a>
+</nav>`;
 const integrated = countHTML
   .replace(
     /<title>.*?<\/title>/,
@@ -86,25 +107,32 @@ const integrated = countHTML
   )
   .replace(
     /<meta name="description".*?>/,
-    '<meta name="description" content="Count the kitchen, forecast a dinner shortage, trace a recurring inventory gap and prioritize deliveries. Four interactive supply chain case studies by Olivia N. Wright.">',
+    '<meta name="description" content="Count the kitchen, forecast a dinner shortage, trace a recurring inventory gap, prioritize deliveries and choose a supplier. Five interactive supply chain case studies by Olivia N. Wright.">',
   )
   .replace('data-home="case"', 'data-home="start"')
   .replace(
     "</head>",
-    () => "<style>" + story("css") + "\n" + accuracyCSS + bay("style.css") + "</style></head>",
+    () => "<style>" + [story("css"), accuracyCSS, bay("style.css"), supplierCSS].join("\n") + "</style></head>",
   )
   .replace('<a class="identity" href="#case">', '<a class="identity" href="#overview">')
   .replace('<nav class="nav-links"', () => icons(nav) + '<nav class="nav-links"')
   .replace(
     '<div id="case" hidden>',
-    () => bay("panel.html") + panel + "\n" + icons(story("html")) + '<div id="case" hidden>',
+    () =>
+      [
+        supplierPanel.replaceAll('href="../receiving/index.html"', 'href="#receiving"'),
+        bay("panel.html"),
+        panel,
+        icons(story("html")),
+        '<div id="case" hidden>',
+      ].join("\n"),
   )
   .replaceAll('href="../index.html"', 'href="#overview"')
   .replace("<script>", () => embed(dinner) + "\n<script>")
   .replace(
     "</body>",
     () =>
-      [forecast("forecast.js"), accuracyJS, bayJS, story("js")]
+      [forecast("forecast.js"), accuracyJS, bayJS, supplierJS, story("js")]
         .map((js) => "<script>" + js + "</script>")
         .join("\n") + "</body>",
   );
@@ -114,6 +142,7 @@ for (const [file, html] of Object.entries({
   "forecast/index.html": dinner,
   "accuracy/index.html": accuracyHTML,
   "receiving/index.html": bayHTML,
+  "suppliers/index.html": supplierHTML,
 })) {
   const dest = path.join(root, file);
   if (process.argv.includes("--check")) {

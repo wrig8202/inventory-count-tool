@@ -1,6 +1,6 @@
 # Last Slice Pizzeria
 
-**Inventory reconciliation, planning, accuracy and receiving** · An interactive series by [Olivia N. Wright](https://oliviawright.me)
+**Inventory reconciliation, planning, receiving and supplier reliability** · An interactive series by [Olivia N. Wright](https://oliviawright.me)
 
 [**Try the connected demo →**](https://wrig8202.github.io/inventory-count-tool/) · [Count the kitchen yourself](https://wrig8202.github.io/inventory-count-tool/#start) · [Test a busier dinner](https://wrig8202.github.io/inventory-count-tool/forecast/#simulate)
 
@@ -18,8 +18,9 @@ I built Last Slice around a question I had while working in manufacturing. Could
 4. **Look back over four Fridays.** Choose **03 · Accuracy** and follow one of the two discrepancies. Use the prep tickets to test whether a delay in recording transfers could explain the recurring shortage.
 
 5. **Pick the next delivery.** In **04 · Receiving**, compare two door schedules, test a later ETA and verify the physical tally. Choose **Watch replay** for a one-minute demonstration.
+6. **Award the next order.** Choose [**05 · Suppliers**](https://wrig8202.github.io/inventory-count-tool/#suppliers) in the connected demo. Compare on-time arrivals with full deliveries and try changing the cost of a pickup.
 
-## Explore the Four Case Studies
+## Explore the Five Case Studies
 
 | Case study | Decision | Go deeper |
 | --- | --- | --- |
@@ -27,6 +28,7 @@ I built Last Slice around a question I had while working in manufacturing. Could
 | [**02 · Before the Dinner Rush**](https://wrig8202.github.io/inventory-count-tool/forecast/) | When will stock run out? Test pickups, supplier delays and demand changes, then export a seven-day shift plan. | [Forecast assumptions](forecast/README.md) · [Model](forecast/src/forecast.js) · [Python check](forecast/analysis/friday-check.ipynb) |
 | [**03 · Behind the Counter**](https://wrig8202.github.io/inventory-count-tool/#accuracy) | Why do our records keep drifting? Compare the latest opening with earlier counts, then test a transfer timing explanation against four Friday shortages. | [Accuracy rules](accuracy/README.md) · [Model](accuracy/src/model.js) · [Opening history](accuracy/examples/opening-history.csv) |
 | [**04 · At the Back Door**](https://wrig8202.github.io/inventory-count-tool/#receiving) | Which deliveries need attention first? Choose a door sequence, resolve a vehicle mismatch and post a short delivery. | [Board rules](receiving/README.md) · [Model](receiving/src/model.js) · [Browser tests](tests/receiving.cjs) |
+| [**05 · The Missing Ingredient**](https://wrig8202.github.io/inventory-count-tool/#suppliers) | Can we rely on our suppliers? Use the short receipt to compare two dairies and price the cost of a backup trip. | [Scorecard rules](suppliers/README.md) · [Model](suppliers/src/model.js) · [Order history](suppliers/examples/orders.csv) |
 
 In the connected demo, a full opening can start the forecast and receiving simulation. An assisted full opening can also start the accuracy review. Open the local [series](index.html) and choose **03 · Accuracy** or use [the standalone case](accuracy/index.html). To use the tools separately, download the opening CSV from the count and select **Import count CSV** in the forecast. You can also try a [sample opening CSV](forecast/examples/opening-count-v2.csv). The forecast also accepts older exports. The accuracy report requires version 2 so it can verify the scope and status of each audit.
 
@@ -35,29 +37,29 @@ In the connected demo, a full opening can start the forecast and receiving simul
 - **A count the next shift can trace.** Each observation keeps its location, unit, time and audit ID. An empty shelf is a verified zero. A skipped shelf is still unknown.
 - **A forecast that distinguishes a promise from a receipt.** A scheduled delivery can affect a projection. Only a confirmed receipt changes observed stock. A late truck cannot erase an earlier shortage.
 - **A way to investigate repeat gaps.** A match on a heavy flour shelf can hide a problem in the cooler. The ledger shows agreement by weight beside the exact stop count and preserves the original observations during timing tests.
+- **Two timestamps for the same shipment.** I score the supplier on its arrival and use the kitchen’s receipt time for costing. A delay at our own door changes what we can cook without changing the supplier’s delivery record.
 - **A way to check the decision.** The shift export carries the original audit ID. A separate Python notebook reproduces the Friday calculation independently of the JavaScript model.
 
 I designed the workflow, defined the inventory and forecasting rules, and tested the handoff. I used AI assistance for implementation and testing. All quantities and service outcomes are simulated. In a live operation, I would track warning time, missed shortages and repeat counts across comparable shifts.
 
 ## Where the story goes next
 
-The first four cases follow the same ingredients from the cooler to the dinner plan, through the count history and out to the receiving door. Three planned cases extend the same kitchen.
+The first five cases follow the ingredients from the cooler to the dinner plan, through count history and receiving, and into the next purchasing decision. Two planned cases extend the story.
 
 | Planned case | Decision |
 | --- | --- |
-| 05 · The Missing Ingredient | Can we rely on our suppliers? |
 | 06 · The Friday Effect | Are we ordering differently because demand changed? |
 | 07 · Beyond the First Location | How do we allocate demand across multiple locations? |
 
 ## Run Locally
 
-Open [index.html](index.html) from a downloaded copy of this repository. The connected experience works offline as a single file, without an account, server or build step. The four standalone entry points are [count/index.html](count/index.html), [forecast/index.html](forecast/index.html), [accuracy/index.html](accuracy/index.html) and [receiving/index.html](receiving/index.html).
+Open [index.html](index.html) from a downloaded copy of this repository. The connected experience works offline as a single file, without an account, server or build step. The five standalone entry points are [count/index.html](count/index.html), [forecast/index.html](forecast/index.html), [accuracy/index.html](accuracy/index.html), [receiving/index.html](receiving/index.html) and [suppliers/index.html](suppliers/index.html).
 
 Use fictional data. The browser stores count drafts and snapshots locally. Export the shift plan, accuracy history or receiving log before refreshing those views. Older walkthrough entries are shown for reference when available, and the new count starts with fresh observations.
 
 ## Build and Verify
 
-Edit the [landing page](portfolio/), [count source](count/src/), [forecast source](forecast/src/), [accuracy source](accuracy/src/) or [receiving source](receiving/src/), then regenerate the five HTML files with Node.js 20 or newer. The [build scripts](scripts/) embed the models and interface in each page. The original `demo.html` and `project-writeup.html` links still open the count and its design notes.
+Edit the [landing page](portfolio/), [count source](count/src/), [forecast source](forecast/src/), [accuracy source](accuracy/src/), [receiving source](receiving/src/) or [supplier source](suppliers/src/), then regenerate the six HTML files with Node.js 20 or newer. The [build scripts](scripts/) embed the models and interface in each page. The original `demo.html` and `project-writeup.html` links still open the count and its design notes.
 
 ```sh
 npm run build

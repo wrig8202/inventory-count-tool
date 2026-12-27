@@ -1,0 +1,120 @@
+<section id="suppliersApp" hidden aria-label="The Missing Ingredient">
+ <div class="hero" id="spHero" tabindex="-1">
+  <div>
+   <div class="eyebrow">Last Slice Pizzeria / Case study 05</div>
+   <h1>The missing<br><em>ingredient.</em></h1>
+   <p class="lead">Clover Dairy quoted $4 less than Bell Meadow for eight kilos of mozzarella. Over twelve Saturdays, Clover arrived on time more often, too.</p>
+   <p class="lead">On the last Saturday, the crew counted three cases. The delivery slip said four.</p>
+   <p><strong>Who gets next Saturday’s order?</strong></p>
+   <div class="actions" role="group" aria-label="First choice for 8 kg">
+    <button class="button" data-sp="pick" data-i="0" aria-pressed="false">Clover Dairy · $44</button>
+    <button class="button" data-sp="pick" data-i="1" aria-pressed="false">Bell Meadow · $48</button>
+   </div>
+   <div class="spLinks"><button data-sp="score">See the scorecard</button><button data-sp="import">Import shift log</button></div>
+   <p class="fine">Fictional case · Supplier selection · About 3 minutes</p>
+  </div>
+  <div class="spArt">
+  <svg viewBox="0 0 440 300" role="img" aria-labelledby="spArtTitle" xmlns="http://www.w3.org/2000/svg">
+   <title id="spArtTitle">Three two-kilo cases of mozzarella sit in Clover Dairy’s green crate. The fourth space is empty.</title>
+   <defs>
+    <pattern id="spHatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#254838" stroke-width=".8" opacity=".36"/></pattern>
+    <g id="spBox" stroke="#264333" stroke-width="1.8" stroke-linejoin="round">
+     <path d="M0 13L32 0H141L109 13Z" fill="#fffdf2"/><path d="M109 13L141 0V61L109 76Z" fill="#dccca7"/>
+     <path d="M109 13L141 0V61L109 76Z" fill="url(#spHatch)"/>
+     <rect y="13" width="109" height="63" rx="2" fill="#fffaf0"/>
+     <path d="M46 13L78 0H96L64 13V22H46Z" fill="#d7bb88" stroke="none"/>
+     <path d="M6 30H28M81 30H103M6 33H23M86 33H103M7 63H102" stroke="#b54432" stroke-width="1.3"/>
+     <g transform="translate(54 32)" fill="#335840" stroke="none">
+      <circle r="5" cx="-5" cy="-4"/><circle r="5" cx="5" cy="-4"/><circle r="5" cy="4" cx="-5"/><circle r="5" cy="4" cx="5"/>
+      <text y="22" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15">Clover Dairy</text>
+     </g>
+     <path d="M115 21l20-9v8l-20 9Z" fill="#274534"/>
+    </g>
+   </defs>
+   <circle cx="210" cy="153" r="127" fill="#f7f2de"/>
+   <g stroke="#264333" stroke-width="2" stroke-linejoin="round">
+    <path d="M28 258L323 258L416 216L140 216Z" fill="#b6c5ae" stroke="none"/>
+    <path d="M53 142L156 98H383V201L282 245H53Z" fill="#1f3b30"/>
+    <path d="M57 147L160 104H373V195L268 238H57Z" fill="#54725c"/>
+    <path d="M160 104V199L58 237V147Z" fill="#385743"/>
+    <path d="M67 143L153 106V180L67 218Z" fill="url(#spHatch)"/>
+    <use href="#spBox" x="116" y="56"/><use href="#spBox" x="231" y="56"/>
+    <use href="#spBox" x="73" y="111"/>
+    <path d="M185 145L224 128H329L291 145V194H185Z M185 145H291 M329 128V178L291 194" fill="none" stroke="#f4e5bc" stroke-dasharray="5 4" stroke-width="1.8"/>
+    <path d="M53 181H288V244H53Z" fill="#456c55"/>
+    <path d="M288 181L383 140V202L288 244Z" fill="#305341"/>
+    <path d="M53 205H288L383 164V171L288 213H53Z" fill="#1b352d"/>
+    <path d="M53 181V176H291L383 136V142L289 183Z" fill="#89a189"/>
+    <path d="M64 180H77V244H64ZM265 180H278V244H265ZM365 149L376 144V205L365 210Z" fill="#65886f"/>
+    <g fill="#f8edcc" stroke="none">
+     <circle cx="70" cy="190" r="2"/><circle cx="70" cy="233" r="2"/><circle cx="271" cy="190" r="2"/><circle cx="271" cy="233" r="2"/>
+     <rect x="100" y="192" width="142" height="38" rx="2" fill="#f9f4dd" stroke="#223d32"/>
+     <text x="171" y="207" text-anchor="middle" font-size="12" font-weight="bold" font-family="Arial,sans-serif" letter-spacing="2" fill="#244338">MOZZARELLA</text>
+     <text x="171" y="221" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" letter-spacing="2" fill="#244338">4 CASES × 2 KG</text>
+    </g>
+   </g>
+   <g fill="none" stroke="#b63e2b" stroke-linecap="round" stroke-width="2.8">
+    <path d="M336 53Q408 116 268 158M285 160L268 158L274 144" /><path d="M212 47Q276 29 344 44"/>
+   </g>
+   <text transform="translate(210 39) rotate(-4)" font-size="25" font-weight="bold" font-family="Georgia,serif" font-style="italic" fill="#ad3627">One short.</text>
+  </svg>
+  <div class="receipt">
+   <div class="spRow spMono"><b>Last Slice / DEMO-01</b><span>Sat · Dec 19</span></div>
+   <div class="receipt-rule spRow"><span>Mozzarella · 8 kg ordered</span><b>6 kg received</b></div>
+   <div class="spRow"><span>Gate scan</span><b id="spGate"></b></div><div class="spRow"><span>Ready for prep</span><b id="spReady"></b></div>
+  </div>
+  </div>
+ </div>
+ <details id="spImport">
+  <summary>From Case 04 · <span id="spSource"></span></summary>
+  <p>In <a href="../receiving/index.html">At the Back Door</a>, confirm the dairy receipt and export the shift log. Bring that CSV here to replace Clover’s last Saturday. The other 23 orders stay the same.</p>
+  <div class="spLinks"><button data-sp="file">Choose shift log CSV</button><button data-sp="sample" hidden>Restore sample receipt</button></div>
+  <input type="file" id="spFile" accept=".csv,text/csv" hidden aria-label="Case 04 shift log">
+  <div id="spMessage" role="status"></div>
+  <div id="spPending" hidden class="actions"><button class="button" data-sp="apply">Use this receipt</button><button class="button light" data-sp="cancel">Cancel</button></div>
+  <p class="fine" id="spEvidence"></p>
+ </details>
+ <div class="checker"></div>
+ <section class="spSection" id="spCompare" tabindex="-1" aria-labelledby="spCompareH">
+  <div class="spRow">
+   <div><div class="eyebrow">01 / Supplier scorecard</div><h2 id="spCompareH">Can we count on <em>all four cases?</em></h2></div>
+   <label class="spSelect">Compare <select id="spWeeks"><option value="12">12 Saturdays</option><option value="8">8 Saturdays</option><option value="4">4 Saturdays</option></select></label>
+  </div>
+  <p class="spIntro" id="spRead"></p>
+  <div class="spScore" id="spScore"></div>
+  <p class="fine" id="spBasis"></p>
+  <div class="spRow spLedgerHead"><h3>Find the missing kilos.</h3><span class="fine">Select a delivery to check the paperwork.</span></div>
+  <div id="spOrders"></div>
+  <div id="spDetail" aria-live="polite"></div><div class="spLinks spReturn"><button data-sp="history">↑ Back to selected delivery</button></div>
+  <p class="spIntro" id="spBalance"></p>
+  <div class="spLinks"><button data-sp="next">Price the shortfalls →</button></div>
+ </section>
+ <div class="checker"></div>
+ <section class="spSection" id="spBuy" tabindex="-1" aria-labelledby="spPriceH">
+  <div class="eyebrow">02 / Purchasing decision</div>
+  <h2 id="spPriceH">What does a missing case <em>cost?</em></h2>
+  <p class="spIntro">Someone has to leave the kitchen to buy the difference. Replay those Saturdays with one dairy at a time. Change the pickup fee, local price or prep deadline to see when the cheaper quote wins.</p>
+  <div class="spLayout">
+   <div class="spInputs">
+    <div id="spFast" aria-hidden="true"></div>
+    <div class="spRow"><label for="spFee">Cost per pickup</label><output id="spFeeOut" for="spFee"></output></div>
+    <input type="range" min="0" max="3000" step="25" value="1200" id="spFee">
+    <div class="spRow fine"><span>$0</span><span>$30</span></div>
+    <div class="spRow"><label for="spSpot">Local price per kg</label><output id="spSpotOut" for="spSpot"></output></div>
+    <input type="range" min="600" max="1600" step="25" value="900" id="spSpot">
+    <div class="spRow fine"><span>$6</span><span>$16</span></div>
+    <label class="spSelect">Ready by <select id="spCutoff"><option value="495">8:15 AM</option><option value="540">9:00 AM</option><option value="735" selected>12:15 PM</option><option value="780">1:00 PM</option></select></label>
+    <p class="fine" id="spPrep"></p>
+    <div class="spLinks"><button data-sp="reset">Reset assumptions</button></div>
+   </div>
+   <div class="spTable"><table aria-label="Matched purchasing costs in US dollars" id="spCosts"></table><p class="fine">Each Saturday stands alone. Pay the dairy only for usable kilos, up to eight. Assume full credit for stock that misses prep or exceeds the order and one timely local pickup whenever needed. No carryover, lost sales or spoilage costs.</p></div>
+  </div>
+  <div id="spAdvice" aria-live="polite"></div>
+  <div class="actions">
+   <button class="button red" data-sp="note">Save purchasing note</button>
+   <button class="button light" data-sp="csv">Export order history CSV</button>
+  </div>
+  <p class="fine">Downloads stay on your device. Changes last until you refresh.</p>
+  <div class="spLinks spBack"><a href="../receiving/index.html">← 04 · At the Back Door</a><a href="../index.html">All cases</a><button data-sp="top">Revisit your choice ↑</button></div>
+ </section>
+</section>

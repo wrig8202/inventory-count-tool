@@ -149,18 +149,20 @@
   }
   function show() {
     const key = route();
+    const suppliers = key === "suppliers" && $("suppliersApp");
     const receiving = key === "receiving" && $("bay");
     const accuracy = key === "accuracy" && $("accuracyApp");
     if (panel.open) panel.close();
     if (key === "sample") sampleBrief();
-    else if (!accuracy && !receiving) leaveSample();
+    else if (!accuracy && !receiving && !suppliers) leaveSample();
     let target = "start";
-    if (receiving) target = "bay";
+    if (suppliers) target = "suppliersApp";
+    else if (receiving) target = "bay";
     else if (accuracy) target = "accuracyApp";
     else if ((key === "walk" || key === "sample") && a) target = "live";
     else if (key === "case" || key === "process") target = key;
     document.body.classList.toggle("count-live", target === "live");
-    for (const id of ["case", "process", "start", "live", "accuracyApp","bay"]) {
+    for (const id of ["case", "process", "start", "live", "accuracyApp", "bay", "suppliersApp"]) {
       if ($(id)) $(id).hidden = id !== target;
     }
     if (target === "start") welcome();
@@ -887,7 +889,7 @@
   $("close").onclick = () => panel.close();
   document.addEventListener("submit", (e) => {
     const form = e.target;
-    if (form.closest("#accuracyApp,#bay")) return;
+    if (form.closest("#accuracyApp,#bay,#suppliersApp")) return;
     e.preventDefault();
     if (form.id === "guideForm") return commit();
     if (form.id === "settings") {
@@ -930,7 +932,7 @@
     }
   });
   document.addEventListener("click", (e) => {
-    if (e.target.closest("#accuracyApp,#bay")) return;
+    if (e.target.closest("#accuracyApp,#bay,#suppliersApp")) return;
     if (e.target.closest("[data-sample-brief]")) {
       e.preventDefault();
       location.hash = "sample";

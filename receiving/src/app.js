@@ -185,6 +185,9 @@
       .join("");
     const counts = [incoming.length, outside.length, Number(busy >= 0), s.posted.length];
     const posted = s.posted.find((r) => r.i === 0);
+    const supplierReview = window.openSuppliers
+      ? button("suppliers", "Review Clover Dairy in Case 05")
+      : '<a class="button" href="../suppliers/index.html">Open Case 05</a><span class="fine">Save the shift log CSV and import it in Case 05 to review this delivery.</span>';
     const totalMiss = rows.reduce((a, r) => a + r.missed, 0);
     const complete = s.stage === "done";
     const scenario = complete ? s.events.find((e) => e.what === "First choice").i : null;
@@ -218,7 +221,7 @@
              )} minutes</b> at the same ETA. A later delivery can’t recover an order already missed.</p>`
            : ""
        }<h3>Receiving log</h3>${s.posted.map((r) => `<div class="bLoad"><div><b>${C(r.end)} · ${L[r.i].item}</b><small>${L[r.i].ref} · ${format(L[r.i].expected)} ordered</small></div><div><b>${format(r.kg)} received</b><small class="${r.kg !== L[r.i].expected ? "bRed" : ""}">${r.kg === L[r.i].expected ? "Matched" : signed(r.kg - L[r.i].expected) + " · Follow up"}</small></div></div>`).join("")}
- ${posted ? `<p><b>${rows[0].missed ? rows[0].missed + " minutes without mozzarella so far." : "No mozzarella gap so far."}</b> The driver brought three cases against four ordered. Keep the 2 kg shortage on the supplier record for Case 05.</p>` : ""}
+ ${posted ? `<p><b>${rows[0].missed ? rows[0].missed + " minutes without mozzarella so far." : "No mozzarella gap so far."}</b> The driver brought three cases against four ordered. Was this the only time Clover Dairy fell short?</p><div class="actions">${supplierReview}</div>` : ""}
  <div class="bLinks">${actLink("log", "Shift log CSV")}${posted ? actLink("delivery", "Case 02 receipt CSV") + actLink("opening", "Matching opening CSV") : ""}</div>
  ${posted ? '<p class="fine">The Case 02 file carries quantity and the original 8 AM due time. Use the shift log for actual receipt times and service impact.</p>' : ""}</div>`
      : ""
@@ -416,6 +419,10 @@
         $("Modal").close();
         reset(pending);
         go($("Intro"));
+        break;
+      case "suppliers":
+        if (!replay && s.posted.some((r) => r.i === 0) && window.openSuppliers)
+          window.openSuppliers(R.log(s));
         break;
       case "log":
         download("Last-Slice-Saturday-log.csv", R.log(s));

@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare two dairies across twelve Saturdays and decide who gets the next mozzarella order. An interactive sourcing case study by Olivia N. Wright.">
+<title>The Missing Ingredient · Last Slice · Olivia N. Wright</title>
+<style>/* Shared visual language of Before the First Order. */
+
+:root {
+  --paper: #f7f3e9;
+  --ink: #263d32;
+  --muted: #657065;
+  --red: #b63e2b;
+  --line: #d8ddce;
+  --sage: #e8eddf;
+  --white: #fffef9;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b63e2b;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  padding: 12px;
+  background: white;
+  z-index: 900;
+}
+.skip:focus {
+  top: 10px;
+}
+.shell {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 32px;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.identity {
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 19px;
+}
+.identity small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+}
+.nav-links a {
+  text-decoration: none;
+}
+.nav-links a:hover {
+  text-decoration: underline;
+}
+.eyebrow {
+  font: 11px/1.6 var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(44px, 5.9vw, 78px);
+  letter-spacing: -0.055em;
+}
+h2 {
+  font-size: clamp(31px, 3.8vw, 48px);
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: 25px;
+}
+em {
+  color: var(--red);
+}
+p {
+  margin-top: 16px;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #556354;
+  max-width: 58ch;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: white;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.button:hover {
+  background: #3b5847;
+}
+.button.light {
+  background: transparent;
+  color: var(--ink);
+  border-color: #bbc5b6;
+}
+.button.red {
+  background: var(--red);
+  border-color: var(--red);
+}
+.fine {
+  font-size: 12px;
+  color: #647060;
+  line-height: 1.6;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 70px;
+  padding: 64px 0 58px;
+  align-items: center;
+}
+.hero h1 {
+  margin-top: 22px;
+}
+.receipt-wrap {
+  position: relative;
+  padding: 28px 22px;
+  background: var(--sage);
+  border-radius: 100px 100px 8px 8px;
+}
+.receipt {
+  background: var(--white);
+  padding: 30px;
+  box-shadow: 0 14px 30px #263d3212;
+  position: relative;
+}
+.receipt:after {
+  content: "";
+  position: absolute;
+  height: 10px;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  background:
+    linear-gradient(135deg, var(--white) 5px, transparent 0) 0 0/10px 10px,
+    linear-gradient(225deg, var(--white) 5px, transparent 0) 0 0/10px 10px;
+}
+.receipt-name {
+  font: bold 34px/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.receipt-sub {
+  text-align: center;
+  letter-spacing: 0.15em;
+  font-size: 10px;
+  margin: 10px 0 26px;
+}
+.receipt-rule {
+  border-top: 1px dashed #aeb8a7;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+  padding: 7px 0;
+}
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.receipt-total strong {
+  font: 44px/1.3 var(--serif);
+  color: var(--red);
+}
+.stamp {
+  display: inline-block;
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 7px 12px;
+  transform: rotate(-6deg);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  margin-top: 18px;
+}
+.checker {
+  height: 12px;
+  background: conic-gradient(var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0) 0 0/24px
+    24px;
+  opacity: 0.9;
+}
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meta span {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.meta strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.section {
+  padding: 66px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 32px;
+  align-items: end;
+}
+.section-head h2 {
+  margin-top: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 26px;
+}
+.card .num {
+  display: block;
+  color: var(--red);
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+.card h3 {
+  font-size: 27px;
+}
+.card p {
+  font-size: 14px;
+  color: #5b6759;
+}
+.quote {
+  font: italic 34px/1.35 var(--serif);
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 12px 0;
+}
+.quote small {
+  display: block;
+  font: 11px var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 22px;
+  color: var(--red);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.callout {
+  background: var(--sage);
+  border-radius: 8px;
+  padding: 28px;
+}
+.callout h3 {
+  font-size: 28px;
+}
+.callout p {
+  font-size: 14px;
+}
+.calc-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 18px 0 5px;
+}
+.calc-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #aeb9a6;
+  border-radius: 4px;
+  background: var(--white);
+  padding: 8px 12px;
+  color: var(--ink);
+}
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.calc-result {
+  font: 42px/1.1 var(--serif);
+  margin-top: 22px;
+}
+.calc-result small {
+  font: 13px/1.6 var(--sans);
+  display: block;
+  margin-top: 10px;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.article {
+  max-width: 760px;
+  margin: auto;
+  padding: 58px 0;
+}
+.article h1 {
+  font-size: clamp(43px, 6vw, 67px);
+  margin-top: 18px;
+}
+.article section {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.article h2 {
+  font-size: 35px;
+  margin-top: 12px;
+}
+.article ul {
+  padding-left: 22px;
+}
+.article li {
+  margin: 14px 0;
+}
+.article .lead {
+  margin-top: 22px;
+}
+.table-wrap {
+  overflow: auto;
+}
+table.story {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table.story th,
+table.story td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.story th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0 20px;
+  }
+  .nav {
+    padding: 18px 0;
+    align-items: flex-start;
+  }
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 180px;
+    font-size: 12px;
+  }
+  .identity {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .identity small {
+    font-size: 8px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 38px 0;
+  }
+  .receipt-wrap {
+    max-width: 470px;
+    width: 100%;
+    margin: auto;
+  }
+  .hero h1 {
+    font-size: clamp(46px, 9vw, 70px);
+  }
+  .meta {
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+  .meta span {
+    display: inline;
+    margin-right: 12px;
+  }
+  .section {
+    padding: 44px 0;
+  }
+  .section-head,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card .num {
+    margin-bottom: 14px;
+  }
+  .section-head {
+    margin-bottom: 24px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .quote {
+    font-size: 28px;
+  }
+  .article {
+    padding-top: 38px;
+  }
+  .receipt {
+    padding: 24px;
+  }
+  .actions .button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+#suppliersApp {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#suppliersApp [hidden] {
+  display: none !important;
+}
+#suppliersApp [tabindex="-1"] {
+  outline: none;
+  scroll-margin-top: 12px;
+}
+#suppliersApp .hero {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7%;
+  padding: 44px 0 32px;
+}
+#suppliersApp h1 {
+  font-size: clamp(60px, 6.5vw, 90px);
+  line-height: 0.98;
+  margin-top: 16px;
+}
+#suppliersApp h2 {
+  margin-top: 10px;
+  text-wrap: balance;
+}
+#suppliersApp h3 {
+  font-size: 30px;
+  letter-spacing: -0.035em;
+}
+#suppliersApp .lead {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 43ch;
+}
+#suppliersApp .fine {
+  font-size: 13px;
+  color: #536452;
+}
+#suppliersApp .actions {
+  margin-top: 16px;
+}
+#suppliersApp .button[aria-pressed="false"] {
+  color: var(--ink);
+  background: transparent;
+  border-color: #a4afa0;
+}
+#suppliersApp .button[aria-pressed="false"]:hover,
+#suppliersApp .button.light:hover {
+  background: var(--sage);
+}
+#suppliersApp .button.red:hover {
+  background: #962c20;
+}
+#suppliersApp .button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.spRow,
+.spLinks,
+.spSelect {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.spLinks {
+  gap: 6px 20px;
+  margin-top: 14px;
+  justify-content: flex-start;
+}
+.spLinks button,
+.spLinks a {
+  border: 0;
+  background: none;
+  font: 600 14px/1.5 var(--sans);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 4px 0;
+}
+.spLinks button:hover,
+.spLinks a:hover {
+  color: var(--red);
+}
+.spArt {
+  border-radius: 220px 220px 8px 8px;
+  background: #e2e8d8;
+  padding: 0 6% 7%;
+  width: 100%;
+  max-width: 495px;
+  margin: auto;
+}
+.spArt svg {
+  display: block;
+  width: 100%;
+}
+#suppliersApp .receipt {
+  padding: 20px 24px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: -5%;
+}
+#suppliersApp .receipt-rule {
+  margin-top: 9px;
+  padding-top: 9px;
+}
+.spMono {
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+#spImport {
+  border: 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 0 0 18px;
+  margin: 0;
+  background: none;
+}
+#spImport summary {
+  cursor: pointer;
+  padding: 17px 0 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+#spImport p {
+  max-width: 80ch;
+}
+#spMessage:not(:empty) {
+  font-weight: bold;
+  margin-top: 16px;
+  color: var(--red);
+}
+.spSection {
+  padding: 52px 0;
+}
+.spIntro {
+  max-width: 76ch;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.spSelect {
+  font-size: 14px;
+  font-weight: bold;
+  gap: 10px;
+}
+.spSelect select {
+  font-size: 15px;
+  font-weight: normal;
+  padding: 8px 10px;
+  border: 1px solid #a5b29d;
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--ink);
+  min-height: 44px;
+}
+.spScore,
+.spLayout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 27px 0 0;
+}
+.spScore article,
+.spInputs,
+.spTable {
+  background: var(--white);
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.spMetric {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.spMetric small {
+  margin-left: 6px;
+  font-size: 13px;
+  color: #536452;
+  font-weight: 400;
+}
+.spTrack {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--sage);
+  margin-top: 6px;
+  overflow: hidden;
+}
+.spTrack div {
+  height: 100%;
+  background: #69826b;
+}
+.spOTIF {
+  font-weight: bold;
+}
+.spOTIF b {
+  font: bold 24px/1.2 var(--serif);
+}
+.spOTIF .spTrack {
+  height: 13px;
+}
+.spOTIF .spTrack div {
+  background: var(--ink);
+}
+.spTotals {
+  margin: 19px 0 5px;
+  padding-top: 13px;
+  border-top: 1px dashed #a9b4a2;
+  font-size: 15px;
+}
+.spTotals strong {
+  color: var(--red);
+}
+.spLedgerHead {
+  margin: 42px 0 22px;
+}
+.spHistory {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.spDays {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 5px;
+}
+.spDays button {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  color: #2e4d37;
+  border-radius: 4px;
+  background: #e3ebdc;
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 12px 0;
+}
+.spDays button b {
+  font-size: 14px;
+}
+.spDays button.spMiss {
+  background: #f6ded3;
+  color: #922b1c;
+}
+.spDays button.spExtra {
+  background: #f6e9bc;
+  color: #725214;
+}
+.spDays button:hover {
+  border-color: currentColor;
+}
+.spDays button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 0;
+}
+.spDays button[aria-pressed="true"]:focus-visible {
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 2px;
+}
+#spDetail {
+  margin-top: 20px;
+  padding: 22px 26px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink);
+}
+#spDetail .spMono {
+  letter-spacing: 0.08em;
+}
+#spDetail dl {
+  border-block: 1px dashed #aeb8a7;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 14px 0;
+  margin: 12px 0;
+  gap: 14px 8px;
+}
+#spDetail dt {
+  font-size: 13px;
+  color: #536452;
+}
+#spDetail dd {
+  margin: 0;
+  font-weight: bold;
+}
+.spLayout {
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.3fr);
+  align-items: stretch;
+}
+.spInputs {
+  background: var(--sage);
+}
+.spInputs label {
+  font-weight: bold;
+  font-size: 15px;
+}
+.spInputs output {
+  font: bold 24px var(--serif);
+}
+.spInputs input[type="range"] {
+  accent-color: var(--ink);
+  width: 100%;
+  cursor: pointer;
+  min-height: 30px;
+  padding: 0;
+  margin: 6px 0 0;
+  background: transparent;
+  border: 0;
+  display: block;
+}
+.spInputs .fine + .spRow,
+.spInputs .spSelect {
+  margin-top: 19px;
+}
+#spCosts {
+  border-collapse: collapse;
+  width: 100%;
+  line-height: 1.4;
+  font-size: 15px;
+}
+#spCosts th,
+#spCosts td {
+  text-align: right;
+  color: var(--ink);
+  padding: 9px 0 9px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  background: none;
+}
+#spCosts th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+#spCosts tbody th {
+  font-weight: 400;
+}
+#spCosts thead th {
+  font-weight: bold;
+}
+#spCosts tbody tr:last-child > * {
+  font-weight: bold;
+  border: 0;
+  font-size: 17px;
+  padding-bottom: 4px;
+}
+#spAdvice {
+  background: var(--ink);
+  color: var(--white);
+  padding: clamp(24px, 3.25vw, 44px);
+  margin: 22px 0;
+  border-radius: 7px;
+}
+#spAdvice .eyebrow {
+  color: #ead7ac;
+}
+#spAdvice h3 {
+  margin: 10px 0 0;
+  font-size: clamp(32px, 4.2vw, 51px);
+  color: var(--white);
+}
+#spAdvice p {
+  line-height: 1.6;
+  max-width: 80ch;
+}
+#spAdvice p:last-child {
+  font-weight: bold;
+  color: #f5e6c3;
+}
+.spBack {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 28px;
+}
+.spBack button {
+  margin-left: auto;
+}
+@media (max-width: 1000px) {
+  .spHistory {
+    grid-template-columns: 1fr;
+  }
+  #suppliersApp .hero {
+    gap: 4%;
+  }
+  #suppliersApp .button {
+    padding-inline: 14px;
+  }
+  .spScore,
+  .spLayout {
+    gap: 14px;
+  }
+  .spLayout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+@media (max-width: 840px) {
+  #suppliersApp .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 32px;
+  }
+  #suppliersApp h1 {
+    font-size: clamp(45px, 11vw, 72px);
+  }
+  #suppliersApp .lead {
+    font-size: 17px;
+    max-width: 60ch;
+  }
+  .spArt {
+    padding: 0 5% 32px;
+  }
+  .spDays {
+    grid-template-columns: repeat(min(6, var(--cols)), 1fr);
+    gap: 7px;
+  }
+  .spDays[style="--cols:8"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #spDetail dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .spLayout {
+    grid-template-columns: 1fr;
+  }
+  .spSection {
+    padding: 36px 0;
+  }
+  .spSection > .spRow {
+    gap: 18px;
+  }
+}
+@media (max-width: 710px) {
+  .spScore {
+    grid-template-columns: 1fr;
+  }
+  .spSection h3 {
+    font-size: 25px;
+  }
+  .spScore article {
+    padding: 18px;
+  }
+  .spMetric {
+    margin-top: 12px;
+  }
+  .spDays {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .spDays button {
+    padding: 8px 0;
+  }
+  .spHistory {
+    margin-bottom: 18px;
+  }
+  .spBack button {
+    margin-left: 0;
+  }
+  #spDetail {
+    padding: 18px 16px;
+  }
+  #spDetail dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .spTable {
+    padding: 14px;
+  }
+  #spCosts,
+  #spCosts tbody tr:last-child > * {
+    font-size: 14px;
+  }
+  #spCosts td,
+  #spCosts th {
+    padding-left: 5px;
+  }
+  #suppliersApp .receipt {
+    padding: 15px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .spArt .spRow {
+    gap: 3px 7px;
+  }
+  .spArt .spMono {
+    font-size: 10px;
+    letter-spacing: 0.07em;
+  }
+}
+@media (max-width: 420px) {
+  .spTable {
+    padding: 10px;
+  }
+  #spCosts,
+  #spCosts tbody tr:last-child > * {
+    font-size: 13px;
+  }
+  .spArt .receipt-rule {
+    flex-direction: column;
+    align-items: start;
+  }
+  #suppliersApp .actions {
+    gap: 9px;
+  }
+  #suppliersApp .button {
+    width: 100%;
+  }
+  .spSelect select {
+    font-size: 16px;
+  }
+  .spIntro {
+    font-size: 16px;
+  }
+}
+
+.spMetric small {
+  display: inline;
+}
+.spSelect select {
+  width: auto;
+}
+.spPlot {
+  margin-top: 16px;
+}
+.spPlot svg {
+  display: block;
+  width: 100%;
+  margin: 5px auto 0;
+}
+.spPlot text {
+  fill: #536452;
+  font:
+    12px Arial,
+    sans-serif;
+}
+.spDays button {
+  grid-template-rows: auto auto minmax(15px, auto);
+  padding-inline: 2px;
+}
+.spDays button span:last-child {
+  font-size: 11px;
+}
+#spFast,
+.spReturn {
+  display: none;
+}
+@media (max-width: 840px) {
+  .spReturn {
+    display: flex;
+  }
+  #spFast {
+    display: block;
+    scroll-margin-top: 12px;
+    background: var(--ink);
+    color: var(--white);
+    padding: 12px 15px;
+    font: 22px/1.2 var(--serif);
+    margin-bottom: 16px;
+    border-radius: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .spDays button span:last-child {
+    font-size: 10px;
+  }
+}</style>
+</head>
+<body data-standalone="suppliers">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="nav">
+<a class="identity" href="../index.html">Olivia N. Wright<small>Operations × design × technology</small></a>
+<nav class="nav-links" aria-label="Case studies"><a href="../index.html">All cases</a><a href="../receiving/index.html">04 · Receiving</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<noscript>Enable JavaScript to run this offline case study.</noscript>
+<section id="suppliersApp" hidden aria-label="The Missing Ingredient">
+ <div class="hero" id="spHero" tabindex="-1">
+  <div>
+   <div class="eyebrow">Last Slice Pizzeria / Case study 05</div>
+   <h1>The missing<br><em>ingredient.</em></h1>
+   <p class="lead">Clover Dairy quoted $4 less than Bell Meadow for eight kilos of mozzarella. Over twelve Saturdays, Clover arrived on time more often, too.</p>
+   <p class="lead">On the last Saturday, the crew counted three cases. The delivery slip said four.</p>
+   <p><strong>Who gets next Saturday’s order?</strong></p>
+   <div class="actions" role="group" aria-label="First choice for 8 kg">
+    <button class="button" data-sp="pick" data-i="0" aria-pressed="false">Clover Dairy · $44</button>
+    <button class="button" data-sp="pick" data-i="1" aria-pressed="false">Bell Meadow · $48</button>
+   </div>
+   <div class="spLinks"><button data-sp="score">See the scorecard</button><button data-sp="import">Import shift log</button></div>
+   <p class="fine">Fictional case · Supplier selection · About 3 minutes</p>
+  </div>
+  <div class="spArt">
+  <svg viewBox="0 0 440 300" role="img" aria-labelledby="spArtTitle" xmlns="http://www.w3.org/2000/svg">
+   <title id="spArtTitle">Three two-kilo cases of mozzarella sit in Clover Dairy’s green crate. The fourth space is empty.</title>
+   <defs>
+    <pattern id="spHatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#254838" stroke-width=".8" opacity=".36"/></pattern>
+    <g id="spBox" stroke="#264333" stroke-width="1.8" stroke-linejoin="round">
+     <path d="M0 13L32 0H141L109 13Z" fill="#fffdf2"/><path d="M109 13L141 0V61L109 76Z" fill="#dccca7"/>
+     <path d="M109 13L141 0V61L109 76Z" fill="url(#spHatch)"/>
+     <rect y="13" width="109" height="63" rx="2" fill="#fffaf0"/>
+     <path d="M46 13L78 0H96L64 13V22H46Z" fill="#d7bb88" stroke="none"/>
+     <path d="M6 30H28M81 30H103M6 33H23M86 33H103M7 63H102" stroke="#b54432" stroke-width="1.3"/>
+     <g transform="translate(54 32)" fill="#335840" stroke="none">
+      <circle r="5" cx="-5" cy="-4"/><circle r="5" cx="5" cy="-4"/><circle r="5" cy="4" cx="-5"/><circle r="5" cy="4" cx="5"/>
+      <text y="22" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15">Clover Dairy</text>
+     </g>
+     <path d="M115 21l20-9v8l-20 9Z" fill="#274534"/>
+    </g>
+   </defs>
+   <circle cx="210" cy="153" r="127" fill="#f7f2de"/>
+   <g stroke="#264333" stroke-width="2" stroke-linejoin="round">
+    <path d="M28 258L323 258L416 216L140 216Z" fill="#b6c5ae" stroke="none"/>
+    <path d="M53 142L156 98H383V201L282 245H53Z" fill="#1f3b30"/>
+    <path d="M57 147L160 104H373V195L268 238H57Z" fill="#54725c"/>
+    <path d="M160 104V199L58 237V147Z" fill="#385743"/>
+    <path d="M67 143L153 106V180L67 218Z" fill="url(#spHatch)"/>
+    <use href="#spBox" x="116" y="56"/><use href="#spBox" x="231" y="56"/>
+    <use href="#spBox" x="73" y="111"/>
+    <path d="M185 145L224 128H329L291 145V194H185Z M185 145H291 M329 128V178L291 194" fill="none" stroke="#f4e5bc" stroke-dasharray="5 4" stroke-width="1.8"/>
+    <path d="M53 181H288V244H53Z" fill="#456c55"/>
+    <path d="M288 181L383 140V202L288 244Z" fill="#305341"/>
+    <path d="M53 205H288L383 164V171L288 213H53Z" fill="#1b352d"/>
+    <path d="M53 181V176H291L383 136V142L289 183Z" fill="#89a189"/>
+    <path d="M64 180H77V244H64ZM265 180H278V244H265ZM365 149L376 144V205L365 210Z" fill="#65886f"/>
+    <g fill="#f8edcc" stroke="none">
+     <circle cx="70" cy="190" r="2"/><circle cx="70" cy="233" r="2"/><circle cx="271" cy="190" r="2"/><circle cx="271" cy="233" r="2"/>
+     <rect x="100" y="192" width="142" height="38" rx="2" fill="#f9f4dd" stroke="#223d32"/>
+     <text x="171" y="207" text-anchor="middle" font-size="12" font-weight="bold" font-family="Arial,sans-serif" letter-spacing="2" fill="#244338">MOZZARELLA</text>
+     <text x="171" y="221" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" letter-spacing="2" fill="#244338">4 CASES × 2 KG</text>
+    </g>
+   </g>
+   <g fill="none" stroke="#b63e2b" stroke-linecap="round" stroke-width="2.8">
+    <path d="M336 53Q408 116 268 158M285 160L268 158L274 144" /><path d="M212 47Q276 29 344 44"/>
+   </g>
+   <text transform="translate(210 39) rotate(-4)" font-size="25" font-weight="bold" font-family="Georgia,serif" font-style="italic" fill="#ad3627">One short.</text>
+  </svg>
+  <div class="receipt">
+   <div class="spRow spMono"><b>Last Slice / DEMO-01</b><span>Sat · Dec 19</span></div>
+   <div class="receipt-rule spRow"><span>Mozzarella · 8 kg ordered</span><b>6 kg received</b></div>
+   <div class="spRow"><span>Gate scan</span><b id="spGate"></b></div><div class="spRow"><span>Ready for prep</span><b id="spReady"></b></div>
+  </div>
+  </div>
+ </div>
+ <details id="spImport">
+  <summary>From Case 04 · <span id="spSource"></span></summary>
+  <p>In <a href="../receiving/index.html">At the Back Door</a>, confirm the dairy receipt and export the shift log. Bring that CSV here to replace Clover’s last Saturday. The other 23 orders stay the same.</p>
+  <div class="spLinks"><button data-sp="file">Choose shift log CSV</button><button data-sp="sample" hidden>Restore sample receipt</button></div>
+  <input type="file" id="spFile" accept=".csv,text/csv" hidden aria-label="Case 04 shift log">
+  <div id="spMessage" role="status"></div>
+  <div id="spPending" hidden class="actions"><button class="button" data-sp="apply">Use this receipt</button><button class="button light" data-sp="cancel">Cancel</button></div>
+  <p class="fine" id="spEvidence"></p>
+ </details>
+ <div class="checker"></div>
+ <section class="spSection" id="spCompare" tabindex="-1" aria-labelledby="spCompareH">
+  <div class="spRow">
+   <div><div class="eyebrow">01 / Supplier scorecard</div><h2 id="spCompareH">Can we count on <em>all four cases?</em></h2></div>
+   <label class="spSelect">Compare <select id="spWeeks"><option value="12">12 Saturdays</option><option value="8">8 Saturdays</option><option value="4">4 Saturdays</option></select></label>
+  </div>
+  <p class="spIntro" id="spRead"></p>
+  <div class="spScore" id="spScore"></div>
+  <p class="fine" id="spBasis"></p>
+  <div class="spRow spLedgerHead"><h3>Find the missing kilos.</h3><span class="fine">Select a delivery to check the paperwork.</span></div>
+  <div id="spOrders"></div>
+  <div id="spDetail" aria-live="polite"></div><div class="spLinks spReturn"><button data-sp="history">↑ Back to selected delivery</button></div>
+  <p class="spIntro" id="spBalance"></p>
+  <div class="spLinks"><button data-sp="next">Price the shortfalls →</button></div>
+ </section>
+ <div class="checker"></div>
+ <section class="spSection" id="spBuy" tabindex="-1" aria-labelledby="spPriceH">
+  <div class="eyebrow">02 / Purchasing decision</div>
+  <h2 id="spPriceH">What does a missing case <em>cost?</em></h2>
+  <p class="spIntro">Someone has to leave the kitchen to buy the difference. Replay those Saturdays with one dairy at a time. Change the pickup fee, local price or prep deadline to see when the cheaper quote wins.</p>
+  <div class="spLayout">
+   <div class="spInputs">
+    <div id="spFast" aria-hidden="true"></div>
+    <div class="spRow"><label for="spFee">Cost per pickup</label><output id="spFeeOut" for="spFee"></output></div>
+    <input type="range" min="0" max="3000" step="25" value="1200" id="spFee">
+    <div class="spRow fine"><span>$0</span><span>$30</span></div>
+    <div class="spRow"><label for="spSpot">Local price per kg</label><output id="spSpotOut" for="spSpot"></output></div>
+    <input type="range" min="600" max="1600" step="25" value="900" id="spSpot">
+    <div class="spRow fine"><span>$6</span><span>$16</span></div>
+    <label class="spSelect">Ready by <select id="spCutoff"><option value="495">8:15 AM</option><option value="540">9:00 AM</option><option value="735" selected>12:15 PM</option><option value="780">1:00 PM</option></select></label>
+    <p class="fine" id="spPrep"></p>
+    <div class="spLinks"><button data-sp="reset">Reset assumptions</button></div>
+   </div>
+   <div class="spTable"><table aria-label="Matched purchasing costs in US dollars" id="spCosts"></table><p class="fine">Each Saturday stands alone. Pay the dairy only for usable kilos, up to eight. Assume full credit for stock that misses prep or exceeds the order and one timely local pickup whenever needed. No carryover, lost sales or spoilage costs.</p></div>
+  </div>
+  <div id="spAdvice" aria-live="polite"></div>
+  <div class="actions">
+   <button class="button red" data-sp="note">Save purchasing note</button>
+   <button class="button light" data-sp="csv">Export order history CSV</button>
+  </div>
+  <p class="fine">Downloads stay on your device. Changes last until you refresh.</p>
+  <div class="spLinks spBack"><a href="../receiving/index.html">← 04 · At the Back Door</a><a href="../index.html">All cases</a><button data-sp="top">Revisit your choice ↑</button></div>
+ </section>
+</section>
+</main>
+<footer class="footer"><a href="../index.html">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.4.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
+</div>
+<script>// Only the Case 04 event log records both the gate arrival and the physical receipt.
+// Match a single shift, then extract the dairy row. Never count ETA as an arrival.
+const SupplierLog = (() => {
+  "use strict";
+  const header = [
+    "Audit_ID", "Saturday_time", "Event", "Van", "Order", "Ingredient",
+    "Expected_kg", "Received_kg", "Variance_kg", "Dairy_ETA",
+    "Cumulative_lunch_gap_ingredient_min",
+  ];
+  const dairy = "D-07", flour = "F-12", sauce = "R-08";
+  const manifest = new Map([
+    [dairy, ["DEMO-01", "Mozzarella", "8", "6", "-2"]],
+    [flour, ["PO-201", "Flour", "100", "100", "0"]],
+    [sauce, ["PO-301", "Tomato sauce", "12", "12", "0"]],
+  ]);
+  const arrival = "Gate scan", unresolved = "Gate scan - ID unresolved";
+  const corrected = "Dispatch correction matched", confirmed = "Receipt confirmed";
+
+  // The fixed export never contains a delimiter, quote or line break within a value.
+  function fields(line) {
+    const cells = line.split(",");
+    if (cells.length !== header.length) throw Error("Choose the Case 04 shift log CSV.");
+    return cells.map((cell) => {
+      if (/^"[^"]*"$/.test(cell)) return cell.slice(1, -1);
+      if (cell.includes('"')) throw Error("Broken CSV quoting. Export the shift log again.");
+      return cell;
+    });
+  }
+  function minutes(value) {
+    const m = /^(1[0-2]|[1-9]):([0-5]\d) (AM|PM)$/.exec(value);
+    if (!m) throw Error("Invalid Saturday time in the shift log.");
+    return (+m[1] % 12) * 60 + +m[2] + (m[3] === "PM" ? 720 : 0);
+  }
+
+  // The two one-door sequences differ in when the dairy van arrives during unloading.
+  // If it arrives at the exact minute flour finishes, the gate event is recorded first.
+  function timeline(first, gate) {
+    if (first !== flour && first !== dairy) throw Error("Missing the first door choice.");
+    const expected = [[665, arrival, flour], [685, unresolved, sauce], [690, "First choice", first]];
+    expected.push([gate, arrival, dairy]);
+    let t = 690;
+    for (const van of [first, first === dairy ? flour : dairy, sauce]) {
+      if (van === dairy) t = Math.max(t, gate);
+      expected.push([t, "Unload started", van]);
+      t += van === flour ? 45 : van === dairy ? 15 : 20;
+      expected.push([t, "Unload finished", van], [t, confirmed, van]);
+    }
+    return expected.sort((a, b) => a[0] - b[0]);
+  }
+
+  function parse(raw) {
+    if (typeof raw !== "string" || raw.length > 16384 || !raw.trim())
+      throw Error("Choose one Case 04 shift log CSV under 16 KB.");
+    const lines = raw.replace(/^\uFEFF/, "").split(/\r\n|\r|\n/);
+    if (lines.at(-1) === "") lines.pop();
+    const columns = fields(lines.shift());
+    if (columns.some((name, j) => name !== header[j]) || !lines.length || lines.length > 14)
+      throw Error("Use a single Case 04 shift log with its original headers.");
+    const rows = lines.map(fields);
+    const auditId = rows[0][0], eta = minutes(rows[0][9]);
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/.test(auditId))
+      throw Error("Missing or invalid audit ID.");
+    if (![705, 720, 735, 750, 765].includes(eta)) throw Error("Invalid dairy ETA.");
+    const gates = rows.filter((r) => r[2] === arrival && r[3] === dairy);
+    if (gates.length !== 1) throw Error("Include one dairy gate scan from Case 04.");
+    const gate = minutes(gates[0][1]);
+    if (gate !== eta) throw Error("The dairy scan conflicts with the selected Case 04 arrival.");
+    const first = rows.find((r) => r[2] === "First choice")?.[3];
+    const expected = timeline(first, gate);
+    let cursor = 0, previous = 660, gaps = 0, verified = false, result = null;
+    for (const [id, time, event, van, order, item, qty, received, variance, due, gap] of rows) {
+      const at = minutes(time);
+      if (id !== auditId || minutes(due) !== eta)
+        throw Error("The log mixes multiple shifts. Export one Saturday from Case 04.");
+      if (event === corrected) {
+        // Dispatch may resolve the ID at any user action before the sauce unload.
+        const duringGate = expected[cursor - 1]?.[1] === arrival && expected[cursor]?.[1] === "Unload finished";
+        if (verified || van !== sauce || cursor < 2 || cursor > 10 || duringGate || at !== Math.max(690, previous))
+          throw Error("Invalid dispatch correction in the shift log.");
+        verified = true;
+      } else {
+        const row = expected[cursor++];
+        if (!row || at !== row[0] || event !== row[1] || van !== row[2] ||
+            (van === sauce && event !== unresolved && !verified))
+          throw Error("Conflicting shift events. Use the original gate, unload and receipt rows.");
+      }
+      const [ref, name, kg, actual, delta] = event === unresolved ? ["", "", ""] : manifest.get(van);
+      const receipt = event === confirmed;
+      if (order !== ref || item !== name || qty !== kg || received !== (receipt ? actual : "") ||
+          variance !== (receipt ? delta : ""))
+        throw Error("The order, quantity or variance differs from the Case 04 receipt.");
+      // Logged gaps combine all three ingredients and stop growing at 2 PM.
+      const elapsed = Math.min(840, at) - Math.min(840, previous);
+      if (!/^(0|[1-9]\d{0,2})$/.test(gap) || +gap < gaps || +gap > gaps + 3 * elapsed)
+        throw Error("Inconsistent cumulative lunch gap in the shift log.");
+      previous = at;
+      gaps = +gap;
+      if (receipt && van === dairy)
+        result = { auditId, gate, posted: at, ordered: +qty, received: +received, missed: gaps };
+    }
+    if (!result) throw Error("Confirm the dairy receipt in Case 04, then export the shift log.");
+    return result;
+  }
+  return { parse };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = SupplierLog;
+;
+/* Twelve matched, fictional Saturday orders per vendor. Times are local minutes,
+   amounts are whole kg, and monetary calculations use integer cents. */
+const SupplierModel = (() => {
+  "use strict";
+  const offers = [
+    { name: "Clover Dairy", unit: 550 },
+    { name: "Bell Meadow", unit: 600 },
+  ];
+  const due = 480,
+    defaults = { weeks: 12, cutoff: 735, fee: 1200, spot: 900 };
+  const sample = {
+    auditId: "LS-SAMPLE-Assisted",
+    gate: 705,
+    posted: 720,
+    ordered: 8,
+    received: 6,
+    missed: 0,
+  };
+  // Gate time and actual kg. The final Clover row is supplied by Case 04.
+  const records = [
+    [
+      [466, 8],
+      [473, 6],
+      [478, 8],
+      [468, 10],
+      [475, 6],
+      [479, 8],
+      [480, 8],
+      [469, 8],
+      [478, 6],
+      [470, 8],
+      [474, 6],
+    ],
+    [
+      [473, 8],
+      [476, 8],
+      [455, 8],
+      [479, 8],
+      [478, 8],
+      [500, 8],
+      [466, 8],
+      [475, 8],
+      [510, 6],
+      [469, 8],
+      [478, 8],
+      [475, 8],
+    ],
+  ];
+  const clock = (t) =>
+    (Math.floor(t / 60) % 12 || 12) + ":" + String(t % 60).padStart(2, "0") + (t < 720 ? " AM" : " PM");
+  const money = (c) => (c < 0 ? "−" : "") + "$" + (Math.abs(c) / 100).toFixed(2);
+  const date = (i) => new Date(Date.UTC(2026, 9, 3 + 7 * i)).toISOString().slice(0, 10);
+  const label = (i) =>
+    new Date(date(i) + "T12:00:00Z").toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+  const pct = (a, b) => ((100 * a) / b).toFixed(1).replace(/\.0$/, "") + "%";
+  function analyze(i, options = {}, shift = sample) {
+    const { weeks, cutoff, fee, spot } = { ...defaults, ...options };
+    if (
+      ![0, 1].includes(i) ||
+      ![4, 8, 12].includes(weeks) ||
+      ![495, 540, 735, 780].includes(cutoff) ||
+      !Number.isInteger(fee) ||
+      fee < 0 ||
+      fee > 3000 ||
+      !Number.isInteger(spot) ||
+      spot < 600 ||
+      spot > 1600
+    )
+      throw Error("Check the purchasing assumptions.");
+    const source = records[i].slice();
+    if (i === 0) source.push([shift.gate, shift.received]);
+    const offer = offers[i];
+    let net = 0;
+    const rows = source
+      .map(([gate, received], j) => {
+        const isShift = !i && j === 11;
+        const id = isShift ? "DEMO-01" : (i ? "BM-" : "CD-") + String(j + 1).padStart(2, "0");
+        const posted = isShift ? shift.posted : gate + 15;
+        const ordered = isShift ? shift.ordered : 8;
+        const delta = received - ordered,
+          short = Math.max(0, -delta),
+          full = delta >= 0,
+          onTime = gate <= due;
+        const used = posted <= cutoff ? Math.min(received, ordered) : 0;
+        const backup = ordered - used,
+          charge = used * offer.unit + backup * spot + (backup ? fee : 0);
+        return {
+          id,
+          j,
+          date: date(j),
+          gate,
+          posted,
+          ordered,
+          received,
+          delta,
+          short,
+          onTime,
+          full,
+          otif: onTime && full,
+          used,
+          backup,
+          charge,
+          source: isShift ? shift.auditId : "Simulation",
+        };
+      })
+      .slice(-weeks)
+      .map((r) => ({ ...r, balance: (net += r.delta) }));
+    const sum = (field) => rows.reduce((total, r) => total + Number(r[field]), 0);
+    const ordered = sum("ordered"),
+      deal = offer.unit * ordered;
+    const trips = rows.filter((r) => r.backup).length;
+    const counts = rows.filter((r) => r.short).length;
+    return {
+      ...offer,
+      i,
+      rows,
+      weeks,
+      ordered,
+      received: sum("received"),
+      net,
+      short: sum("short"),
+      counts,
+      fill: ordered - sum("short"),
+      onTime: sum("onTime"),
+      full: sum("full"),
+      otif: sum("otif"),
+      trips,
+      deal,
+      backup: sum("backup"),
+      used: sum("used"),
+      total: sum("charge"),
+      extras: sum("charge") - deal,
+      longest: Math.max(
+        ...rows.map((r, k) => {
+          let n = 0;
+          while (rows[k] && rows[k--].short > 0) n++;
+          return n;
+        }),
+      ),
+    };
+  }
+  function compare(opts = {}, shift = sample) {
+    const settings = { ...defaults, ...opts };
+    const vendors = [analyze(0, settings, shift), analyze(1, settings, shift)];
+    const [a, b] = vendors,
+      delta = a.total - b.total,
+      trips = a.trips - b.trips;
+    const tie = trips ? settings.fee - delta / trips : null;
+    return { vendors, delta, tie, settings, winner: delta === 0 ? null : delta > 0 ? 1 : 0 };
+  }
+  function csv(report) {
+    const { vendors, settings: s } = report;
+    const rows = [
+      [
+        "Supplier",
+        "Saturday",
+        "Order",
+        "Evidence",
+        "Gate_due",
+        "Gate_scan",
+        "Available",
+        "Ordered_kg",
+        "Received_kg",
+        "Net_kg",
+        "Running_balance_kg",
+        "Short_kg",
+        "On_time",
+        "In_full",
+        "OTIF",
+        "Prep_cutoff",
+        "Usable_for_order_kg",
+        "Backup_kg",
+        "Supplier_USD_kg",
+        "Backup_USD_kg",
+        "Trip_USD",
+        "Modeled_total_USD",
+      ],
+    ];
+    for (const v of vendors)
+      for (const r of v.rows)
+        rows.push([
+          v.name,
+          r.date,
+          r.id,
+          r.source,
+          clock(due),
+          clock(r.gate),
+          clock(r.posted),
+          r.ordered,
+          r.received,
+          r.delta,
+          r.balance,
+          r.short,
+          ...[r.onTime, r.full, r.otif].map((t) => (t ? "Yes" : "No")),
+          clock(s.cutoff),
+          r.used,
+          r.backup,
+          ...[v.unit, s.spot, r.backup ? s.fee : 0, r.charge].map((n) => (n / 100).toFixed(2)),
+        ]);
+    return rows
+      .map((row) => row.map((x) => '"' + String(x).replaceAll('"', '""') + '"').join(","))
+      .join("\r\n");
+  }
+  return { offers, due, defaults, sample, date, label, clock, pct, money, analyze, compare, csv };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = SupplierModel;
+;
+(() => {
+  "use strict";
+  const M = SupplierModel,
+    { money, clock, pct } = M,
+    root = document.getElementById("suppliersApp");
+  const by = (id) => root.querySelector("#sp" + id);
+  const put = (id, t) => (by(id).textContent = t);
+  const signed = (v) => (v > 0 ? "+" + v : v < 0 ? "−" + Math.abs(v) : "0");
+  const plural = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
+  const go = (id) => {
+    by(id).focus({ preventScroll: true });
+    by(id).scrollIntoView({ block: "start" });
+  };
+  let options = { ...M.defaults },
+    shift = M.sample,
+    source = "Sample",
+    pending,
+    rev = 0,
+    pick = null,
+    selected = [0, 11],
+    report;
+  function receipt() {
+    put("Gate", clock(shift.gate));
+    put("Ready", clock(shift.posted));
+    put(
+      "Source",
+      (source === "Case 04" ? "Connected" : source) + " receipt · Ready at " + clock(shift.posted),
+    );
+    put(
+      "Evidence",
+      `${shift.auditId} · D-07 · ${shift.posted - shift.gate} min from gate to posting. By then, the kitchen had logged ${shift.missed} minutes of shortages across all ingredients in Case 04. Each ingredient’s minutes count separately. The purchasing replay below is a separate scenario.`,
+    );
+    root.querySelector('[data-sp="sample"]').hidden = source === "Sample";
+  }
+  // Every history starts at zero on the same 0 to -8 kg scale.
+  function balancePlot(v) {
+    const xs = (j) => 35 + (315 * j) / v.weeks;
+    const ys = (balance) => 12 - balance * 6.25;
+    const seq = [0, ...v.rows.map((r) => r.balance)];
+    const pts = seq.map((val, j) => xs(j) + "," + ys(val)).join(" ");
+    return `<div class="spPlot"><div class="fine">Running balance · kg</div>
+    <svg role="img" aria-label="${v.name}, cumulative received minus ordered in kilos from ${M.label(v.rows[0].j)} through Dec 19. Starts at zero, then ${seq.slice(1).join(", ")}." viewBox="0 0 360 90">
+    ${[0, -4, -8].map((kg) => `<text x="0" y="${ys(kg) + 4}">${signed(kg)}</text><path stroke="#c6cdbf" d="M35 ${ys(kg)}H350" stroke-dasharray="${kg === 0 ? "0" : "3 3"}"/>`).join("")}
+    <polyline fill="none" stroke="#31503c" stroke-width="2" points="${pts}"/>
+    ${seq.map((kg, j) => `<circle fill="${j && kg < seq[j - 1] ? "#b63e2b" : "#31503c"}" cx="${xs(j)}" cy="${ys(kg)}" r="3.5"/>`).join("")}
+    <text x="35" y="84">Start</text><text x="350" y="84" text-anchor="end">Dec 19</text>
+    </svg></div>`;
+  }
+  function card(v) {
+    return `<article>
+    <div class="spRow"><h3>${v.name}</h3><span class="fine">${money(v.unit)}/kg</span></div>
+    ${[
+      ["On time", "onTime"],
+      ["In full", "full"],
+      ["On time, in full", "otif"],
+    ]
+      .map(([label, key]) => {
+        const percent = pct(v[key], v.weeks);
+        return `<div class="spMetric ${key === "otif" ? "spOTIF" : ""}"><div class="spRow"><span>${label} <small>${v[key]}/${v.weeks}</small></span><b>${percent}</b></div><div class="spTrack" aria-hidden="true"><div style="width:${percent}"></div></div></div>`;
+      })
+      .join("")}
+    <div class="spRow spTotals"><span>${v.received} of ${v.ordered} kg received</span><strong>${signed(v.net)} kg net</strong></div>
+    <div class="fine">${plural(v.counts, "short order")} · ${v.short} kg missing · ${v.longest > 1 ? v.longest + " short in a row" : v.counts === 0 ? "No shortages" : "No consecutive shortages"}</div>
+    ${balancePlot(v)}
+   </article>`;
+  }
+  function score() {
+    const {
+        vendors: [a, b],
+      } = report,
+      n = a.weeks;
+    root
+      .querySelectorAll('[data-sp="pick"]')
+      .forEach((btn) => btn.setAttribute("aria-pressed", pick === +btn.dataset.i));
+    const lead =
+      a.onTime === b.onTime
+        ? `Both vans were on time ${a.onTime} times.`
+        : `${a.onTime > b.onTime ? a.name : b.name} led on punctuality, ${Math.max(a.onTime, b.onTime)} to ${Math.min(a.onTime, b.onTime)}.`;
+    put(
+      "Read",
+      (pick === null ? "" : "You picked " + report.vendors[pick].name + ". ") +
+        lead +
+        ` Count only orders that arrived on time and in full (OTIF), and Bell Meadow leads ${b.otif} to ${a.otif}.`,
+    );
+    by("Score").innerHTML = card(a) + card(b);
+    put(
+      "Basis",
+      `${M.label(12 - n)} – Dec 19, 2026 · ${n} comparable orders per dairy. Each order calls for 8 kg by 8:00 AM. OTIF requires both a timely gate scan and at least 8 kg on the same order.`,
+    );
+    const extra = a.net + a.short;
+    put(
+      "Balance",
+      extra
+        ? `Clover’s ${extra} extra kg on Oct 24 bring its net shortage down to ${-a.net} kg. But that surplus couldn’t help the cook on Oct 10. Add up the short orders individually and the kitchen was missing ${a.short} kg across ${a.counts} Saturdays.`
+        : `Clover came up short on ${a.counts} of these ${n} Saturdays, including the last two. Bell Meadow missed ${b.short} kg across ${plural(b.counts, "order")}. Change the window to twelve Saturdays to see how one overdelivery affects the balance.`,
+    );
+  }
+  function orders() {
+    by("Orders").innerHTML =
+      report.vendors
+        .map(
+          (v) => `<div class="spHistory">
+    <b>${v.name}</b><div class="spDays" style="--cols:${v.weeks}">${v.rows
+      .map((r) => {
+        const text = r.onTime
+          ? r.full
+            ? r.delta
+              ? "Extra"
+              : "Full"
+            : "Short"
+          : r.full
+            ? "Late"
+            : "Late + short";
+        return `<button data-sp="order" data-i="${v.i}" data-j="${r.j}" class="${r.otif ? (r.delta ? "spExtra" : "") : "spMiss"}" aria-label="${v.name}, ${M.label(r.j)}, ${r.onTime ? "on time" : "late"}, ${r.received} of 8 kg received, balance ${signed(r.balance)} kg">
+      <span>${M.label(r.j)}</span><b>${signed(r.delta)} kg</b><span>${text}</span></button>`;
+      })
+      .join("")}</div></div>`,
+        )
+        .join("") +
+      `<div class="fine">Each tile shows received minus ordered. Both balances start at zero for the selected period.</div>`;
+    detail();
+  }
+  function detail() {
+    const [i, j] = selected,
+      v = report.vendors[i],
+      r = v.rows.find((x) => x.j === j);
+    root
+      .querySelectorAll('[data-sp="order"]')
+      .forEach((btn) => btn.setAttribute("aria-pressed", i === +btn.dataset.i && j === +btn.dataset.j));
+    by("Detail").innerHTML =
+      `<div class="spRow"><b>${v.name} · ${M.label(j)}</b><span class="spMono">${r.id} / ${r.onTime ? "On time" : "Late"} · ${r.full ? "In full" : "Short"}</span></div>
+   <dl>${[
+     ["Gate scan", clock(r.gate)],
+     ["Ready", clock(r.posted)],
+     ["Received", r.received + " of " + r.ordered + " kg"],
+     ["This order", signed(r.delta) + " kg"],
+     ["Running balance", signed(r.balance) + " kg"],
+     ["Local pickup", r.backup + " kg"],
+   ]
+     .map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`)
+     .join("")}</dl>
+   <div class="fine">${r.posted > options.cutoff ? `The van’s load missed the ${clock(options.cutoff)} prep deadline. The kitchen needs all 8 kg locally.` : r.delta > 0 ? `Only 8 kg count toward this order. The extra ${r.delta} kg increase the balance but cannot repair a previous shortage.` : r.short ? `The kitchen needs another ${r.short} kg by ${clock(options.cutoff)}. A separate trip costs ${money(options.fee)} before buying the cheese.` : r.onTime ? "The kitchen has all four cases in time for prep." : "The van was late. All four cases were still ready in time for prep."} Modeled cost · ${money(r.charge)}.</div>`;
+  }
+  function advice() {
+    const {
+      vendors: [a, b],
+      winner,
+      tie,
+      delta,
+    } = report;
+    const result =
+      winner === null
+        ? `A tie at ${money(a.total)} each.`
+        : `${report.vendors[winner].name} costs ${money(Math.abs(delta))} less.`;
+    const fewer = a.trips > b.trips ? b : a,
+      more = fewer === b ? a : b;
+    let threshold;
+    if (tie === null)
+      threshold = `Both dairies require ${plural(a.trips, "pickup")}. Changing the pickup fee alone cannot change the ranking.`;
+    else if (tie < 0 || tie > 3000)
+      threshold = `${report.vendors[winner].name} stays cheaper across the $0 to $30 pickup range.`;
+    else
+      threshold = `The break-even fee is ${Number.isInteger(tie) ? "" : "about "}${money(Math.round(tie))} per pickup. ${fewer.name} costs less above that point${tie <= 0 ? "." : ", " + more.name + " below it."}`;
+    const pre =
+      pick === null
+        ? ""
+        : winner === null
+          ? "You chose " + report.vendors[pick].name + ". "
+          : pick === winner
+            ? "Your first choice holds up on cost. "
+            : "Including local pickups changes the case for your first choice. ";
+    const call =
+      winner === 0
+        ? "Try Clover for four Saturdays if a local pickup is dependable. Keep Bell Meadow as backup and reopen the decision after any repeat shortage."
+        : "Try Bell Meadow for four Saturdays. Ask Clover to check case counts before dispatch. Revisit the decision with actual pickup costs and a fresh OTIF score.";
+    const reason = `${pre}Clover needed ${plural(a.trips, "pickup")} for ${a.backup} kg. Bell Meadow needed ${plural(b.trips, "pickup")} for ${b.backup} kg. ${winner === null ? "Bell Meadow has the stronger OTIF record. " : ""}${call}`;
+    return { result, threshold, reason };
+  }
+  function costs() {
+    const s = options,
+      { vendors } = report,
+      latest = vendors[0].rows.at(-1);
+    for (const k of ["Fee", "Spot"]) {
+      const amount = money(s[k.toLowerCase()]);
+      put(k + "Out", amount);
+      by(k).setAttribute("aria-valuetext", amount);
+    }
+    put(
+      "Prep",
+      `Dec 19 · Dairy ready at ${clock(shift.posted)}. ${latest.used ? `Buy the missing ${latest.backup} kg locally.` : "The 6 kg became available too late for prep. Buy all 8 kg locally."} Changing prep leaves the 8 AM supplier promise intact.`,
+    );
+    by("Costs").innerHTML =
+      `<thead><tr><th scope="col">${s.weeks} Saturdays</th>${vendors.map((v) => `<th scope="col">${v.name}</th>`).join("")}</tr></thead><tbody>${[
+        ["Quoted total", (v) => money(v.deal)],
+        ["Dairy kilos used", (v) => v.used + " kg"],
+        ["Paid to dairy", (v) => money(v.used * v.unit)],
+        ["Local purchase", (v) => v.backup + " kg"],
+        ["Local cheese", (v) => money(v.backup * s.spot)],
+        ["Pickup fees", (v) => v.trips + " × " + money(s.fee)],
+        ["Modeled total", (v) => money(v.total)],
+      ]
+        .map(
+          ([key, get]) =>
+            `<tr><th scope="row">${key}</th>${vendors.map((v) => `<td>${get(v)}</td>`).join("")}</tr>`,
+        )
+        .join("")}</tbody>`;
+    const { result, threshold, reason } = advice();
+    put("Fast", result);
+    by("Advice").innerHTML =
+      `<div class="eyebrow">Sourcing recommendation · ${s.weeks}-week replay</div><h3>${result}</h3><p>${reason}</p><p>${threshold}</p>`;
+  }
+  function note() {
+    const s = options,
+      { result, threshold, reason } = advice();
+    return [
+      "LAST SLICE PIZZERIA / PURCHASING NOTE",
+      "Fictional scenario · Mozzarella · 8 kg per Saturday",
+      M.label(12 - s.weeks) + " – Dec 19, 2026 · " + s.weeks + " matched Saturdays per supplier",
+      pick === null ? "No initial choice recorded." : "Initial choice · " + report.vendors[pick].name,
+      "",
+      result,
+      reason,
+      threshold,
+      "",
+      ...report.vendors.map((v) =>
+        [
+          v.name + " · " + money(v.unit) + "/kg",
+          `Gate by 8 AM ${v.onTime}/${v.weeks} · In full ${v.full}/${v.weeks} · OTIF ${v.otif}/${v.weeks} (${pct(v.otif, v.weeks)})`,
+          `${v.received} of ${v.ordered} kg received · ${signed(v.net)} kg net · ${v.short} kg missing on ${plural(v.counts, "order")}`,
+          `${money(v.deal)} quoted · ${v.used} kg from dairy + ${v.backup} kg local + ${plural(v.trips, "pickup")} = ${money(v.total)} modeled`,
+          "",
+        ].join("\n"),
+      ),
+      `Assumptions · Ready by ${clock(s.cutoff)} · ${money(s.spot)}/kg locally + ${money(s.fee)}/trip`,
+      by("Costs").nextElementSibling.textContent,
+      `Clover DEMO-01 · ${source} · ${shift.auditId} · gate ${clock(shift.gate)} · ready ${clock(shift.posted)} · ${shift.received} of 8 kg.`,
+      "Review after four Saturdays. Record gate time, case count, ready time, pickup expense and any unmet orders.",
+    ].join("\n");
+  }
+  function save(name, type, data) {
+    const a = document.createElement("a");
+    a.download = "Last-Slice-05-" + name;
+    a.href = URL.createObjectURL(new Blob([data], { type: type + ";charset=utf-8" }));
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  function render() {
+    report = M.compare(options, shift);
+    receipt();
+    score();
+    orders();
+    costs();
+    for (const id of ["Weeks", "Fee", "Spot", "Cutoff"])
+      by(id).value = String(options[id.toLowerCase()]);
+  }
+  function cancel(message = "") {
+    ++rev;
+    pending = null;
+    by("Pending").hidden = true;
+    put("Message", message);
+  }
+  function replace(row, kind) {
+    shift = row;
+    source = kind;
+    selected = [0, 11];
+    cancel(kind + " receipt loaded. Dec 19 appears once in Clover’s history.");
+    render();
+  }
+  by("File").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    by("Import").open = true;
+    cancel("Reading shift log…");
+    const current = rev;
+    try {
+      if (f.size > 16384) throw Error("Use a Case 04 shift log up to 16 KB.");
+      const raw = await f.text();
+      if (current !== rev) return;
+      pending = SupplierLog.parse(raw);
+      put(
+        "Message",
+        `${pending.auditId} · 6 of 8 kg · Gate ${clock(pending.gate)} · Ready ${clock(pending.posted)}. Replace the Dec 19 receipt?`,
+      );
+      by("Pending").hidden = false;
+      root.querySelector('[data-sp="apply"]').focus();
+    } catch (err) {
+      if (current === rev) cancel(err.message + " Your current receipt is unchanged.");
+    }
+  });
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sp]");
+    if (!b) return;
+    const { sp, i, j } = b.dataset;
+    switch (sp) {
+      case "pick":
+        pick = +i;
+        score();
+        costs();
+        go("Compare");
+        break;
+      case "score":
+        go("Compare");
+        break;
+      case "next":
+        if (window.innerWidth <= 840) {
+          by("Fee").focus({ preventScroll: true });
+          by("Fast").scrollIntoView({ block: "start" });
+        } else go("Buy");
+        break;
+      case "top":
+        go("Hero");
+        break;
+      case "order":
+        selected = [+i, +j];
+        detail();
+        if (window.innerWidth <= 840 && e.detail > 0) by("Detail").scrollIntoView({ block: "nearest" });
+        break;
+      case "history": {
+        const active = by("Orders").querySelector('[aria-pressed="true"]');
+        active.focus({ preventScroll: true });
+        active.scrollIntoView({ block: "center" });
+        break;
+      }
+      case "import":
+        by("Import").open = true;
+        root.querySelector('[data-sp="file"]').focus();
+        by("Import").scrollIntoView();
+        break;
+      case "file":
+        by("File").click();
+        break;
+      case "cancel":
+        cancel("Current receipt kept.");
+        break;
+      case "apply":
+        if (pending) replace(pending, "Imported");
+        by("Import").querySelector("summary").focus();
+        break;
+      case "sample":
+        replace(M.sample, "Sample");
+        break;
+      case "reset":
+        options = { ...M.defaults };
+        selected = [0, 11];
+        render();
+        break;
+      case "csv":
+        save("orders.csv", "text/csv", M.csv(report));
+        break;
+      case "note":
+        save("purchasing-note.txt", "text/plain", note());
+        break;
+    }
+  });
+  by("Weeks").addEventListener("change", (e) => {
+    options.weeks = +e.target.value;
+    if (selected[1] < 12 - options.weeks) selected = [0, 11];
+    render();
+  });
+  for (const k of ["Fee", "Spot", "Cutoff"])
+    by(k).addEventListener("input", (e) => {
+      options[k.toLowerCase()] = +e.target.value;
+      report = M.compare(options, shift);
+      detail();
+      costs();
+    });
+  window.activateSuppliers = () => {
+    if (!report) render();
+  };
+  window.openSuppliers = (raw) => {
+    try {
+      replace(SupplierLog.parse(raw), "Case 04");
+      by("Import").open = false;
+    } catch (err) {
+      window.activateSuppliers();
+      cancel(err.message + " Current receipt kept.");
+      by("Import").open = true;
+    }
+    location.hash = "suppliers";
+  };
+  if (document.body.dataset.standalone === "suppliers") {
+    root.hidden = false;
+    window.activateSuppliers();
+  }
+})();</script>
+</body>
+</html>

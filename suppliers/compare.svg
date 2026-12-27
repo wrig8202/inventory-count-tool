@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="316" viewBox="0 0 940 316" role="img" aria-labelledby="title desc">
+  <title id="title">The Missing Ingredient · Case 05 · Which supplier leads?</title>
+  <desc id="desc">Each supplier had 12 fictional Saturday mozzarella orders. Clover Dairy led on time, 11 orders to Bell Meadow’s 10. Bell Meadow led on time and in full, 10 orders to Clover Dairy’s 7. Bars use the same scale from zero to 12 orders.</desc>
+  <rect width="940" height="316" rx="12" fill="#f7f3e9"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#263d32">
+    <text x="32" y="40" fill="#a63827" font-size="14" font-weight="bold" letter-spacing="2">05 / SUPPLIER RELIABILITY</text>
+    <g font-family="Georgia,serif" font-size="40" letter-spacing="-1.4">
+      <text x="32" y="96">The Missing</text>
+      <text x="32" y="139" font-style="italic" fill="#ad3926">Ingredient</text>
+    </g>
+    <g font-size="17">
+      <text x="32" y="185">Clover leads by one on timing.</text>
+      <text x="32" y="211">Count only full, on-time orders</text>
+      <text x="32" y="237">and Bell Meadow leads by three.</text>
+    </g>
+    <text x="32" y="284" font-size="14">Last Slice Pizzeria · Fictional data</text>
+    <path d="M342 26V290" stroke="#b7bdaf" stroke-dasharray="5 5"/>
+    <text x="372" y="40" font-size="18" font-weight="bold">Mozzarella orders over 12 Saturdays</text>
+    <g font-weight="bold" font-size="15">
+      <text x="372" y="79">On time</text>
+      <text x="372" y="187">On time and in full (OTIF)</text>
+    </g>
+    <path d="M498 90V153 M498 198V261" stroke="#82947f"/>
+    <path d="M594 90V153 M690 90V153 M786 90V153 M882 90V153 M594 198V261 M690 198V261 M786 198V261 M882 198V261" stroke="#b7bdaf" stroke-dasharray="4 3"/>
+    <g font-size="16">
+      <text x="372" y="112">Clover Dairy</text>
+      <text x="372" y="145">Bell Meadow</text>
+      <text x="372" y="220">Clover Dairy</text>
+      <text x="372" y="253">Bell Meadow</text>
+    </g>
+    <!-- A common baseline at x=498. Each order measures 32 units. -->
+    <g fill="#b63e2b">
+      <rect x="498" y="96" width="352" height="21" rx="3"/>
+      <rect x="498" y="204" width="224" height="21" rx="3"/>
+    </g>
+    <g fill="#345642">
+      <rect x="498" y="129" width="320" height="21" rx="3"/>
+      <rect x="498" y="237" width="320" height="21" rx="3"/>
+    </g>
+    <g font-size="17" font-weight="bold">
+      <text x="858" y="113" fill="#a63827">11</text>
+      <text x="827" y="146">10</text>
+      <text x="731" y="221" fill="#a63827">7</text>
+      <text x="827" y="254">10</text>
+    </g>
+    <g text-anchor="middle" font-size="14" fill="#526353">
+      <text x="498" y="284">0</text><text x="594" y="284">3</text>
+      <text x="690" y="284">6</text><text x="786" y="284">9</text>
+      <text x="882" y="284">12</text>
+    </g>
+  </g>
+</svg>

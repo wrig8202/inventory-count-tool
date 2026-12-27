@@ -1,0 +1,575 @@
+#suppliersApp {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#suppliersApp [hidden] {
+  display: none !important;
+}
+#suppliersApp [tabindex="-1"] {
+  outline: none;
+  scroll-margin-top: 12px;
+}
+#suppliersApp .hero {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7%;
+  padding: 44px 0 32px;
+}
+#suppliersApp h1 {
+  font-size: clamp(60px, 6.5vw, 90px);
+  line-height: 0.98;
+  margin-top: 16px;
+}
+#suppliersApp h2 {
+  margin-top: 10px;
+  text-wrap: balance;
+}
+#suppliersApp h3 {
+  font-size: 30px;
+  letter-spacing: -0.035em;
+}
+#suppliersApp .lead {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 43ch;
+}
+#suppliersApp .fine {
+  font-size: 13px;
+  color: #536452;
+}
+#suppliersApp .actions {
+  margin-top: 16px;
+}
+#suppliersApp .button[aria-pressed="false"] {
+  color: var(--ink);
+  background: transparent;
+  border-color: #a4afa0;
+}
+#suppliersApp .button[aria-pressed="false"]:hover,
+#suppliersApp .button.light:hover {
+  background: var(--sage);
+}
+#suppliersApp .button.red:hover {
+  background: #962c20;
+}
+#suppliersApp .button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.spRow,
+.spLinks,
+.spSelect {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.spLinks {
+  gap: 6px 20px;
+  margin-top: 14px;
+  justify-content: flex-start;
+}
+.spLinks button,
+.spLinks a {
+  border: 0;
+  background: none;
+  font: 600 14px/1.5 var(--sans);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 4px 0;
+}
+.spLinks button:hover,
+.spLinks a:hover {
+  color: var(--red);
+}
+.spArt {
+  border-radius: 220px 220px 8px 8px;
+  background: #e2e8d8;
+  padding: 0 6% 7%;
+  width: 100%;
+  max-width: 495px;
+  margin: auto;
+}
+.spArt svg {
+  display: block;
+  width: 100%;
+}
+#suppliersApp .receipt {
+  padding: 20px 24px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: -5%;
+}
+#suppliersApp .receipt-rule {
+  margin-top: 9px;
+  padding-top: 9px;
+}
+.spMono {
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+#spImport {
+  border: 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 0 0 18px;
+  margin: 0;
+  background: none;
+}
+#spImport summary {
+  cursor: pointer;
+  padding: 17px 0 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+#spImport p {
+  max-width: 80ch;
+}
+#spMessage:not(:empty) {
+  font-weight: bold;
+  margin-top: 16px;
+  color: var(--red);
+}
+.spSection {
+  padding: 52px 0;
+}
+.spIntro {
+  max-width: 76ch;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.spSelect {
+  font-size: 14px;
+  font-weight: bold;
+  gap: 10px;
+}
+.spSelect select {
+  font-size: 15px;
+  font-weight: normal;
+  padding: 8px 10px;
+  border: 1px solid #a5b29d;
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--ink);
+  min-height: 44px;
+}
+.spScore,
+.spLayout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 27px 0 0;
+}
+.spScore article,
+.spInputs,
+.spTable {
+  background: var(--white);
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.spMetric {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.spMetric small {
+  margin-left: 6px;
+  font-size: 13px;
+  color: #536452;
+  font-weight: 400;
+}
+.spTrack {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--sage);
+  margin-top: 6px;
+  overflow: hidden;
+}
+.spTrack div {
+  height: 100%;
+  background: #69826b;
+}
+.spOTIF {
+  font-weight: bold;
+}
+.spOTIF b {
+  font: bold 24px/1.2 var(--serif);
+}
+.spOTIF .spTrack {
+  height: 13px;
+}
+.spOTIF .spTrack div {
+  background: var(--ink);
+}
+.spTotals {
+  margin: 19px 0 5px;
+  padding-top: 13px;
+  border-top: 1px dashed #a9b4a2;
+  font-size: 15px;
+}
+.spTotals strong {
+  color: var(--red);
+}
+.spLedgerHead {
+  margin: 42px 0 22px;
+}
+.spHistory {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.spDays {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 5px;
+}
+.spDays button {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  color: #2e4d37;
+  border-radius: 4px;
+  background: #e3ebdc;
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 12px 0;
+}
+.spDays button b {
+  font-size: 14px;
+}
+.spDays button.spMiss {
+  background: #f6ded3;
+  color: #922b1c;
+}
+.spDays button.spExtra {
+  background: #f6e9bc;
+  color: #725214;
+}
+.spDays button:hover {
+  border-color: currentColor;
+}
+.spDays button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 0;
+}
+.spDays button[aria-pressed="true"]:focus-visible {
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 2px;
+}
+#spDetail {
+  margin-top: 20px;
+  padding: 22px 26px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink);
+}
+#spDetail .spMono {
+  letter-spacing: 0.08em;
+}
+#spDetail dl {
+  border-block: 1px dashed #aeb8a7;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 14px 0;
+  margin: 12px 0;
+  gap: 14px 8px;
+}
+#spDetail dt {
+  font-size: 13px;
+  color: #536452;
+}
+#spDetail dd {
+  margin: 0;
+  font-weight: bold;
+}
+.spLayout {
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.3fr);
+  align-items: stretch;
+}
+.spInputs {
+  background: var(--sage);
+}
+.spInputs label {
+  font-weight: bold;
+  font-size: 15px;
+}
+.spInputs output {
+  font: bold 24px var(--serif);
+}
+.spInputs input[type="range"] {
+  accent-color: var(--ink);
+  width: 100%;
+  cursor: pointer;
+  min-height: 30px;
+  padding: 0;
+  margin: 6px 0 0;
+  background: transparent;
+  border: 0;
+  display: block;
+}
+.spInputs .fine + .spRow,
+.spInputs .spSelect {
+  margin-top: 19px;
+}
+#spCosts {
+  border-collapse: collapse;
+  width: 100%;
+  line-height: 1.4;
+  font-size: 15px;
+}
+#spCosts th,
+#spCosts td {
+  text-align: right;
+  color: var(--ink);
+  padding: 9px 0 9px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  background: none;
+}
+#spCosts th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+#spCosts tbody th {
+  font-weight: 400;
+}
+#spCosts thead th {
+  font-weight: bold;
+}
+#spCosts tbody tr:last-child > * {
+  font-weight: bold;
+  border: 0;
+  font-size: 17px;
+  padding-bottom: 4px;
+}
+#spAdvice {
+  background: var(--ink);
+  color: var(--white);
+  padding: clamp(24px, 3.25vw, 44px);
+  margin: 22px 0;
+  border-radius: 7px;
+}
+#spAdvice .eyebrow {
+  color: #ead7ac;
+}
+#spAdvice h3 {
+  margin: 10px 0 0;
+  font-size: clamp(32px, 4.2vw, 51px);
+  color: var(--white);
+}
+#spAdvice p {
+  line-height: 1.6;
+  max-width: 80ch;
+}
+#spAdvice p:last-child {
+  font-weight: bold;
+  color: #f5e6c3;
+}
+.spBack {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 28px;
+}
+.spBack button {
+  margin-left: auto;
+}
+@media (max-width: 1000px) {
+  .spHistory {
+    grid-template-columns: 1fr;
+  }
+  #suppliersApp .hero {
+    gap: 4%;
+  }
+  #suppliersApp .button {
+    padding-inline: 14px;
+  }
+  .spScore,
+  .spLayout {
+    gap: 14px;
+  }
+  .spLayout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+@media (max-width: 840px) {
+  #suppliersApp .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 32px;
+  }
+  #suppliersApp h1 {
+    font-size: clamp(45px, 11vw, 72px);
+  }
+  #suppliersApp .lead {
+    font-size: 17px;
+    max-width: 60ch;
+  }
+  .spArt {
+    padding: 0 5% 32px;
+  }
+  .spDays {
+    grid-template-columns: repeat(min(6, var(--cols)), 1fr);
+    gap: 7px;
+  }
+  .spDays[style="--cols:8"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #spDetail dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .spLayout {
+    grid-template-columns: 1fr;
+  }
+  .spSection {
+    padding: 36px 0;
+  }
+  .spSection > .spRow {
+    gap: 18px;
+  }
+}
+@media (max-width: 710px) {
+  .spScore {
+    grid-template-columns: 1fr;
+  }
+  .spSection h3 {
+    font-size: 25px;
+  }
+  .spScore article {
+    padding: 18px;
+  }
+  .spMetric {
+    margin-top: 12px;
+  }
+  .spDays {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .spDays button {
+    padding: 8px 0;
+  }
+  .spHistory {
+    margin-bottom: 18px;
+  }
+  .spBack button {
+    margin-left: 0;
+  }
+  #spDetail {
+    padding: 18px 16px;
+  }
+  #spDetail dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .spTable {
+    padding: 14px;
+  }
+  #spCosts,
+  #spCosts tbody tr:last-child > * {
+    font-size: 14px;
+  }
+  #spCosts td,
+  #spCosts th {
+    padding-left: 5px;
+  }
+  #suppliersApp .receipt {
+    padding: 15px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .spArt .spRow {
+    gap: 3px 7px;
+  }
+  .spArt .spMono {
+    font-size: 10px;
+    letter-spacing: 0.07em;
+  }
+}
+@media (max-width: 420px) {
+  .spTable {
+    padding: 10px;
+  }
+  #spCosts,
+  #spCosts tbody tr:last-child > * {
+    font-size: 13px;
+  }
+  .spArt .receipt-rule {
+    flex-direction: column;
+    align-items: start;
+  }
+  #suppliersApp .actions {
+    gap: 9px;
+  }
+  #suppliersApp .button {
+    width: 100%;
+  }
+  .spSelect select {
+    font-size: 16px;
+  }
+  .spIntro {
+    font-size: 16px;
+  }
+}
+
+.spMetric small {
+  display: inline;
+}
+.spSelect select {
+  width: auto;
+}
+.spPlot {
+  margin-top: 16px;
+}
+.spPlot svg {
+  display: block;
+  width: 100%;
+  margin: 5px auto 0;
+}
+.spPlot text {
+  fill: #536452;
+  font:
+    12px Arial,
+    sans-serif;
+}
+.spDays button {
+  grid-template-rows: auto auto minmax(15px, auto);
+  padding-inline: 2px;
+}
+.spDays button span:last-child {
+  font-size: 11px;
+}
+#spFast,
+.spReturn {
+  display: none;
+}
+@media (max-width: 840px) {
+  .spReturn {
+    display: flex;
+  }
+  #spFast {
+    display: block;
+    scroll-margin-top: 12px;
+    background: var(--ink);
+    color: var(--white);
+    padding: 12px 15px;
+    font: 22px/1.2 var(--serif);
+    margin-bottom: 16px;
+    border-radius: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .spDays button span:last-child {
+    font-size: 10px;
+  }
+}
