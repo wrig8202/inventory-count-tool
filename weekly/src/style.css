@@ -1,0 +1,792 @@
+#weeklyApp {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#weeklyApp [hidden] {
+  display: none !important;
+}
+#weeklyApp [tabindex="-1"] {
+  outline: none;
+  scroll-margin-top: 12px;
+}
+#weeklyApp .hero {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6%;
+  padding: 46px 0;
+}
+#weeklyApp h1 {
+  font-size: clamp(62px, 6.8vw, 92px);
+  line-height: 0.96;
+  margin-top: 18px;
+}
+#weeklyApp h2 {
+  margin-top: 8px;
+  text-wrap: balance;
+}
+#weeklyApp h3 {
+  font-size: 29px;
+  letter-spacing: -0.035em;
+}
+#weeklyApp .lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 44ch;
+}
+#weeklyApp .fine {
+  font-size: 13px;
+  color: #50644f;
+}
+.wkChoices,
+.wkRow,
+.wkLinks,
+.wkField,
+.wkForward,
+.wkLegend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  justify-content: space-between;
+}
+.wkChoices {
+  gap: 8px;
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+#weeklyApp .button {
+  padding: 12px 16px;
+}
+#weeklyApp .button.red:hover {
+  background: #982f1f;
+}
+#weeklyApp .wkChoices button {
+  font-size: 14px;
+  flex: 1 1 auto;
+  padding-inline: 12px;
+}
+#weeklyApp .wkChoices button[aria-pressed="false"] {
+  background: var(--white);
+  color: var(--ink);
+  border-color: #adbcaa;
+}
+#weeklyApp .wkChoices button[aria-pressed="false"]:hover {
+  background: var(--sage);
+}
+.wkLinks {
+  justify-content: flex-start;
+  gap: 6px 22px;
+  margin-top: 14px;
+}
+.wkLinks a,
+.wkLinks button {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font: 600 14px/1.5 var(--sans);
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wkLinks button:not(:disabled):hover,
+.wkLinks a:hover {
+  color: var(--red);
+}
+.wkArt {
+  background: #e2e8d8;
+  max-width: 490px;
+  border-radius: 210px 210px 8px 8px;
+  width: 100%;
+  margin: auto;
+  padding: 18px 5% 7%;
+}
+.wkArt svg {
+  display: block;
+  width: 100%;
+}
+#weeklyApp .receipt {
+  padding: 20px 24px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+#weeklyApp .receipt-rule {
+  margin: 9px 0 0;
+  padding: 9px 0 0;
+}
+.wkKicker {
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wkTotal {
+  padding-top: 12px;
+  border-top: 1px dashed #b2bdab;
+  margin-top: 8px;
+  font-weight: bold;
+}
+.wkTotal b {
+  font: italic bold 30px/1.1 var(--serif);
+  color: var(--red);
+}
+#wkDesk {
+  padding: 24px 0 38px;
+}
+.wkTabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 5px;
+  border: 1px solid #cdd6c6;
+  background: #e7eade;
+  gap: 6px;
+  border-radius: 7px;
+}
+.wkTabs button {
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  border-radius: 4px;
+  font-weight: bold;
+  line-height: 1.4;
+  min-height: 50px;
+  padding: 9px 6px;
+  font-size: 15px;
+}
+.wkTabs span {
+  font: italic 19px/1.1 var(--serif);
+  margin-right: 8px;
+}
+.wkTabs button:hover {
+  background: var(--white);
+}
+.wkTabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+.wkTabs button[aria-pressed="true"] span {
+  color: #f8d49e;
+}
+#wkFilters {
+  padding: 21px 0;
+  border-bottom: 1px solid var(--line);
+  justify-content: flex-start;
+  gap: 18px 28px;
+}
+.wkField {
+  font-size: 14px;
+  font-weight: bold;
+  gap: 10px;
+}
+.wkField select {
+  background: var(--white);
+  color: var(--ink);
+  width: auto;
+  font-size: 15px;
+  min-height: 44px;
+  font-weight: 400;
+  border: 1px solid #a4b29e;
+  border-radius: 5px;
+  padding: 8px 12px;
+}
+.wkScope {
+  font-size: 13px;
+  text-align: right;
+  color: #50644f;
+  margin-left: auto;
+}
+.wkScope b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+#wkCompare,
+#wkSim,
+#wkActuals {
+  padding-top: 30px;
+}
+.wkIntro {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.62;
+  max-width: 79ch;
+}
+.wkHead {
+  margin: 31px 0 17px;
+  align-items: baseline;
+}
+#weeklyApp table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 15px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #ced6c6;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--white);
+}
+#weeklyApp th,
+#weeklyApp td {
+  padding: 12px 4px;
+  font-size: inherit;
+  text-align: center;
+  font-weight: normal;
+  color: var(--ink);
+  border: none;
+  background: none;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+#weeklyApp tr:not(:first-child) > *,
+#weeklyApp tbody tr:first-child > *,
+#weeklyApp tfoot th,
+#weeklyApp tfoot td {
+  border-top: 1px solid #e0e5dc;
+}
+#weeklyApp th,
+#weeklyApp tfoot td {
+  font-weight: bold;
+}
+#weeklyApp th:first-child {
+  text-align: left;
+  width: 17%;
+  padding-left: 18px;
+}
+#weeklyApp thead th,
+#weeklyApp tfoot tr > *,
+#weeklyApp .wkDiff > * {
+  background: #e9eee3;
+}
+#weeklyApp .wkDiff td {
+  font-weight: bold;
+}
+#weeklyApp #wkOrders td:last-child {
+  font-weight: bold;
+  border-left: 1px solid var(--line);
+}
+#weeklyApp th button,
+#weeklyApp td button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  min-height: 46px;
+  border-radius: 4px;
+  padding: 5px 0;
+}
+#weeklyApp th button span,
+#weeklyApp td button span {
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+  font-weight: 400;
+}
+#weeklyApp thead th:has(button) {
+  padding: 5px 2px;
+}
+#weeklyApp th button:hover,
+#weeklyApp td button:hover {
+  box-shadow: inset 0 0 0 2px #637e63;
+}
+#weeklyApp th button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+#weeklyApp th button:focus-visible,
+#weeklyApp td button:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--red);
+}
+#weeklyApp td.wkFocus {
+  box-shadow:
+    inset 1px 0 #8fa68c,
+    inset -1px 0 #8fa68c;
+  background: #edf2e9;
+}
+#weeklyApp .wkUp {
+  background: #cfe2d0;
+  color: #214c32;
+  font-weight: bold;
+}
+#weeklyApp .wkDown {
+  background: #f9e0d5;
+  color: #942e1b;
+  font-weight: bold;
+}
+#wkDetail {
+  border-left: 4px solid var(--ink);
+  background: #fffdf7;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 20px 36px;
+  align-items: center;
+  padding: 20px 25px;
+  margin-top: 17px;
+}
+#wkDetail h3 {
+  margin-top: 6px;
+}
+#wkDetail p {
+  margin-top: 6px;
+}
+.wkList .wkRow {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 0.7fr;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.wkList .wkRow b,
+.wkList .wkRow strong {
+  text-align: right;
+}
+.wkList .wkRow + .wkRow {
+  border-top: 1px dashed #aeb8a7;
+}
+.wkForward {
+  margin: 20px 0;
+  gap: 16px 22px;
+}
+.wkForward p {
+  margin: 0;
+  flex: 1 1 40%;
+  max-width: 65ch;
+}
+.wkFiles {
+  border-top: 1px solid #c6cebf;
+  padding-top: 26px;
+  margin-top: 32px;
+}
+#weeklyApp details {
+  background: transparent;
+  border: 0;
+  border-top: 1px dashed #bac7b3;
+  padding: 16px 0 0;
+  margin-top: 20px;
+  font-size: 15px;
+}
+#weeklyApp summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+#weeklyApp details p {
+  max-width: 84ch;
+}
+.wkBack {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 30px;
+}
+.wkBack button {
+  margin-left: auto;
+}
+.wkControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+.wkSliders,
+#wkImpact,
+#wkChart {
+  padding: clamp(18px, 2.5vw, 30px);
+  background: var(--white);
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+.wkSliders label {
+  font-weight: bold;
+  font-size: 15px;
+}
+.wkSliders output {
+  font: bold 22px/1.2 var(--serif);
+}
+.wkSliders input[type="range"] {
+  accent-color: var(--ink);
+  width: 100%;
+  cursor: pointer;
+  min-height: 28px;
+  padding: 0;
+  margin: 5px 0 0;
+  background: none;
+  border: 0;
+  display: block;
+}
+.wkSliders .fine + .wkRow {
+  margin-top: 16px;
+}
+#wkImpact {
+  background: #f7e3d8;
+  border-color: #edc9b8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #792818;
+}
+#weeklyApp #wkImpact h3 {
+  font-size: clamp(27px, 3.15vw, 40px);
+  color: inherit;
+  margin-top: 12px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+#wkImpact p {
+  line-height: 1.55;
+  font-size: 16px;
+  margin: 12px 0 0;
+}
+#wkImpact .wkRow {
+  margin-top: 18px;
+  border-top: 1px dashed currentColor;
+  padding-top: 12px;
+}
+#wkImpact.wkClear {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+#wkChart svg {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+}
+#wkChart text {
+  font: 13px var(--sans);
+  fill: var(--ink);
+}
+.wkLegend {
+  justify-content: center;
+  font-size: 14px;
+  gap: 12px 20px;
+  margin-bottom: 10px;
+}
+.wkLegend span:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 22px;
+  border-top: 3px solid var(--ink);
+  margin-right: 7px;
+}
+.wkLegend span + span:before {
+  border-top: 3px dashed var(--red);
+}
+#wkNumbers table {
+  margin-top: 10px;
+}
+#weeklyApp #wkGrid td {
+  padding: 5px 4px;
+}
+#weeklyApp #wkGrid td button {
+  font-size: 19px;
+  font-weight: bold;
+  min-height: 56px;
+}
+#weeklyApp #wkGrid td button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+#weeklyApp #wkGrid .wkUnknown {
+  background: repeating-linear-gradient(135deg, #f7f3e9 0 5px, #eeebe0 5px 7px);
+}
+#weeklyApp #wkLog th:first-child {
+  width: 20%;
+}
+#weeklyApp #wkLog tr > *:last-child {
+  width: 32%;
+  text-align: left;
+  padding-left: 14px;
+}
+#weeklyApp #wkLog td span {
+  display: block;
+}
+.wkAnnotation {
+  background: var(--sage);
+  border-left: 4px solid var(--ink);
+  padding: 17px 22px;
+  margin: 14px 0 15px;
+  font-size: 16px;
+}
+@media (max-width: 970px) {
+  #weeklyApp .hero {
+    gap: 4%;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  #weeklyApp .wkChoices button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .wkScope {
+    text-align: left;
+  }
+  .wkSliders label {
+    font-size: 14px;
+  }
+  #weeklyApp th:first-child {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 840px) {
+  #weeklyApp .hero {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding: 36px 0;
+  }
+  #weeklyApp h1 {
+    font-size: clamp(54px, 11vw, 75px);
+  }
+  #weeklyApp .lead {
+    max-width: 60ch;
+    font-size: 17px;
+  }
+  .wkArt {
+    padding: 8px 5% 29px;
+  }
+  #weeklyApp .wkChoices button {
+    font-size: 14px;
+  }
+  .wkScope {
+    margin: 0;
+    font-size: 13px;
+  }
+  .wkScope b {
+    display: inline;
+    margin-left: 8px;
+  }
+  #wkFilters {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #weeklyApp table {
+    font-size: 14px;
+  }
+  .wkControls {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .wkSliders {
+    padding: 18px 20px;
+  }
+  #wkImpact .wkRow {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  #wkImpact p {
+    font-size: 15px;
+  }
+  #wkDetail {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 20px;
+  }
+  .wkList .wkRow {
+    font-size: 14px;
+  }
+  .wkTabs button {
+    font-size: 14px;
+  }
+  .wkTabs span {
+    display: block;
+    font-size: 16px;
+    margin: 0 0 2px;
+  }
+}
+@media (max-width: 600px) {
+  #weeklyApp .wkChoices button {
+    font-size: 13px;
+    flex: 1 1 42%;
+  }
+  #weeklyApp .receipt {
+    font-size: 13px;
+    padding: 13px 15px;
+  }
+  .wkArt .wkKicker {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    gap: 5px;
+  }
+  .wkField {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+  .wkField label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .wkField select {
+    font-size: 16px;
+    width: 100%;
+    padding: 9px 5px;
+  }
+  .wkTabs {
+    gap: 3px;
+    padding: 3px;
+  }
+  .wkTabs button {
+    font-size: 13px;
+    line-height: 1.25;
+    padding: 7px 4px;
+  }
+  .wkTabs span {
+    font-size: 15px;
+  }
+  #wkCompare,
+  #wkSim,
+  #wkActuals {
+    padding-top: 22px;
+  }
+  #wkDesk {
+    padding-top: 15px;
+  }
+  .wkIntro {
+    font-size: 16px;
+  }
+  #weeklyApp h3 {
+    font-size: 25px;
+  }
+  .wkHead {
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  #weeklyApp table {
+    font-size: 13px;
+  }
+  #weeklyApp th,
+  #weeklyApp td {
+    padding: 9px 1px;
+  }
+  #weeklyApp th:first-child {
+    padding-left: 5px;
+    width: 19%;
+  }
+  #weeklyApp #wkOrders th,
+  #weeklyApp #wkNumbers th {
+    font-size: 11.5px;
+  }
+  #weeklyApp #wkOrders th:last-child {
+    width: 11%;
+  }
+  #weeklyApp th button span,
+  #weeklyApp td button span {
+    font-size: 12px;
+  }
+  #weeklyApp #wkGrid th:first-child {
+    width: 25%;
+  }
+  #weeklyApp #wkGrid td {
+    padding: 3px 2px;
+  }
+  #weeklyApp #wkGrid td button {
+    font-size: 16px;
+  }
+  #weeklyApp #wkGrid td button span {
+    font-size: 11px;
+  }
+  #weeklyApp #wkLog tr > *:last-child {
+    padding-left: 4px;
+    width: 34%;
+    font-size: 12px;
+  }
+  .wkAnnotation {
+    font-size: 15px;
+    padding: 14px 15px;
+  }
+  #wkChart {
+    padding: 14px 8px;
+  }
+  .wkLegend {
+    font-size: 12px;
+  }
+  .wkForward .button,
+  .wkFiles .button {
+    width: 100%;
+  }
+  .wkForward p {
+    flex: 1 1 100%;
+  }
+  .wkBack button {
+    margin-left: 0;
+  }
+}
+@media (max-width: 380px) {
+  #weeklyApp table {
+    font-size: 12px;
+  }
+  #weeklyApp #wkOrders th,
+  #weeklyApp #wkNumbers th {
+    font-size: 10.5px;
+  }
+  #weeklyApp .wkList .wkRow {
+    font-size: 13px;
+  }
+  .wkSliders .wkRow {
+    gap: 4px;
+  }
+  .wkField select {
+    font-size: 14px;
+  }
+  #weeklyApp #wkLog tr > *:last-child {
+    font-size: 11px;
+  }
+  .wkSliders output {
+    font-size: 19px;
+  }
+  #weeklyApp #wkGrid th:first-child {
+    width: 26%;
+  }
+  #weeklyApp #wkGrid th:first-child {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 840px) {
+  #wkFilters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 12px;
+  }
+  .wkScope {
+    grid-column: 1/-1;
+  }
+  .wkField {
+    display: block;
+    min-width: 0;
+  }
+  .wkField label {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .wkField select {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+  }
+}
+@media (max-width: 380px) {
+  #wkFilters {
+    gap: 9px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .wkField select {
+    padding-inline: 3px;
+    font-size: 14px;
+  }
+  #weeklyApp #wkGrid th:first-child {
+    width: 27%;
+  }
+}
+#weeklyApp #wkOrders td.wkUp {
+  background: #cfe2d0;
+}
+#weeklyApp #wkOrders td.wkDown {
+  background: #f9e0d5;
+}

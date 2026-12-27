@@ -35,16 +35,21 @@
     const accuracy = !pick("#accuracyApp").hidden;
     const receiving = !pick("#bay").hidden;
     const suppliers = !pick("#suppliersApp").hidden;
-    const story = !receiving && !accuracy && !suppliers && (!location.hash || location.hash === "#overview");
+    const weekly = !pick("#weeklyApp").hidden;
+    const inCase = accuracy || receiving || suppliers || weekly;
+    const story = !inCase && (!location.hash || location.hash === "#overview");
     doc.body.classList.toggle("showStory", story);
-    doc.body.classList.toggle("showAccuracy", accuracy || receiving || suppliers);
+    doc.body.classList.toggle("showAccuracy", inCase);
     pick("#story").hidden = !story;
-    for (const [key, active] of Object.entries({ accuracy, receiving, suppliers })) {
+    for (const [key, active] of Object.entries({ accuracy, receiving, suppliers, weekly })) {
       const link = pick(`#seriesNav [href="#${key}"]`);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
-    if (suppliers) {
+    if (weekly) {
+      doc.title = "The Friday Effect · Last Slice · Olivia N. Wright";
+      window.activateWeekly();
+    } else if (suppliers) {
       doc.title = "The Missing Ingredient · Last Slice · Olivia N. Wright";
       window.activateSuppliers();
     } else if (receiving) {
