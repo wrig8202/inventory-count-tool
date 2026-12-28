@@ -52,6 +52,22 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
       assert.equal(await el("#maker a").last().getAttribute("href"), "https://oliviawright.me/contact/");
       await p.keyboard.press("Escape");
       await el("#maker").waitFor({ state: "hidden" });
+      // The last pickup is a reversible trial. It must never change the seven decisions.
+      const tryPickup = async (before, after, price) => {
+        const loads = () => el("#win .then strong").allTextContents();
+        const recorded = await el("#record").innerText();
+        assert.deepEqual(await loads(), before);
+        await click("#ticket301");
+        assert.equal(await el("#ticket301").getAttribute("aria-pressed"), "true");
+        assert.deepEqual(await loads(), after);
+        assert.ok((await el("#promise").innerText()).includes(price));
+        assert.equal(await el("#record").innerText(), recorded);
+        await fit();
+        await click("#ticket301");
+        assert.equal(await el("#ticket301").getAttribute("aria-pressed"), "false");
+        assert.deepEqual(await loads(), before);
+        assert.equal(await el("#record").innerText(), recorded);
+      };
       // A casual visitor can finish the entire story with just two taps per stop.
       for (let j = 0; j < 7; j++) {
         await el("#menu option[value='" + j + "']:checked").waitFor({ state: "attached" });
@@ -63,8 +79,10 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
         await click("#next");
       }
       await el("#win").waitFor();
-      assert.match(await el("#win").innerText(), /You just practiced industrial engineering/);
+      assert.match(await el("#win").innerText(), /one more pizza for pickup at Old Town/);
       assert.match(await el("#promise").innerText(), /\$60/);
+      assert.match(await el('#record a[href="#owner-2"]').innerText(), /runs out at 7 PM/);
+      await tryPickup(["150 / 160", "150 / 160"], ["151 / 160", "150 / 160"], "$60");
       await click("#restart");
       await el("#hint").waitFor();
       await el("#menu").selectOption("7");
@@ -89,7 +107,8 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
         if (j === 3) {
           await assertLate();
           async function assertLate() {
-            assert.match(await el("#finding").innerText(), /Unload flour/);
+            assert.match(await el("#finding").innerText(), /door sits idle/);
+            assert.match(await el("#because").innerText(), /unload flour/);
             assert.match(await el("#rows").innerText(), /18 min/);
           }
           await el("#switcher").selectOption("0");
@@ -151,6 +170,14 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
       await fit();
       assert.match(await el("#finalIntro").innerText(), /all seven/);
       assert.match(await el("#promise").innerText(), /\$50/);
+      assert.match(await el('#record a[href="#owner-2"]').innerText(), /pickup covers dinner/);
+      assert.match(await el('#record a[href="#owner-5"]').innerText(), /\$21 less/);
+      await tryPickup(["160 / 160", "140 / 160"], ["160 / 160", "141 / 160"], "$51");
+      await click("#ticket301");
+      await p.reload();
+      await el("#win").waitFor();
+      assert.equal(await el("#riverSlots").innerText(), "140 / 160");
+      assert.equal(await el("#record a").count(), 7);
       await el('#record a[href="#owner-5"]').click();
       assert.equal(await el("#switcher").inputValue(), "4.75");
       await p.goBack();

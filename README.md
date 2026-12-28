@@ -1,12 +1,14 @@
 # Last Slice Pizzeria
 
-An interactive story by [Olivia N. Wright](https://oliviawright.me), industrial engineer · v2.9.0
+An interactive story by [Olivia N. Wright](https://oliviawright.me), industrial engineer · v2.10.0
 
 **Congratulations. You own a pizza shop.** It’s Friday. Your records say 112 kg of ingredients. Your crew counted 113 kg. Ready to open?
 
 [**Run Last Slice →**](https://wrig8202.github.io/inventory-count-tool/) · [Explore all seven projects](https://wrig8202.github.io/inventory-count-tool/#overview)
 
 Make a call and see what happens. Follow the story from your first dinner rush to opening a second kitchen. You can try a full simulation at any point and use **Your story** to return. Revisit your choices in [your shift book](https://wrig8202.github.io/inventory-count-tool/#owner-end).
+
+After the seventh call, the phone rings again. Can you take Order 301 for pickup at Old Town? Try it in the shift book, then change the split to see which deliveries have to move.
 
 ## Explore the Shop
 
@@ -56,7 +58,7 @@ I designed the workflow, defined the inventory and forecasting rules, and tested
 
 Open [index.html](index.html) from a downloaded copy of this repository. The connected experience works offline as a single file, without an account, server or build step. The seven standalone entry points are [count/index.html](count/index.html), [forecast/index.html](forecast/index.html), [accuracy/index.html](accuracy/index.html), [receiving/index.html](receiving/index.html), [suppliers/index.html](suppliers/index.html), [weekly/index.html](weekly/index.html) and [network/index.html](network/index.html).
 
-Your shift book keeps choices in this tab when session storage is available. Sharing a chapter link opens the example without sharing your choices. From dinner onward, you can open the full tool with your story choices. When a different trial is open, choose whether to resume it or use your story. The receiving decision and van delay determine when the cheese is ready for the supplier comparison. A direct start at 05 uses a labeled noon sample. Restarting the story leaves count drafts intact.
+Your shift book keeps choices in this tab when session storage is available. Sharing a chapter link opens the example without sharing your choices. From dinner onward, you can open the full tool with your story choices. When a different trial is open, choose whether to resume it or use your story. The receiving decision and van delay determine when the cheese is ready for the supplier comparison. A direct start at 05 uses a labeled noon sample. Order 301 is a trial. It leaves your seven decisions intact and resets when you reload the page. Restarting the story leaves count drafts intact.
 
 A complete [count](https://wrig8202.github.io/inventory-count-tool/count/) can supply the [forecast](https://wrig8202.github.io/inventory-count-tool/forecast/) and the receiving board. A complete assisted count can also start the [accuracy review](accuracy/index.html). To work across standalone tools, export the count CSV and choose **Import count CSV** in the forecast, or try the [sample opening](forecast/examples/opening-count-v2.csv). The forecast accepts earlier exports. The accuracy report needs version 2 to verify scope and completion.
 
@@ -64,7 +66,7 @@ Use fictional data. The browser stores count drafts and snapshots locally. Expor
 
 ## Build and Verify
 
-The [owner story](portfolio/owner.html) is embedded by [the owner build script](scripts/owner.cjs). The [social image script](scripts/share.cjs) renders the shop illustration for link previews with Chromium. The [navigation script](scripts/strip.cjs) connects the detailed tools. Click the byline for my role and the design choices behind the project. The [owner walkthrough test](tests/owner.cjs) checks the story, return links, forecast reload, late delivery, supplier pricing, capacity plan and shift book at three screen widths.
+The [owner story](portfolio/owner.html) is embedded by [the owner build script](scripts/owner.cjs). The [social image script](scripts/share.cjs) renders the shop illustration for link previews with Chromium. The [navigation script](scripts/strip.cjs) connects the detailed tools. Click the byline for my role and the design choices behind the project. The [owner walkthrough test](tests/owner.cjs) checks the story, return links, forecast reload, late delivery, supplier pricing, capacity plan, both Order 301 outcomes and the shift book at three screen widths.
 
 Edit the [landing page](portfolio/), [count source](count/src/), [forecast source](forecast/src/), [accuracy source](accuracy/src/), [receiving source](receiving/src/), [supplier source](suppliers/src/), [weekly source](weekly/src/) or [capacity source](network/src/), then regenerate the eight HTML files with Node.js 20 or newer. The [build scripts](scripts/) embed the models and interface in each page. The original `demo.html` and `project-writeup.html` links still open the count and its design notes.
 

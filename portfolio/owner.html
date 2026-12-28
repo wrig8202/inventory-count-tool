@@ -220,6 +220,26 @@ details[open] summary::after{content:"−"}
 #trialInfo{margin:12px 0;font-size:14px;color:var(--muted)}
 #trialInfo + #trail{flex-wrap:wrap}
 #trialInfo:not([hidden]) + #trail #full{color:#286143}
+#finish{max-width:690px;margin-top:clamp(20px,4vh,38px)}
+#finish h1{font-size:clamp(37px,5.2vw,60px);line-height:1.04}
+#win{padding:clamp(18px,4vw,30px);overflow-wrap:anywhere}
+#win .callout{font:italic clamp(24px,3.6vw,34px)/1.17 var(--type);margin:0 0 20px;color:#ffdf9a;letter-spacing:-.02em;text-wrap:pretty}
+.then{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.8em),1fr));padding:15px 0 16px;gap:14px;border-block:1px dashed #9aad96}
+.then strong{font:700 clamp(19px,4vw,29px)/1.25 "Courier New",monospace;letter-spacing:-.04em;margin:4px 0}
+#win .then span{color:#e3edde}
+#ticket301{background:var(--paper);color:var(--ink);border:0;border-radius:5px;min-height:46px;font-weight:bold;font-size:16px;padding:10px 15px;margin:15px 14px 0 0;max-width:100%}
+#win a{display:inline-block;color:var(--white);padding:12px 0;font-size:15px}
+#win :focus-visible{outline-color:#ffdf9a}
+#loop{margin:24px 0 22px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#loop p{font-size:16px;margin:9px 0}
+#loop details summary{color:var(--ink)}
+#record a{align-items:start;gap:10px}
+#record small{margin-top:3px}
+#record .outcome{font-size:14px;display:block;font-weight:normal;color:var(--ink);margin-top:3px}
+#record .outcome.risk{color:var(--red)}
+#stage:has(#hint[hidden]) .options{margin-top:18px}
+#delta{border-color:var(--ink)}
+@media(max-width:460px){#win a{display:block}#ticket301{width:100%;margin-right:0}#win a{text-align:center}#win{padding-bottom:9px}}
 </style>
 </head>
 <body>
@@ -233,8 +253,8 @@ details[open] summary::after{content:"−"}
 <dialog id="maker" aria-labelledby="makerTitle">
  <div class="line"><span class="kicker">Behind Last Slice</span><form method="dialog"><button autofocus>Close</button></form></div>
  <h2 id="makerTitle">I’m Olivia Wright, <em>an industrial engineer.</em></h2>
- <p>On a plant floor, I walked the same route as the person counting inventory. If a total looked wrong, we had to retrace our steps. Could the next person find the gap without taking that walk again?</p>
- <p>That’s why every count here keeps its location. It’s also why you can follow a single case of cheese from a shelf to a decision about dinner.</p>
+ <p>On a plant floor, I walked the same route as the person counting inventory. If a total looked wrong, we had to retrace our steps.</p>
+ <p>I wanted to save the next person that second walk. That’s why every count here tells you which shelf to check.</p>
  <p>I designed the seven workflows and the rules behind them, drawing on my work in inventory and capacity planning. I used AI to help build and test the tools. The shop and its numbers are fictional.</p>
  <div class="nav"><a href="https://oliviawright.me/2025/09/02/tactical-capacity-planning-bridging-strategy-operations/" target="_blank" rel="noopener">My planning work</a><a href="https://oliviawright.me/contact/" target="_blank" rel="noopener">Contact me</a></div>
 </dialog>
@@ -242,20 +262,32 @@ details[open] summary::after{content:"−"}
 <span id="position" hidden></span>
 <main id="finish" hidden>
 <div class="kicker">Last Slice / Your shift book</div>
-<h1 id="finalTitle" tabindex="-1">Look how far <em>you’ve come.</em></h1>
+<h1 id="finalTitle" tabindex="-1">Your <em>shift book.</em></h1>
 <section class="epilogue" id="win">
-<div class="then"><div><span>Where you started</span><strong>1 shop</strong>Eight kilos of cheese missing.</div><div><span>Where you finished</span><strong>2 shops</strong>300 customers counting on you.</div></div>
-<p id="promise"></p>
-<p>You counted stock, kept dinner moving, chose a dairy and split orders across town.</p>
-<h2>You just practiced industrial engineering.</h2>
+ <p class="callout">“Can I get one more pizza for pickup at Old Town?”</p>
+ <div class="then">
+  <div><span>Old Town</span><strong id="oldSlots"></strong><span id="oldSpare"></span></div>
+  <div><span>Riverside</span><strong id="riverSlots"></strong><span id="riverSpare"></span></div>
+ </div>
+ <div role="status" aria-atomic="true"><p id="promise"></p></div>
+ <button id="ticket301" type="button" aria-pressed="false">Try the extra pickup</button>
+ <a href="#owner-7">Change the split</a>
+</section>
+<section id="loop" hidden>
+ <h2>Remember that extra kilo?</h2>
+ <p>On Friday, extra sauce hid a shortage of cheese. Tonight, twenty spare spaces across two shops can hide a full oven at Old Town. In both cases, the total was right.</p>
+ <details><summary>Olivia’s field notes</summary>
+ <p>When I’m working on a capacity plan, I want to know which orders can move before I start shifting them around. At Last Slice, I can send a delivery across town. I can’t send someone waiting at the counter with it.</p></details>
 </section>
 <p id="finalIntro"></p>
 <a id="resume" class="btn" hidden>Pick up where you left off →</a>
-<section id="about"><h2>From my plant floor to your pizza shop</h2>
-<p>I’m Olivia Wright, an industrial engineer. I’ve walked the floor to check stock and worked with engineers, schedulers and logistics teams to plan what different plants could deliver. I built Last Slice so you could make those calls yourself.</p>
-<div class="nav"><a href="https://oliviawright.me/2025/09/02/tactical-capacity-planning-bridging-strategy-operations/" target="_blank" rel="noopener">My planning work</a><a href="#overview">Explore the seven projects</a></div></section>
 <h2>Your decisions</h2>
 <div id="record"></div>
+<section id="about">
+ <h2>Why I built Last Slice</h2>
+ <p>I’ve counted inventory on a plant floor and worked with engineers, schedulers and logistics teams to decide what each plant could make and ship. I wanted you to try both jobs in one pizza shop.</p>
+ <div class="nav"><a href="https://oliviawright.me/2025/09/02/tactical-capacity-planning-bridging-strategy-operations/" target="_blank" rel="noopener">My planning work</a><a href="https://oliviawright.me/contact/" target="_blank" rel="noopener">Contact me</a></div>
+</section>
 <div class="nav"><button id="restart" class="btn">Start a fresh story</button><a href="#overview">All projects</a></div>
 </main>
 <main id="stage">
@@ -276,7 +308,7 @@ details[open] summary::after{content:"−"}
 <div class="options" id="options" role="group" aria-labelledby="question hint"></div>
 <div id="explain" hidden>
 <div role="status" aria-live="polite" aria-atomic="true"><h2 id="finding"></h2><p id="because"></p></div>
-<p id="bridge"></p>
+
 <button class="btn" id="next"></button>
 <details id="experiment" hidden><summary id="experimentTitle"></summary><div id="vary"></div></details>
 </div>
@@ -286,7 +318,7 @@ details[open] summary::after{content:"−"}
 </section>
 </main>
 <div class="footrow"></div>
-<footer><p>A fictional shop. I designed the workflows and calculation rules. AI helped me build and test the tools.</p>
+<footer><p>Fictional shop and data. I designed the decisions and calculations. AI helped with code and testing.</p>
 <div class="detailnav"><a href="https://oliviawright.me/" target="_blank" rel="noopener">About Olivia</a><a target="_blank" rel="noopener" href="https://oliviawright.me/contact/">Contact Olivia</a></div>
 </footer>
 </div>
@@ -311,12 +343,12 @@ const cases=[
     ],
     "out": [
       [
-        "We have a problem.",
-        "Nine extra kilos of sauce hid eight missing kilos of mozzarella. You’ll run out of cheese at 7 PM."
+        "The cooler says otherwise.",
+        "Those extra 9 kg are sauce. You’re missing 8 kg of mozzarella. At this rate you’ll run out by 7 PM."
       ],
       [
-        "Good instinct.",
-        "You’re up nine kilos of sauce and short eight kilos of mozzarella. You’ll run out of cheese at 7 PM."
+        "Shelf A has two cases.",
+        "You expected six. The extra sauce hid an 8 kg cheese shortage in the total. You’ve got until 7 PM."
       ]
     ],
     "slip": "Morning count",
@@ -349,7 +381,7 @@ const cases=[
         "4 kg"
       ]
     ],
-    "note": "I walked with the person counting inventory between storage and production. When the total looked wrong, the team had to retrace the walk. I kept the location with every count. Here, nine extra kilos of sauce can hide eight missing kilos of cheese.",
+    "note": "An empty shelf and a shelf I haven’t checked can look identical on a report. That’s why I made zero a count you have to enter. A blank means someone still needs to look.",
     "time": "Friday · 9:00 AM",
     "ask": "Ready to open?",
     "next": "Can you save dinner?"
@@ -361,7 +393,7 @@ const cases=[
     "proof": "forecast/analysis/friday-check.ipynb",
     "see": "Open the independent Python check",
     "q": "Can you <em>save dinner?</em>",
-    "text": "You need six kilos today. The truck comes tomorrow. A nearby shop can spare two kilos at 4 PM.",
+    "text": "You have 4 kg of mozzarella for 6 kg of orders. The truck comes tomorrow. A shop down the street can spare one 2 kg case at 4 PM.",
     "choices": [
       "Wait for the truck",
       "Pick up 2 kg"
@@ -369,11 +401,11 @@ const cases=[
     "out": [
       [
         "You’d run out at 7 PM.",
-        "Two hours of dinner orders would go unfilled. You still have time to pick up that case."
+        "You close at 9. If you want that case down the street, you have until 4 to make the call."
       ],
       [
-        "You can serve every table.",
-        "One extra case gets you to closing time, with no cheese to spare."
+        "You’ll make it to closing.",
+        "Four kilos in the cooler, two from down the street. The last pizza takes the last of your cheese."
       ]
     ],
     "slip": "Friday’s cheese",
@@ -394,7 +426,7 @@ const cases=[
     ],
     "note": "Could another planner act on my count without calling me? A warning at 7 PM is three hours too late for a 4 PM pickup. I wanted both times in view.",
     "time": "Friday · Before lunch",
-    "ask": "What’s your call?",
+    "ask": "",
     "next": "Check the last four Fridays"
   },
   {
@@ -404,19 +436,19 @@ const cases=[
     "proof": "accuracy/README.md",
     "see": "Inspect the four Friday counts",
     "q": "Where did the <em>cheese go?</em>",
-    "text": "This is your first sauce surplus. The cheese has come up short four Fridays in a row.",
+    "text": "It’s the fourth Friday the cooler has come up short. The extra sauce is new. Where do you start?",
     "choices": [
       "Check the extra sauce",
       "Trace the missing cheese"
     ],
     "out": [
       [
-        "The sauce looks like a one-off.",
-        "Late entries for cheese moved to the prep table could explain 18 of 20 missing kilos. You still need to trace two."
+        "Three tubs with no entry.",
+        "Check the sauce batch log. It’s the only surplus in 22 counts. The prep tickets offer a lead on 18 of the 20 missing kilos of cheese."
       ],
       [
-        "You found a pattern.",
-        "Your crew recorded some moves to the prep table after the count. That could explain 18 of 20 missing kilos. What about the last two?"
+        "The cheese moved at 7:50.",
+        "You counted at 8. The entry came at 8:14. Across four Fridays, timing could explain 18 of the 20 missing kilos."
       ]
     ],
     "slip": "Cheese missing each Friday",
@@ -442,10 +474,10 @@ const cases=[
         "risk"
       ]
     ],
-    "note": "I kept the original counts so you can test a theory without erasing the evidence. A gap alone doesn’t prove waste. Two kilos are still open. What would you check next?",
+    "note": "I’d pull the prep ticket for December 18. It explains why six kilos could be off the shelf at count time. It doesn’t tell me where the other two went. I’d check the prep table before changing the record.",
     "time": "Friday · In the cooler",
-    "ask": "Which lead do you follow?",
-    "next": "Open the back door"
+    "ask": "",
+    "next": "Try Saturday’s lunch rush"
   },
   {
     "short": "The door",
@@ -454,26 +486,26 @@ const cases=[
     "proof": "receiving/README.md",
     "see": "Check the delivery timelines",
     "q": "One door. <em>Two vans.</em>",
-    "text": "Your flour driver has waited 25 minutes. Unloading takes 45 minutes. The dairy van is 15 minutes away and takes 15 more to unload.",
+    "text": "Suppose a busier Friday left you 0.8 kg of cheese for Saturday. Flour takes 45 minutes to unload. The dairy van arrives in 15 minutes and takes 15 to unload.",
     "choices": [
       "Unload flour now",
       "Wait for cheese"
     ],
     "out": [
       [
-        "You’re 18 minutes short.",
-        "Flour keeps the door busy until 12:15. You won’t have cheese on the shelf until 12:30."
+        "Lunch stalls for 18 minutes.",
+        "Flour takes the door until 12:15. The cheese runs out at 12:12 and reaches the shelf at 12:30."
       ],
       [
         "Waiting protects lunch.",
-        "Cheese reaches the shelf at noon, 12 minutes before you’d run out."
+        "You leave the door empty for 15 minutes. The cheese is on the shelf at noon, with 12 minutes to spare."
       ]
     ],
     "slip": "Saturday / One receiving door",
     "rows": [
       [
-        "Flour ready",
-        "Now"
+        "Flour waiting",
+        "25 min"
       ],
       [
         "Dairy arrives",
@@ -484,8 +516,8 @@ const cases=[
         "12:12 PM"
       ]
     ],
-    "note": "The driver at the door is easy to see. The kitchen running out of cheese is harder to see. I put both clocks in front of the person making the call.",
-    "time": "Saturday · 11:30 AM",
+    "note": "The flour driver has been waiting 25 minutes. I can see that from the door. To see the line forming at lunch, I need the kitchen’s clock too. This trial starts with 4 kg, adds a 4 kg pickup and uses 7.2 kg on Friday. That leaves 0.8 kg for Saturday.",
+    "time": "Saturday · 11:30 AM · Lunch rush",
     "ask": "Who gets the door first?",
     "next": "Check the dairy delivery"
   },
@@ -496,7 +528,7 @@ const cases=[
     "proof": "suppliers/README.md",
     "see": "Check the cost assumptions",
     "q": "You ordered four cases. <em>Only three arrived.</em>",
-    "text": "Clover quotes less and arrives on time more often. If the cheese misses prep, you’ll need a local pickup.",
+    "text": "Over 12 Saturdays, you made five backup trips for Clover and one for Bell Meadow.",
     "choices": [
       "Stay with Clover",
       "Switch to Bell Meadow"
@@ -505,7 +537,7 @@ const cases=[
     "note": "I’d ask the cook when the cheese reached the shelf. A gate scan alone can’t tell me if it made prep. I’d try the lower-cost dairy for four Saturdays and record shelf time, shortages and pickup costs.",
     "time": "Saturday · At the van",
     "ask": "Who gets your next order?",
-    "next": "Check the next order"
+    "next": "Compare Friday’s orders"
   },
   {
     "short": "The order",
@@ -513,20 +545,20 @@ const cases=[
     "link": "#weekly",
     "proof": "weekly/README.md",
     "see": "Compare the two orders",
-    "q": "Twice the cheese. <em>Twice the pizzas?</em>",
-    "text": "Friday’s cheese order doubled from 8 to 16 kilos. Your prep lead wants to make more dough. You check the order history.",
+    "q": "Do you make <em>more dough?</em>",
+    "text": "Your prep lead spots two versions of the same order for Friday, Jan 15. One calls for 8 kg of cheese. The other calls for 16.",
     "choices": [
       "Make more dough",
       "Check the dates"
     ],
     "out": [
       [
-        "Check the flour plan first.",
-        "The weekly cheese order stayed at 32 kilos. Eight moved from Tuesday to Friday, leaving you four kilos short on Thursday. Check flour before mixing dough."
+        "Ask about the flour first.",
+        "The cheese order stayed at 32 kg for the week. Friday gained the 8 kg Tuesday lost. Planned flour use, though, rose from 15 to 40 kg."
       ],
       [
-        "The delivery moved.",
-        "Tuesday lost the same eight kilos Friday gained. Move two cases back to Tuesday and you can cover Thursday without buying more."
+        "It’s the same 32 kg.",
+        "Friday gained the 8 kg Tuesday lost. Move two cases back to Tuesday and Thursday’s four-kilo gap disappears."
       ]
     ],
     "slip": "Last order → New order",
@@ -544,9 +576,9 @@ const cases=[
         "32 kg → 32 kg"
       ]
     ],
-    "note": "I line up the same Friday in both orders, then check what the kitchen plans to use. Cheese stayed at 6 kg. Flour jumped from 15 to 40 kg. I’d ask the prep lead what changed before calling it a sales increase.",
-    "time": "January · Next week’s order",
-    "ask": "What do you tell your team?",
+    "note": "I line up the same Friday in both orders. Cheese use holds at 6 kg. Flour jumps from 15 to 40 kg. I’d ask the prep lead what changed before treating that as a jump in sales.",
+    "time": "January · From the order book",
+    "ask": "",
     "next": "Open your second shop"
   },
   {
@@ -556,19 +588,19 @@ const cases=[
     "proof": "network/README.md",
     "see": "Inspect all 19 peak Fridays",
     "q": "300 orders. <em>Who cooks what?</em>",
-    "text": "You’ve opened Riverside. Each kitchen can make 160 pizzas. You can move deliveries across town for $1 each. Pickups stay local.",
+    "text": "Your second shop just opened. Each kitchen can make 160 pizzas. You can reroute a delivery for $1. A pickup has to stay where the customer ordered it.",
     "choices": [
       "Split 150 / 150",
-      "Move just 50"
+      "Move 50 deliveries"
     ],
     "out": [
       [
-        "Ten spare slots at each shop.",
-        "You spend $60 moving deliveries. For $10 more than the cheapest plan, you can say yes to ten extra Old Town pickups."
+        "Ten spaces at each shop.",
+        "Moving 60 deliveries costs $60. That buys you room for ten more pickups at Old Town."
       ],
       [
         "You save $10.",
-        "Moving 50 deliveries costs $50. All twenty spare slots are at Riverside. What if the next customer wants an Old Town pickup?"
+        "You spend $50 moving deliveries. Both shops can fill tonight’s orders, but all 20 spare spaces are at Riverside."
       ]
     ],
     "slip": "Tonight’s tickets",
@@ -588,8 +620,8 @@ const cases=[
     ],
     "note": "In tactical planning, I worked with engineers, schedulers and logistics teams to find out what each facility could make and ship. Here, I’d ask where the next order can go. An idle oven across town can’t help a customer waiting for pickup here.",
     "time": "Opening night · Two kitchens",
-    "ask": "How do you split the work?",
-    "next": "See how your shop turned out"
+    "ask": "",
+    "next": "The phone rings again"
   }
 ];
 const rows = a=>a.map(([k,v,state])=>`<div class="line${state==="risk"?" risk":""}"><span>${k}</span><b>${v}</b></div>`).join("");
@@ -611,14 +643,7 @@ $("menu").onchange=()=>route(+$("menu").value);
 $("back").onclick=()=>route(i-1);
 $("next").onclick=()=>route(i+1);
 $("restart").onclick=()=>{picks.fill(null);eta=0;fee=12;transfer=0;early=0;save();route(0)};
-const bridges=[
-"", "Why does your cheese keep disappearing?",
-"You have one more delivery due Saturday.",
-"Now count the cases before you sign.",
-"A few weeks later, your next order looks off.",
-"Then you get the keys to your second shop.",
-""
-];
+// The next button carries the story. Keep the result close to the choice.
 // The door and the purchasing tool share one receipt. A direct start at 05
 // gets the same labeled noon example as the independent supplier tool.
 const dollars=cents=>SupplierModel.money(cents).replace(/\.00$/,"");
@@ -633,13 +658,13 @@ function compareDairies(){
  $("context").textContent=cases[4].text+" Each trip costs "+charge+".";
  $("receiptTitle").textContent=(sample?"Sample ready":"Cheese ready")+" · "+time;
  if(picks[4]===null){
-   $("rows").innerHTML=rows([["Clover",dollars(8*a.unit)+" · "+a.trips+" trips"],["Bell Meadow",dollars(8*b.unit)+" · 1 trip"],["Prep deadline",deadline]]);
+   $("rows").innerHTML=rows([["Clover / 8 kg",dollars(8*a.unit)],["Bell / 8 kg",dollars(8*b.unit)],["Prep deadline",deadline]]);
    return;
  }
  $("rows").innerHTML=rows([["Clover · 12 wks",dollars(a.total)],["Bell · 12 wks",dollars(b.total)],["Buy locally",latest.backup+" kg today"]]);
- $("finding").textContent=winner===null?"It’s a tie.":(picks[4]===winner?"You’d save ":"You’d spend an extra ")+dollars(Math.abs(delta))+".";
- const basis=(sample?"The sample was ready at noon":"Your cheese was ready at "+time)+(latest.used?", before":", after")+" the "+deadline+" prep deadline.";
- $("because").textContent=basis+" "+(winner===null?"Both suppliers cost the same.":report.vendors[winner].name+" costs less over twelve Saturdays.");
+ $("finding").textContent=winner===null?"It’s a tie.":(picks[4]===winner?"You’d save ":"You’d spend an extra ")+dollars(Math.abs(delta))+" over 12 Saturdays.";
+ const basis=(sample?"The sample arrived at the shelf at noon":"Your cheese reached the shelf at "+time)+(latest.used?", before":", after")+" the "+deadline+" deadline.";
+ $("because").textContent=basis+" "+(winner===null?"Both suppliers cost the same.":report.vendors[winner].name+" costs less, including the "+latest.backup+" kg you’d buy locally for Clover’s last order.");
  $("price").textContent=SupplierModel.money(settings.fee);
  $("switcher").setAttribute("aria-valuetext",charge+" per pickup");
  const rule=tie===null||tie<0?"Bell Meadow stays cheaper even with free pickups.":winner===null?"They tie at "+dollars(tie)+" per trip.":"Try "+dollars(tie)+" per trip to find the break-even point.";
@@ -656,17 +681,31 @@ function vary(){
    $("switcher").onchange=change;change();
  }
  if(i===2)choice("When should your team log each move?","After the count","At each move",transfer,n=>{
-   transfer=n;$("delta").textContent=n?"Posting delays could explain 18 of 20 missing kilos. Two kilos are still open. What would you check next?":"Your four counts show 20 missing kilos in total. Test what happens if you record transfers as they occur.";
+   transfer=n;
+   const tickets=AccuracyModel.trace(AccuracyModel.resolve(AccuracyModel.prepare([AccuracyModel.exampleCSV()])));
+   const t=tickets.at(-1);
+   const gap=tickets.reduce((sum,x)=>sum+Math.abs(n?x.residual:x.delta),0);
+   $("delta").textContent=n?"The first three Fridays balance. You still have "+gap+" kg to trace on December 18. The original counts stay on file.":"The four original counts leave "+gap+" kg unexplained. What changes if you log each transfer as it happens?";
+   if(n){
+     $("receiptTitle").textContent="Four Fridays · trial";
+     $("rows").innerHTML=rows(tickets.map((x,j)=>[cases[2].rows[j][0],Math.abs(x.residual)+" kg open",x.residual?"risk":null]));
+   }else if(picks[2]){
+     $("receiptTitle").textContent=t.id+" · Dec 18";
+     $("rows").innerHTML=rows([["To prep",t.kg+" kg · "+t.moved],["Counted","08:00"],["Logged",t.posted]]);
+   }else{
+     $("receiptTitle").textContent="Prep counter · Dec 18";
+     $("rows").innerHTML=rows([["On file","0 tubs"],["Found","3 tubs"],["Extra sauce","+9 kg"]]);
+   }
  });
  if(i===3)choice("What if the dairy van is later?","11:45 AM arrival","12:15 PM arrival",eta,n=>{
    eta=n;
    const [headline,explanation]=cases[3].out[picks[3]];
-   $("finding").textContent=n?(picks[3]?"Change your call. Unload flour.":"Unload flour now."):headline;
-   $("because").textContent=n?"With a 12:15 arrival, you have 45 minutes to unload flour. Either way, the cheese reaches your kitchen at 12:30.":explanation;
+   $("finding").textContent=n?(picks[3]?"The door sits idle for 45 minutes.":"Flour fits while you wait."):headline;
+   $("because").textContent=n?"Cheese reaches the shelf at 12:30 either way. You can unload flour before the van arrives and still have 18 minutes without cheese.":explanation;
    $("delta").textContent=n?"You’re still 18 minutes short. Call for backup cheese now.":"Waiting until 11:45 gets cheese to your crew first. Change the arrival to 12:15 and try that advice again.";
-   $("context").textContent=n?"Your flour driver has waited 25 minutes. Unloading takes 45 minutes. The dairy van is now due at 12:15 and takes 15 minutes to unload.":cases[3].text;
+   $("context").textContent=n?"The dairy van is now due at 12:15 and takes 15 minutes to unload. Flour needs 45 minutes. You have 0.8 kg of cheese for lunch.":cases[3].text;
    const receipt=dairy(),readyEarly=receipt.posted<=732;
-   $("rows").innerHTML=rows([["Dairy arrival",n?"12:15 PM":"11:45 AM"],["Cheese ready",readyEarly?"Noon":SupplierModel.clock(receipt.posted)],[readyEarly?"Time to spare":"Uncovered",readyEarly?"12 min":"18 min",readyEarly?null:"risk"]]);
+   $("rows").innerHTML=rows([["Dairy arrival",SupplierModel.clock(receipt.gate)],["Cheese ready",readyEarly?"Noon":SupplierModel.clock(receipt.posted)],[readyEarly?"Time to spare":"Uncovered",readyEarly?"12 min":"18 min",readyEarly?null:"risk"]]);
  });
  if(i===4){
    v.innerHTML='<label for="switcher">Cost per backup trip · <span id="price"></span></label><input id="switcher" type="range" min="0" max="20" step="0.25"><p id="delta" role="status"></p>';
@@ -679,7 +718,7 @@ function vary(){
  if(i===5)choice("Move two cases to cover Thursday?","Keep Friday","Move 2 to Tuesday",early,n=>{
   early=n;
    $("finding").textContent=n?"You covered Thursday.":cases[5].out[picks[5]][0];
-   $("because").textContent=n?"Moving two cases covers Thursday. Your weekly cheese order is still 32 kg. Check Friday’s flour plan before changing dough prep.":cases[5].out[picks[5]][1];
+   $("because").textContent=n?"The weekly cheese order is still 32 kg. Check Friday’s flour plan before changing dough prep.":cases[5].out[picks[5]][1];
    $("rows").innerHTML=rows(n?[["Tuesday","−4 kg"],["Friday","+4 kg"],["Week total","32 kg"]]:cases[5].rows);
    $("delta").textContent=n?"You moved 4 kg back to Tuesday. Friday still gets 12 kg. Planned cheese use stayed at 6 kg, but flour rose from 15 to 40 kg. Ask your prep lead why.":"You wait until Friday and fall 4 kilos short on Thursday. Can you fix it without buying more?";
  });
@@ -692,10 +731,13 @@ function reveal(n,clicked){
   const [title,detail]=c.out[n];$("finding").textContent=title;$("because").textContent=detail;
   $("rows").innerHTML=rows(c.after||c.rows);
  }
+ if(i===1){
+   const hand=$("art").querySelector("path");
+   hand.setAttribute("d","M190 117V70M190 117L"+(n?"229 140":"167 157"));
+   $("receiptTitle").textContent=n?"4 PM · Pickup":"7 PM · Shortage";
+ }
  if(i===1)$("rows").innerHTML=rows([["Opening stock","4 kg"],["4 PM pickup",n?"2 kg":"None"],["Friday demand","6 kg"],["At close",n?"Covered":"2 kg short",n?null:"risk"]]);
  if(i===6)$("rows").innerHTML=rows([["Old Town",n?"160 / 160":"150 / 160"],["Riverside",n?"140 / 160":"150 / 160"],["Rerouting cost",n?"$50":"$60"]]);
- $("bridge").textContent=i===2?(picks[1]===1?"Dinner gets busier. You pick up a second case and finish Friday with just 0.8 kg left.":"Dinner gets busier. You pick up two cases and finish Friday with just 0.8 kg left."):bridges[i];
- $("bridge").hidden=!bridges[i];
  $("full").hidden=false;
  vary();planLinks();
  if(clicked){
@@ -703,19 +745,57 @@ function reveal(n,clicked){
     if(bottom>innerHeight-10)window.scrollBy({top:bottom-innerHeight+22,behavior:"instant"});
  }
 }
+// The closing ticket is a what-if. The shift book always keeps the seven original decisions.
+function previewPickup(add){
+ const m=NetworkModel, base=m.context(0,100), move=picks[6]===0?60:50;
+ const current=m.score(base,{...m.zero(),move});
+ const needsRoom=current.shops[0].spare===0;
+ const trial={...base,orders:[base.orders[0]+1,base.orders[1]],locked:[base.locked[0]+1,base.locked[1]],total:base.total+1};
+ const next=m.score(trial,{...m.zero(),move:move+Number(needsRoom)});
+ const view=add?next:current;
+ for(const [j,shop] of view.shops.entries()){
+   const k=j?"river":"old";
+   $(k+"Slots").textContent=shop.assigned+" / "+shop.limit;
+   $(k+"Spare").textContent=shop.spare?shop.spare+" more pizzas":"Full";
+ }
+ $("promise").textContent=add?
+   (needsRoom?"Reroute one more delivery for $1. That frees up the Old Town oven for this pickup. You’d spend $"+next.fee+" to cover all 301 orders.":"Old Town can take it. All 301 orders fit, and the delivery bill stays at $"+next.fee+"."):
+   (needsRoom?"Your $50 plan fills Old Town. All 20 spare spaces are across town. Can you make room for this pickup?":"Your $60 plan leaves room for ten more pizzas at Old Town. This pickup fits without moving another delivery.");
+ $("ticket301").setAttribute("aria-pressed",String(add));
+ $("ticket301").textContent=add?"Back to my 300 orders":needsRoom?"Try moving one more delivery":"Try the extra pickup";
+}
+$("ticket301").onclick=()=>previewPickup($("ticket301").getAttribute("aria-pressed")!=="true");
+function observation(j,choice){
+ if(choice===null)return ["",""];
+ if(j===0)return ["Shelf A held 2 of 6 cases. Extra sauce hid 8 kg of missing cheese.",false];
+ if(j===1)return choice?["The 4 PM pickup covers dinner. No cheese left at close.",false]:["Cheese runs out at 7 PM, two hours before close.",true];
+ if(j===2)return [transfer?"Late entries could explain 18 of 20 kg. Two kilos still need a check.":choice?"Ticket T-095 was logged 24 minutes after the cheese moved.":"Three tubs on the counter, none on file. Check the batch log.",false];
+ if(j===3){
+   const d=dairy();
+   return ["Van at "+SupplierModel.clock(d.gate)+" · Ready at "+SupplierModel.clock(d.posted)+" · "+(d.missed?d.missed+" minutes without cheese.":"12 minutes to spare."),d.missed>0];
+ }
+ if(j===4){
+   const receipt=dairy(), {winner,delta,vendors}=SupplierModel.compare({fee:fee*100},receipt);
+   const verdict=winner===null?"Same cost for either dairy":dollars(Math.abs(delta))+(winner===choice?" less":" more")+" than "+vendors[1-choice].name;
+   return [dollars(fee*100)+" per pickup · "+(receipt===SupplierModel.sample?"Sample ready ":"Ready ")+SupplierModel.clock(receipt.posted)+". "+verdict+" over 12 Saturdays.",winner!==null&&winner!==choice];
+ }
+ if(j===5)return [early?"Moving 4 kg to Tuesday covers Thursday. Still 32 kg for the week.":"Thursday is 4 kg short. Check the flour plan before changing dough prep.",!early];
+ return [choice?"$50 to reroute 50 deliveries. Old Town is full.":"$60 to reroute 60 deliveries. Ten spaces left at each shop.",false];
+}
 function ledger(){
- const count=picks.filter(x=>x!==null).length;
- const done=count===7;
- $("win").hidden=!done;
- $("finalTitle").innerHTML=done?"Look how far <em>you’ve come.</em>":"Your <em>shift book.</em>";
+ const count=picks.filter(x=>x!==null).length, done=count===7;
+ $("win").hidden=$("loop").hidden=!done;
+ $("finalTitle").innerHTML=done?"Can you take <em>order 301?</em>":"Your <em>shift book.</em>";
  $("resume").hidden=done;
  if(!done)$("resume").href="#owner-"+(picks.indexOf(null)+1);
- $("finalIntro").textContent=done?"You made all seven calls. Pick any decision below to try a different answer.":"You’ve made "+count+" of seven calls. Finish the open decisions to see how your shop turns out.";
+ $("finalIntro").textContent=done?"Your original 300 orders and all seven decisions are below. Pick a line to change your call.":count?count+" of 7 decisions made. Choose a line to keep going.":"Your first shift starts with a count of the cooler.";
  $("record").innerHTML=cases.map((c,j)=>{
-  const chosen=picks[j], line=chosen===null?"Make this decision":c.choices[chosen]+(j===3&&eta?" · at 12:15, unload flour and call for backup":j===4?" · $"+fee.toFixed(2)+" per backup trip · "+(picks[3]===null?"sample ready at ":"ready at ")+SupplierModel.clock(dairy().posted):j===2&&transfer?" · checked transfer times":j===5&&early?" · moved two cases":"");
-  return `<a href="#owner-${j+1}"><span>${num(j)}</span><div><b>${c.title}</b><small>${line}</small></div><span aria-hidden="true">→</span></a>`;
+  const chosen=picks[j], [result,risk]=observation(j,chosen);
+  const line=chosen===null?"Make this decision":c.choices[chosen];
+  return `<a href="#owner-${j+1}"><span>${num(j)}</span><div><b>${c.title}</b><small>${line}</small>${result?`<span class="outcome${risk?' risk':''}">${result}</span>`:""}</div><span aria-hidden="true">→</span></a>`;
  }).join("");
- $("promise").textContent=picks[6]===0?"You spent $60 moving deliveries. You can take ten more pickups at each shop.":picks[6]===1?"You spent $50 moving deliveries. All twenty spare slots are at Riverside. Check where customers want to pick up before saying yes.":"The next customer wants an Old Town pickup. Revisit your final decision before you promise a time.";
+ $("loop").querySelector("details").open=false;
+ if(done)previewPickup(false);
 }
 function updateProgress(){
  $("position").textContent=i<cases.length?`Decision ${i+1} of ${cases.length}. ${cases[i].title}.`:"";
@@ -750,7 +830,9 @@ function render(){
  showArt(i);
  $("options").innerHTML=c.choices.map(x=>`<button class="pick" aria-pressed="false">${x}</button>`).join("");
  $("options").querySelectorAll("button").forEach((b,n)=>b.onclick=()=>reveal(n,true));
- $("direct").hidden=false;$("direct").href=c.link;$("explain").hidden=true;$("back").hidden=!i;$("full").hidden=true;$("full").href=c.link;
+ $("direct").hidden=false;$("direct").href=c.link;
+ $("direct").textContent=["Walk the shelves","Open the forecast","Check the records","Run the receiving door","Compare the dairies","Review the orders","Plan both kitchens"][i]+" →";
+$("explain").hidden=true;$("back").hidden=!i;$("full").hidden=true;$("full").href=c.link;
  if(i===4 && picks[4]===null && (picks[3]!==null||window.storySupplier.trial())){
    $("direct").hidden=true;$("full").hidden=false;planLinks();
  }
