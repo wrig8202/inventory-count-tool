@@ -149,22 +149,24 @@
   }
   function show() {
     const key = route();
+    const network = key === "network" && $("networkApp");
     const weekly = key === "weekly" && $("weeklyApp");
     const suppliers = key === "suppliers" && $("suppliersApp");
     const receiving = key === "receiving" && $("bay");
     const accuracy = key === "accuracy" && $("accuracyApp");
     if (panel.open) panel.close();
     if (key === "sample") sampleBrief();
-    else if (!accuracy && !receiving && !suppliers && !weekly) leaveSample();
+    else if (!accuracy && !receiving && !suppliers && !weekly && !network) leaveSample();
     let target = "start";
-    if (weekly) target = "weeklyApp";
+    if (network) target = "networkApp";
+    else if (weekly) target = "weeklyApp";
     else if (suppliers) target = "suppliersApp";
     else if (receiving) target = "bay";
     else if (accuracy) target = "accuracyApp";
     else if ((key === "walk" || key === "sample") && a) target = "live";
     else if (key === "case" || key === "process") target = key;
     document.body.classList.toggle("count-live", target === "live");
-    for (const id of ["case", "process", "start", "live", "accuracyApp", "bay", "suppliersApp", "weeklyApp"]) {
+    for (const id of ["case", "process", "start", "live", "accuracyApp", "bay", "suppliersApp", "weeklyApp", "networkApp"]) {
       if ($(id)) $(id).hidden = id !== target;
     }
     if (target === "start") welcome();
@@ -891,7 +893,7 @@
   $("close").onclick = () => panel.close();
   document.addEventListener("submit", (e) => {
     const form = e.target;
-    if (form.closest("#accuracyApp,#bay,#suppliersApp,#weeklyApp")) return;
+    if (form.closest("#accuracyApp,#bay,#suppliersApp,#weeklyApp,#networkApp")) return;
     e.preventDefault();
     if (form.id === "guideForm") return commit();
     if (form.id === "settings") {
@@ -934,7 +936,7 @@
     }
   });
   document.addEventListener("click", (e) => {
-    if (e.target.closest("#accuracyApp,#bay,#suppliersApp,#weeklyApp")) return;
+    if (e.target.closest("#accuracyApp,#bay,#suppliersApp,#weeklyApp,#networkApp")) return;
     if (e.target.closest("[data-sample-brief]")) {
       e.preventDefault();
       location.hash = "sample";

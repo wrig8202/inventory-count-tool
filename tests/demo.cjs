@@ -13,6 +13,7 @@ const pages = [
   "receiving/",
   "suppliers/",
   "weekly/",
+  "network/",
   "index.html",
   "count/index.html",
   "forecast/index.html",
@@ -89,6 +90,8 @@ const server = http.createServer((req, res) => {
       await visit("#suppliers", "#spScore");
       await visit("weekly/", "#weeklyApp");
       await visit("#weekly", "#wkFinding");
+      await visit("network/", "#networkApp");
+      await visit("#network", "#nwStatus");
       await visit("forecast/", "#case");
       await visit("forecast/#brief", ".briefgrid");
       await visit("forecast/#simulate", "#stress");

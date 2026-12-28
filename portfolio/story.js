@@ -36,17 +36,21 @@
     const receiving = !pick("#bay").hidden;
     const suppliers = !pick("#suppliersApp").hidden;
     const weekly = !pick("#weeklyApp").hidden;
-    const inCase = accuracy || receiving || suppliers || weekly;
+    const network = !pick("#networkApp").hidden;
+    const inCase = accuracy || receiving || suppliers || weekly || network;
     const story = !inCase && (!location.hash || location.hash === "#overview");
     doc.body.classList.toggle("showStory", story);
     doc.body.classList.toggle("showAccuracy", inCase);
     pick("#story").hidden = !story;
-    for (const [key, active] of Object.entries({ accuracy, receiving, suppliers, weekly })) {
+    for (const [key, active] of Object.entries({ accuracy, receiving, suppliers, weekly, network })) {
       const link = pick(`#seriesNav [href="#${key}"]`);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
-    if (weekly) {
+    if (network) {
+      doc.title = "Beyond the First Location · Last Slice · Olivia N. Wright";
+      window.activateNetwork();
+    } else if (weekly) {
       doc.title = "The Friday Effect · Last Slice · Olivia N. Wright";
       window.activateWeekly();
     } else if (suppliers) {

@@ -1952,7 +1952,7 @@ dialog .history {
 <div id="live" hidden></div>
 <div id="saveNotice" class="feedback" role="alert" hidden>Local saving is unavailable. Download a backup before closing this tab.</div>
 </main>
-<footer class="footer"><a class="seriesLink" href="../index.html">Last Slice Pizzeria <i class=up-arrow aria-hidden=true></i></a><span>Olivia N. Wright · AI-assisted development · v2.5.0</span><span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio <i class=up-arrow aria-hidden=true></i></a></span></footer>
+<footer class="footer"><a class="seriesLink" href="../index.html">Last Slice Pizzeria <i class=up-arrow aria-hidden=true></i></a><span>Olivia N. Wright · AI-assisted development · v2.6.0</span><span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio <i class=up-arrow aria-hidden=true></i></a></span></footer>
 </div>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="dialogtop"><div class="eyebrow">Last Slice / Opening shift</div><button class="clear" id="close" aria-label="Close">×</button></div><h2 id="modalTitle"></h2><div id="modalContent"></div></dialog>
 <div id="toast" role="status"></div>
@@ -2409,22 +2409,24 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
   }
   function show() {
     const key = route();
+    const network = key === "network" && $("networkApp");
     const weekly = key === "weekly" && $("weeklyApp");
     const suppliers = key === "suppliers" && $("suppliersApp");
     const receiving = key === "receiving" && $("bay");
     const accuracy = key === "accuracy" && $("accuracyApp");
     if (panel.open) panel.close();
     if (key === "sample") sampleBrief();
-    else if (!accuracy && !receiving && !suppliers && !weekly) leaveSample();
+    else if (!accuracy && !receiving && !suppliers && !weekly && !network) leaveSample();
     let target = "start";
-    if (weekly) target = "weeklyApp";
+    if (network) target = "networkApp";
+    else if (weekly) target = "weeklyApp";
     else if (suppliers) target = "suppliersApp";
     else if (receiving) target = "bay";
     else if (accuracy) target = "accuracyApp";
     else if ((key === "walk" || key === "sample") && a) target = "live";
     else if (key === "case" || key === "process") target = key;
     document.body.classList.toggle("count-live", target === "live");
-    for (const id of ["case", "process", "start", "live", "accuracyApp", "bay", "suppliersApp", "weeklyApp"]) {
+    for (const id of ["case", "process", "start", "live", "accuracyApp", "bay", "suppliersApp", "weeklyApp", "networkApp"]) {
       if ($(id)) $(id).hidden = id !== target;
     }
     if (target === "start") welcome();
@@ -3151,7 +3153,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
   $("close").onclick = () => panel.close();
   document.addEventListener("submit", (e) => {
     const form = e.target;
-    if (form.closest("#accuracyApp,#bay,#suppliersApp,#weeklyApp")) return;
+    if (form.closest("#accuracyApp,#bay,#suppliersApp,#weeklyApp,#networkApp")) return;
     e.preventDefault();
     if (form.id === "guideForm") return commit();
     if (form.id === "settings") {
@@ -3194,7 +3196,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
     }
   });
   document.addEventListener("click", (e) => {
-    if (e.target.closest("#accuracyApp,#bay,#suppliersApp,#weeklyApp")) return;
+    if (e.target.closest("#accuracyApp,#bay,#suppliersApp,#weeklyApp,#networkApp")) return;
     if (e.target.closest("[data-sample-brief]")) {
       e.preventDefault();
       location.hash = "sample";

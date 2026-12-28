@@ -1,4 +1,4 @@
-// Build six independent case studies and a portable, connected landing page.
+// Build seven independent case studies and a portable, connected landing page.
 const fs = require("node:fs"),
   path = require("node:path");
 const root = path.resolve(__dirname, "..");
@@ -104,6 +104,19 @@ const weeklyHTML = buildCase(
   },
   (html) => html,
 );
+const network = (name) => read("network/src/" + name).trim();
+const networkPanel = network("panel.html");
+const networkCSS = network("style.css");
+const networkJS = ["model.js", "app.js"].map(network).join("\n;\n");
+const networkHTML = buildCase(
+  network("page.html"),
+  {
+    "<!--APP-->": networkPanel,
+    "/*STYLES*/": count("base.css") + "\n" + networkCSS,
+    "/*SCRIPTS*/": networkJS,
+  },
+  (html) => html,
+);
 const number = (n) => `<span class="ordinal">0${n}<span> · </span></span>`;
 const nav = `<nav id="seriesNav" aria-label="Case studies">
   <a href="#case">${number(1)}Count</a>
@@ -112,6 +125,7 @@ const nav = `<nav id="seriesNav" aria-label="Case studies">
   <a href="#receiving">${number(4)}Receiving</a>
   <a href="#suppliers">${number(5)}Suppliers</a>
   <a href="#weekly">${number(6)}Weekly</a>
+  <a href="#network">${number(7)}Capacity</a>
   <a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio ↗</a>
 </nav>`;
 const integrated = countHTML
@@ -121,12 +135,15 @@ const integrated = countHTML
   )
   .replace(
     /<meta name="description".*?>/,
-    '<meta name="description" content="Explore six interactive supply chain case studies by Olivia N. Wright, from the opening count and dinner forecast to supplier selection and weekly order changes.">',
+    '<meta name="description" content="Explore seven interactive supply chain case studies by Olivia N. Wright, from counting the shelves at Last Slice Pizzeria to planning dinner across two kitchens.">',
   )
   .replace('data-home="case"', 'data-home="start"')
   .replace(
     "</head>",
-    () => "<style>" + [story("css"), accuracyCSS, bay("style.css"), supplierCSS, weeklyCSS].join("\n") + "</style></head>",
+    () =>
+      "<style>" +
+      [story("css"), accuracyCSS, bay("style.css"), supplierCSS, weeklyCSS, networkCSS].join("\n") +
+      "</style></head>",
   )
   .replace('<a class="identity" href="#case">', '<a class="identity" href="#overview">')
   .replace('<nav class="nav-links"', () => icons(nav) + '<nav class="nav-links"')
@@ -134,7 +151,10 @@ const integrated = countHTML
     '<div id="case" hidden>',
     () =>
       [
-        weeklyPanel.replaceAll('href="../suppliers/index.html"', 'href="#suppliers"'),
+        networkPanel.replaceAll('href="../weekly/index.html"', 'href="#weekly"'),
+        weeklyPanel
+          .replaceAll('href="../suppliers/index.html"', 'href="#suppliers"')
+          .replaceAll('href="../network/index.html"', 'href="#network"'),
         supplierPanel
           .replaceAll('href="../receiving/index.html"', 'href="#receiving"')
           .replaceAll('href="../weekly/index.html"', 'href="#weekly"'),
@@ -149,7 +169,7 @@ const integrated = countHTML
   .replace(
     "</body>",
     () =>
-      [forecast("forecast.js"), accuracyJS, bayJS, supplierJS, weeklyJS, story("js")]
+      [forecast("forecast.js"), accuracyJS, bayJS, supplierJS, weeklyJS, networkJS, story("js")]
         .map((js) => "<script>" + js + "</script>")
         .join("\n") + "</body>",
   );
@@ -161,6 +181,7 @@ for (const [file, html] of Object.entries({
   "receiving/index.html": bayHTML,
   "suppliers/index.html": supplierHTML,
   "weekly/index.html": weeklyHTML,
+  "network/index.html": networkHTML,
 })) {
   const dest = path.join(root, file);
   if (process.argv.includes("--check")) {

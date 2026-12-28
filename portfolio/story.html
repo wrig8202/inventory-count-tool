@@ -75,9 +75,68 @@
         <div class="dairyTotal"><span>Friday delivery</span><b>+8 kg</b></div>
       </div>
     </section>
+    <section class="networkStep">
+      <div>
+        <div class="eyebrow">07 / Capacity planning</div>
+        <h2>Beyond the <em>First Location</em></h2>
+        <p>Last Slice opens a second kitchen. At the original shop, the order printer won’t stop. Across town, there’s room in the oven. Can the two kitchens cover every order?</p>
+        <a class="button" href="#network">Plan both kitchens ↗</a>
+      </div>
+      <svg viewBox="0 0 480 272" role="img" aria-labelledby="storyShopsTitle">
+        <title id="storyShopsTitle">Two Last Slice kitchens at dusk. A long row of order tickets hangs in the first shop and a short row in the second.</title>
+        <defs>
+          <pattern id="storyAwning" width="28" height="28" patternUnits="userSpaceOnUse"><path fill="#fff1cc" d="M0 0H28V28H0Z"/><path fill="#c04934" d="M0 0H14V28H0Z"/></pattern>
+          <g id="storyTicket" fill="#fffdf4">
+            <path d="M0 0H15V23L12 21L9 23L6 21L3 23L0 21Z"/>
+            <path stroke="#b63e2b" d="M3 6H12M3 10H10M3 14H12"/>
+          </g>
+          <g id="storyShop" stroke="#263d32" stroke-width="2" stroke-linejoin="round">
+            <path fill="#f1d9a6" d="M7 0H201V158H7Z"/>
+            <path fill="#ecba7a" d="M1 0V-8H207V0ZM0 158V150H208V158Z"/>
+            <rect x="23" y="6" width="162" height="35" fill="#263d32" rx="3"/>
+            <text x="104" y="31" text-anchor="middle" stroke="none" font-family="Georgia,serif" font-size="23" font-style="italic" font-weight="bold" fill="#ffedba">Last Slice</text>
+            <rect x="18" y="67" width="117" height="69" fill="#f7c779"/>
+            <path fill="#cc7449" d="M18 136V130H135V136ZM17 123H136V130H17Z"/>
+            <path fill="#3c5c4b" d="M143 65H191V150H143Z"/>
+            <path fill="#f7c779" d="M150 73H184V121H150Z"/>
+            <path stroke="#f7c779" stroke-linecap="round" d="M151 130H158"/>
+            <path stroke-width="3" d="M18 79H135"/>
+            <path fill="url(#storyAwning)" d="M6 46H202L208 65V71H0V65Z"/>
+            <path opacity=".4" d="M0 65H208"/>
+          </g>
+        </defs>
+        <circle cx="276" cy="81" r="62" fill="#edbc70"/>
+        <g fill="#ffedba">
+          <path d="M69 9L71 17L78 19L71 21L69 29L67 21L60 19L67 17Z"/>
+          <path d="M406 24L408 30L414 32L408 34L406 40L404 34L398 32L404 30Z"/>
+          <circle cx="147" cy="37" r="2"/><circle cx="384" cy="66" r="2"/><circle cx="195" cy="10" r="1.5"/>
+        </g>
+        <path fill="#486855" d="M0 226V108H19V43H55V96H128V60H169V85H203V52H235V96H251V135H282V66H313V43H347V112H422V69H460V95H480V226Z"/>
+        <path fill="#69876c" d="M0 226V153H48V103H184V125H205V84H248V152H265V98H298V124H445V111H480V226Z"/>
+        <path stroke="#f4d694" stroke-width="5" d="M212 64H220M212 75H220M321 55H328M321 66H328M432 79H440M28 55H36"/>
+        <path fill="#13291f" d="M0 226H480V235H0Z"/>
+        <g transform="translate(13 68)">
+          <use href="#storyShop"/>
+          <use href="#storyTicket" x="24" y="79"/><use href="#storyTicket" x="42" y="79"/><use href="#storyTicket" x="60" y="79"/>
+          <use href="#storyTicket" x="78" y="79"/><use href="#storyTicket" x="96" y="79"/><use href="#storyTicket" x="114" y="79"/>
+        </g>
+        <g transform="translate(270 83) scale(.91)">
+          <use href="#storyShop"/>
+          <use href="#storyTicket" x="24" y="79"/><use href="#storyTicket" x="42" y="79"/>
+        </g>
+        <g fill="#f5d68a">
+          <circle cx="118" cy="249" r="5"/><circle cx="364" cy="249" r="5"/>
+          <path stroke="#f5d68a" stroke-width="2" stroke-dasharray="8 6" d="M130 249H352"/>
+        </g>
+      </svg>
+    </section>
   </div>
   <section class="authorship">
-    <div><div class="eyebrow">My contribution</div><h2>From floor observation<br>to shift handoff.</h2></div>
-    <div><p>I designed the workflow and defined the counting, forecasting, inventory accuracy, receiving, supplier performance and weekly comparison rules. I used AI to help implement the interface and tests. All six tools run locally in the browser, with a separate Python check for the Friday forecast.</p><p>I would measure warning time, repeat counts and missed shortages on comparable shifts. All results here are illustrative.</p></div>
+    <div><div class="eyebrow">My contribution</div><h2>From the first shelf<br>to the second kitchen.</h2></div>
+    <div>
+      <p>At the first shop, extra sauce made up for missing cheese on paper. The same question follows us across town. When the totals look good, where could we still fall short?</p>
+      <p>I designed the workflows and calculation rules for all seven cases. I used AI to help implement the interface and tests. Each tool runs locally in the browser, with a separate Python check for the Friday forecast.</p>
+      <p>All results are illustrative. On the floor, I’d measure how much warning the team gets, how often it repeats a count and which shortages it misses.</p>
+    </div>
   </section>
 </section>

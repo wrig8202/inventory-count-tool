@@ -1,0 +1,876 @@
+#networkApp {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  --brick: #a33121;
+  --peach: #f9e3d7;
+}
+#networkApp [hidden] {
+  display: none !important;
+}
+#networkApp [tabindex="-1"] {
+  outline: none;
+  scroll-margin-top: 12px;
+}
+#networkApp .hero {
+  grid-template-columns: 1.12fr 1fr;
+  gap: 5.5%;
+  padding: 44px 0 48px;
+}
+#networkApp h1 {
+  font-size: clamp(58px, 6.45vw, 87px);
+  line-height: 0.97;
+  margin-top: 18px;
+}
+#networkApp h2 {
+  margin-top: 9px;
+  text-wrap: balance;
+}
+#networkApp h3 {
+  font-size: 28px;
+  letter-spacing: -0.035em;
+}
+#networkApp .lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 46ch;
+}
+#networkApp .fine {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #506450;
+}
+#networkApp button,
+#networkApp select {
+  touch-action: manipulation;
+}
+.nwRow,
+.nwChoices,
+.nwLinks,
+.nwInputs,
+.nwForward,
+.nwActions,
+.nwExports,
+.nwLive {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.nwChoices,
+.nwActions,
+.nwLinks {
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+.nwChoices {
+  gap: 8px;
+}
+#networkApp .button {
+  padding: 12px 17px;
+}
+#networkApp .button.red:hover {
+  background: #952f1f;
+}
+#networkApp .button.light:hover {
+  background: var(--sage);
+}
+#networkApp .nwChoices button {
+  padding-inline: 12px;
+  font-size: 14px;
+  flex: 1 1 auto;
+}
+#networkApp .nwChoices [aria-pressed="false"] {
+  color: var(--ink);
+  background: var(--white);
+  border-color: #abb9a6;
+}
+#networkApp .nwChoices [aria-pressed="false"]:hover {
+  background: var(--sage);
+}
+.nwLinks {
+  gap: 6px 20px;
+  margin-top: 13px;
+}
+.nwLinks a,
+.nwLinks button,
+.nwLink {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  padding: 4px 0;
+  font: 600 14px/1.5 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nwLinks a:hover,
+.nwLinks button:hover,
+.nwLink:hover {
+  color: var(--brick);
+}
+.nwArt {
+  background: #e2e8d8;
+  border-radius: 210px 210px 8px 8px;
+  max-width: 498px;
+  margin: auto;
+  width: 100%;
+  padding: 7px 4% 6%;
+}
+.nwArt svg {
+  display: block;
+  width: 100%;
+}
+#networkApp .receipt {
+  padding: 20px 24px;
+  font-size: 14px;
+}
+.nwMicro {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: bold;
+}
+#networkApp .nwSlip {
+  margin-top: 12px;
+  padding-top: 10px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 7px 0;
+}
+.nwSlip > *:not(:nth-child(3n + 1)) {
+  text-align: right;
+}
+.nwSlip span {
+  font-size: 13px;
+  color: #506450;
+}
+.nwSlip strong {
+  border-top: 1px dashed #afbaa6;
+  color: var(--brick);
+  font-size: 17px;
+  padding-top: 7px;
+  margin-top: 4px;
+}
+.nwSection {
+  padding: 42px 0;
+}
+.nwInputs {
+  gap: 10px 14px;
+}
+.nwInputs label,
+.nwBand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: start;
+  font-weight: bold;
+  font-size: 13px;
+}
+.nwInputs select,
+.nwBand select {
+  border: 1px solid #a2b39e;
+  background: var(--white);
+  width: auto;
+  max-width: 100%;
+  padding: 8px 10px;
+  min-height: 44px;
+  line-height: 1.4;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  border-radius: 5px;
+}
+#nwEvent {
+  margin: 22px 0;
+  padding: 13px 18px;
+  background: var(--sage);
+  font-size: 15px;
+  border-left: 4px solid var(--ink);
+}
+#nwStatus {
+  border-radius: 7px;
+  background: var(--peach);
+  padding: 22px 26px;
+  color: #792818;
+}
+#nwStatus.nwOK {
+  background: var(--ink);
+  color: var(--white);
+}
+#nwStatus.nwPending {
+  background: #f3e5bd;
+  color: #674915;
+}
+#networkApp #nwStatus h3 {
+  color: inherit;
+  font-size: clamp(31px, 3.5vw, 44px);
+  margin-top: 6px;
+}
+#nwStatus p {
+  margin-top: 8px;
+  line-height: 1.45;
+}
+#nwShops {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.nwShop,
+.nwControls {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.nwShop {
+  padding: clamp(17px, 2.25vw, 27px);
+}
+.nwShop .nwRow {
+  gap: 10px;
+}
+.nwShop .nwRow b {
+  font-size: 13px;
+  border-radius: 4px;
+  background: var(--sage);
+  padding: 5px 9px;
+  line-height: 1.4;
+}
+.nwRisk .nwRow b {
+  color: var(--brick);
+  background: var(--peach);
+}
+.nwHold .nwRow b {
+  color: #694711;
+  background: #f3e5bd;
+}
+.nwRatio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 12px 0 17px;
+  font-size: 16px;
+}
+.nwRatio strong {
+  font: 40px/1.1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.nwRatio b {
+  margin-left: auto;
+  font-size: 15px;
+}
+.nwRisk .nwRatio strong,
+.nwRisk .nwRatio b {
+  color: var(--brick);
+}
+.nwStage {
+  display: grid;
+  grid-template-columns: 100px 1fr 33px;
+  gap: 13px;
+  align-items: center;
+  font-size: 14px;
+  padding: 5px 0;
+}
+.nwStage b {
+  text-align: right;
+}
+.nwTrack {
+  height: 11px;
+  position: relative;
+  background: #eef0e8;
+  border-radius: 1px;
+}
+.nwTrack div {
+  height: 100%;
+  background: #8da589;
+  border-radius: 1px;
+}
+.nwBind {
+  font-weight: bold;
+}
+.nwBind .nwTrack div {
+  background: var(--ink);
+}
+.nwRisk .nwBind .nwTrack div {
+  background: #b63e2b;
+}
+.nwTrack i {
+  position: absolute;
+  width: 2px;
+  height: 19px;
+  top: -4px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--white);
+  transform: translateX(-1px);
+}
+.nwBlank {
+  background: repeating-linear-gradient(135deg, #e7cf95 0 4px, #f9efcf 4px 8px);
+}
+.nwLimit {
+  border-top: 1px dashed #acb7a7;
+  margin: 14px 0 5px;
+  padding-top: 12px;
+  font: 16px/1.4 var(--sans);
+}
+.nwKey {
+  margin: 12px 0 0;
+}
+.nwControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 26px;
+  overflow: hidden;
+}
+.nwReassign,
+.nwBoost {
+  padding: clamp(19px, 2.4vw, 29px);
+}
+.nwReassign {
+  background: var(--sage);
+}
+.nwReassign .nwRow {
+  gap: 6px 10px;
+}
+.nwReassign .nwLink {
+  font-size: 13px;
+}
+#nwFlow {
+  font: 25px/1.18 var(--serif);
+  letter-spacing: -0.03em;
+  min-height: 2.36em;
+  margin: 17px 0 9px;
+}
+.nwSlider {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.nwSlider button {
+  border: 1px solid #afbcaa;
+  background: var(--white);
+  color: var(--ink);
+  font: 24px var(--sans);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.nwSlider button:not(:disabled):hover {
+  background: var(--ink);
+  color: white;
+}
+#networkApp #nwMove {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  height: 34px;
+  min-height: 34px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(
+      to right,
+      transparent calc(var(--zero) - 1px),
+      #728966 calc(var(--zero) - 1px),
+      #728966 calc(var(--zero) + 1px),
+      transparent calc(var(--zero) + 1px)
+    )
+    no-repeat center/ calc(100% - 16px) 23px;
+  accent-color: var(--ink);
+  margin: 0;
+  cursor: pointer;
+}
+.nwScale {
+  font-size: 13px;
+  margin-top: 7px;
+  gap: 5px;
+}
+.nwReassign p {
+  margin-top: 13px;
+}
+.nwBoost label {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  margin-top: 16px;
+  cursor: pointer;
+  padding: 14px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  border-top: 1px dashed #acb7a7;
+}
+.nwBoost input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin: 3px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.nwBoost input:disabled {
+  cursor: default;
+}
+.nwBoost label:has(:disabled) {
+  cursor: default;
+  color: #5b685b;
+}
+.nwBoost label span {
+  flex: 1;
+}
+.nwBoost label b {
+  display: inline-block;
+  padding-left: 6px;
+}
+.nwBoost small {
+  display: block;
+  font-size: 13px;
+  color: #536553;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.nwLive {
+  grid-column: 1/-1;
+  padding: 18px 28px;
+  border-top: 1px solid var(--line);
+  gap: 14px 32px;
+  justify-content: flex-start;
+}
+.nwLive strong {
+  display: block;
+  font-size: 18px;
+}
+.nwLive .nwLink {
+  margin-left: auto;
+}
+.nwReview {
+  padding: 22px 0 12px;
+  display: flex;
+  gap: 20px 32px;
+  justify-content: space-between;
+  align-items: center;
+}
+.nwReview h3 {
+  margin-top: 6px;
+}
+.nwReview p {
+  max-width: 67ch;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.nwReviewBtns {
+  flex-shrink: 0;
+  display: grid;
+  justify-items: stretch;
+  gap: 8px;
+}
+#networkApp details {
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px dashed #adbca9;
+  margin-top: 18px;
+  font-size: 15px;
+  background: none;
+}
+#networkApp summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+#networkApp details p {
+  max-width: 82ch;
+}
+#nwAudit table {
+  margin-top: 13px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 15px;
+  background: var(--white);
+}
+#nwAudit th,
+#nwAudit td {
+  text-align: right;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: inherit;
+  background: transparent;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+  padding: 9px 15px;
+}
+#nwAudit th:first-child {
+  width: 44%;
+  text-align: left;
+}
+#nwAudit thead th {
+  background: var(--sage);
+}
+.nwForward {
+  margin-top: 25px;
+}
+.nwForward p {
+  margin: 0;
+  max-width: 64ch;
+  flex: 1 1 40%;
+}
+.nwIntro {
+  font-size: 17px;
+  max-width: 78ch;
+  line-height: 1.6;
+}
+#nwSummary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 24px 0 30px;
+  background: var(--ink);
+  border-radius: 6px;
+  color: var(--white);
+  padding: 22px 0;
+  gap: 14px 0;
+}
+#nwSummary div {
+  padding: 0 24px;
+  border-left: 1px solid #ffffff36;
+}
+#nwSummary div:first-child {
+  border-left: none;
+}
+#nwSummary b {
+  display: block;
+  font: 37px/1.15 var(--serif);
+  letter-spacing: -0.03em;
+}
+#nwSummary span {
+  font-size: 14px;
+}
+.nwLegend {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.nwYear {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+#networkApp .nwYear h3 {
+  font-size: 25px;
+}
+.nwYear > div {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 7px;
+}
+.nwYear button {
+  border: 1px solid transparent;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  padding: 11px 2px;
+  min-height: 82px;
+  border-radius: 5px;
+}
+.nwYear button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.nwYear button:hover,
+.nwYear button[aria-pressed="true"]:focus-visible {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px;
+}
+.nwYear b {
+  font-size: 22px;
+}
+.nwYear small {
+  font-size: 11px;
+  color: inherit;
+}
+.nwYear .nwClear {
+  background: #dce7d6;
+}
+.nwYear .nwRisk {
+  background: #f7ddd0;
+  color: #8f301d;
+}
+.nwYear .nwHold {
+  background: #f2e1af;
+  color: #624714;
+}
+#nwBatch {
+  margin-top: 11px;
+}
+.nwExports {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 28px;
+}
+.nwExports p {
+  margin-top: 9px;
+  max-width: 56ch;
+}
+.nwExports .nwActions {
+  margin-top: 0;
+}
+.nwClose {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 8px;
+  padding: clamp(25px, 4vw, 50px);
+  margin-top: 8px;
+}
+.nwClose .eyebrow,
+.nwClose h2 em {
+  color: #f4d79c;
+}
+.nwClose p {
+  max-width: 75ch;
+  line-height: 1.6;
+}
+#networkApp .nwClose .button {
+  margin-top: 24px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#networkApp .nwClose .button:hover {
+  background: #f3d69f;
+}
+.nwBack {
+  margin: 25px 0 42px;
+  justify-content: space-between;
+}
+@media (max-width: 1000px) {
+  #networkApp .hero {
+    gap: 4%;
+  }
+  #networkApp .nwChoices button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .nwStage {
+    grid-template-columns: 86px 1fr 32px;
+    gap: 8px;
+  }
+  .nwYear {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 840px) {
+  #networkApp .hero {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 34px 0;
+  }
+  #networkApp h1 {
+    font-size: clamp(50px, 11vw, 75px);
+  }
+  #networkApp .lead {
+    font-size: 17px;
+    max-width: 59ch;
+  }
+  .nwArt {
+    padding: 6px 5% 29px;
+  }
+  .nwSection {
+    padding: 32px 0;
+  }
+  .nwControls {
+    grid-template-columns: 1fr;
+  }
+  .nwLive {
+    grid-row: 2;
+    border-bottom: 1px solid var(--line);
+    padding: 15px 19px;
+    gap: 12px 20px;
+  }
+  .nwReview {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nwReviewBtns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    align-items: center;
+  }
+  .nwYear > div {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .nwYear {
+    margin-bottom: 20px;
+  }
+  #nwSummary div {
+    padding: 0 16px;
+  }
+  #nwSummary b {
+    font-size: 31px;
+  }
+  #nwSummary span {
+    font-size: 13px;
+  }
+  .nwRatio {
+    font-size: 14px;
+  }
+  .nwRatio strong {
+    font-size: 32px;
+  }
+  .nwLimit {
+    font-size: 14px;
+  }
+  .nwStage {
+    font-size: 13px;
+    grid-template-columns: 76px 1fr 28px;
+  }
+}
+@media (max-width: 680px) {
+  #nwShops {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #networkApp .nwChoices button {
+    flex: 1 1 40%;
+  }
+  #nwEvent {
+    margin: 16px 0;
+  }
+  #nwStatus {
+    padding: 20px;
+  }
+  .nwForward .button {
+    width: 100%;
+  }
+  #nwSummary {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 18px 0;
+  }
+  #nwSummary div:nth-child(3) {
+    border-left: 0;
+  }
+  .nwYear > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .nwIntro {
+    font-size: 16px;
+  }
+  .nwLive .nwLink {
+    margin: 0;
+  }
+  #nwAudit th,
+  #nwAudit td {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  .nwInputs {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+  .nwInputs select {
+    width: 100%;
+    font-size: 16px;
+    padding-inline: 6px;
+  }
+  .nwInputs label {
+    min-width: 0;
+  }
+  #networkApp .nwRow h2 {
+    font-size: 34px;
+  }
+  .nwArt .nwMicro {
+    gap: 3px 6px;
+    letter-spacing: 0.09em;
+    font-size: 10px;
+  }
+  .nwArt .nwRow {
+    flex-wrap: wrap;
+  }
+  #networkApp .receipt {
+    padding: 16px;
+  }
+  .nwScale {
+    font-size: 12px;
+  }
+  .nwYear button {
+    min-height: 77px;
+    font-size: 13px;
+    padding: 8px 1px;
+  }
+  .nwYear b {
+    font-size: 19px;
+  }
+  .nwExports .nwActions,
+  .nwActions {
+    gap: 9px 14px;
+  }
+}
+@media (max-width: 390px) {
+  #networkApp .nwChoices button {
+    padding-inline: 7px;
+  }
+  .nwInputs select {
+    font-size: 14px;
+    padding-inline: 3px;
+  }
+  .nwReassign,
+  .nwBoost {
+    padding: 16px;
+  }
+  #networkApp .nwReviewBtns .button,
+  #networkApp .nwActions .button {
+    width: 100%;
+  }
+  .nwReviewBtns {
+    justify-content: center;
+  }
+  #nwSummary b {
+    font-size: 28px;
+  }
+  #nwSummary span {
+    font-size: 12px;
+  }
+  .nwShop .nwRow {
+    gap: 6px;
+  }
+  .nwShop .nwRow b {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .nwShop .nwRatio b {
+    font-size: 13px;
+  }
+}
+
+#nwJuly {
+  margin: 28px 0;
+  padding: clamp(18px, 3vw, 32px);
+  background: #e7ecdf;
+  border-radius: 8px;
+}
+#nwJuly h3 {
+  margin: 9px 0 12px;
+}
+#nwJuly .nwTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 5%;
+}
+#nwJuly .nwLink {
+  font-size: 16px;
+}
+#nwJuly p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 4px 0 0;
+}
+@media (max-width: 680px) {
+  #nwJuly .nwTwo {
+    grid-template-columns: 1fr;
+  }
+}

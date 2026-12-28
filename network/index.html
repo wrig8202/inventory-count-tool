@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Decide how two kitchens can cover 300 orders, then plan 19 peak Fridays in this interactive capacity planning case by Olivia N. Wright.">
+<title>Beyond the First Location · Last Slice · Olivia N. Wright</title>
+<style>/* Shared visual language of Before the First Order. */
+
+:root {
+  --paper: #f7f3e9;
+  --ink: #263d32;
+  --muted: #657065;
+  --red: #b63e2b;
+  --line: #d8ddce;
+  --sage: #e8eddf;
+  --white: #fffef9;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b63e2b;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  padding: 12px;
+  background: white;
+  z-index: 900;
+}
+.skip:focus {
+  top: 10px;
+}
+.shell {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 32px;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.identity {
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 19px;
+}
+.identity small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+}
+.nav-links a {
+  text-decoration: none;
+}
+.nav-links a:hover {
+  text-decoration: underline;
+}
+.eyebrow {
+  font: 11px/1.6 var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(44px, 5.9vw, 78px);
+  letter-spacing: -0.055em;
+}
+h2 {
+  font-size: clamp(31px, 3.8vw, 48px);
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: 25px;
+}
+em {
+  color: var(--red);
+}
+p {
+  margin-top: 16px;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #556354;
+  max-width: 58ch;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: white;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.button:hover {
+  background: #3b5847;
+}
+.button.light {
+  background: transparent;
+  color: var(--ink);
+  border-color: #bbc5b6;
+}
+.button.red {
+  background: var(--red);
+  border-color: var(--red);
+}
+.fine {
+  font-size: 12px;
+  color: #647060;
+  line-height: 1.6;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 70px;
+  padding: 64px 0 58px;
+  align-items: center;
+}
+.hero h1 {
+  margin-top: 22px;
+}
+.receipt-wrap {
+  position: relative;
+  padding: 28px 22px;
+  background: var(--sage);
+  border-radius: 100px 100px 8px 8px;
+}
+.receipt {
+  background: var(--white);
+  padding: 30px;
+  box-shadow: 0 14px 30px #263d3212;
+  position: relative;
+}
+.receipt:after {
+  content: "";
+  position: absolute;
+  height: 10px;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  background:
+    linear-gradient(135deg, var(--white) 5px, transparent 0) 0 0/10px 10px,
+    linear-gradient(225deg, var(--white) 5px, transparent 0) 0 0/10px 10px;
+}
+.receipt-name {
+  font: bold 34px/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.receipt-sub {
+  text-align: center;
+  letter-spacing: 0.15em;
+  font-size: 10px;
+  margin: 10px 0 26px;
+}
+.receipt-rule {
+  border-top: 1px dashed #aeb8a7;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+  padding: 7px 0;
+}
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.receipt-total strong {
+  font: 44px/1.3 var(--serif);
+  color: var(--red);
+}
+.stamp {
+  display: inline-block;
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 7px 12px;
+  transform: rotate(-6deg);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  margin-top: 18px;
+}
+.checker {
+  height: 12px;
+  background: conic-gradient(var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0) 0 0/24px
+    24px;
+  opacity: 0.9;
+}
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meta span {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.meta strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.section {
+  padding: 66px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 32px;
+  align-items: end;
+}
+.section-head h2 {
+  margin-top: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 26px;
+}
+.card .num {
+  display: block;
+  color: var(--red);
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+.card h3 {
+  font-size: 27px;
+}
+.card p {
+  font-size: 14px;
+  color: #5b6759;
+}
+.quote {
+  font: italic 34px/1.35 var(--serif);
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 12px 0;
+}
+.quote small {
+  display: block;
+  font: 11px var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 22px;
+  color: var(--red);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.callout {
+  background: var(--sage);
+  border-radius: 8px;
+  padding: 28px;
+}
+.callout h3 {
+  font-size: 28px;
+}
+.callout p {
+  font-size: 14px;
+}
+.calc-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 18px 0 5px;
+}
+.calc-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #aeb9a6;
+  border-radius: 4px;
+  background: var(--white);
+  padding: 8px 12px;
+  color: var(--ink);
+}
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.calc-result {
+  font: 42px/1.1 var(--serif);
+  margin-top: 22px;
+}
+.calc-result small {
+  font: 13px/1.6 var(--sans);
+  display: block;
+  margin-top: 10px;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.article {
+  max-width: 760px;
+  margin: auto;
+  padding: 58px 0;
+}
+.article h1 {
+  font-size: clamp(43px, 6vw, 67px);
+  margin-top: 18px;
+}
+.article section {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.article h2 {
+  font-size: 35px;
+  margin-top: 12px;
+}
+.article ul {
+  padding-left: 22px;
+}
+.article li {
+  margin: 14px 0;
+}
+.article .lead {
+  margin-top: 22px;
+}
+.table-wrap {
+  overflow: auto;
+}
+table.story {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table.story th,
+table.story td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.story th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0 20px;
+  }
+  .nav {
+    padding: 18px 0;
+    align-items: flex-start;
+  }
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 180px;
+    font-size: 12px;
+  }
+  .identity {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .identity small {
+    font-size: 8px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 38px 0;
+  }
+  .receipt-wrap {
+    max-width: 470px;
+    width: 100%;
+    margin: auto;
+  }
+  .hero h1 {
+    font-size: clamp(46px, 9vw, 70px);
+  }
+  .meta {
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+  .meta span {
+    display: inline;
+    margin-right: 12px;
+  }
+  .section {
+    padding: 44px 0;
+  }
+  .section-head,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card .num {
+    margin-bottom: 14px;
+  }
+  .section-head {
+    margin-bottom: 24px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .quote {
+    font-size: 28px;
+  }
+  .article {
+    padding-top: 38px;
+  }
+  .receipt {
+    padding: 24px;
+  }
+  .actions .button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+#networkApp {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  --brick: #a33121;
+  --peach: #f9e3d7;
+}
+#networkApp [hidden] {
+  display: none !important;
+}
+#networkApp [tabindex="-1"] {
+  outline: none;
+  scroll-margin-top: 12px;
+}
+#networkApp .hero {
+  grid-template-columns: 1.12fr 1fr;
+  gap: 5.5%;
+  padding: 44px 0 48px;
+}
+#networkApp h1 {
+  font-size: clamp(58px, 6.45vw, 87px);
+  line-height: 0.97;
+  margin-top: 18px;
+}
+#networkApp h2 {
+  margin-top: 9px;
+  text-wrap: balance;
+}
+#networkApp h3 {
+  font-size: 28px;
+  letter-spacing: -0.035em;
+}
+#networkApp .lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 46ch;
+}
+#networkApp .fine {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #506450;
+}
+#networkApp button,
+#networkApp select {
+  touch-action: manipulation;
+}
+.nwRow,
+.nwChoices,
+.nwLinks,
+.nwInputs,
+.nwForward,
+.nwActions,
+.nwExports,
+.nwLive {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.nwChoices,
+.nwActions,
+.nwLinks {
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+.nwChoices {
+  gap: 8px;
+}
+#networkApp .button {
+  padding: 12px 17px;
+}
+#networkApp .button.red:hover {
+  background: #952f1f;
+}
+#networkApp .button.light:hover {
+  background: var(--sage);
+}
+#networkApp .nwChoices button {
+  padding-inline: 12px;
+  font-size: 14px;
+  flex: 1 1 auto;
+}
+#networkApp .nwChoices [aria-pressed="false"] {
+  color: var(--ink);
+  background: var(--white);
+  border-color: #abb9a6;
+}
+#networkApp .nwChoices [aria-pressed="false"]:hover {
+  background: var(--sage);
+}
+.nwLinks {
+  gap: 6px 20px;
+  margin-top: 13px;
+}
+.nwLinks a,
+.nwLinks button,
+.nwLink {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  padding: 4px 0;
+  font: 600 14px/1.5 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nwLinks a:hover,
+.nwLinks button:hover,
+.nwLink:hover {
+  color: var(--brick);
+}
+.nwArt {
+  background: #e2e8d8;
+  border-radius: 210px 210px 8px 8px;
+  max-width: 498px;
+  margin: auto;
+  width: 100%;
+  padding: 7px 4% 6%;
+}
+.nwArt svg {
+  display: block;
+  width: 100%;
+}
+#networkApp .receipt {
+  padding: 20px 24px;
+  font-size: 14px;
+}
+.nwMicro {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: bold;
+}
+#networkApp .nwSlip {
+  margin-top: 12px;
+  padding-top: 10px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 7px 0;
+}
+.nwSlip > *:not(:nth-child(3n + 1)) {
+  text-align: right;
+}
+.nwSlip span {
+  font-size: 13px;
+  color: #506450;
+}
+.nwSlip strong {
+  border-top: 1px dashed #afbaa6;
+  color: var(--brick);
+  font-size: 17px;
+  padding-top: 7px;
+  margin-top: 4px;
+}
+.nwSection {
+  padding: 42px 0;
+}
+.nwInputs {
+  gap: 10px 14px;
+}
+.nwInputs label,
+.nwBand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: start;
+  font-weight: bold;
+  font-size: 13px;
+}
+.nwInputs select,
+.nwBand select {
+  border: 1px solid #a2b39e;
+  background: var(--white);
+  width: auto;
+  max-width: 100%;
+  padding: 8px 10px;
+  min-height: 44px;
+  line-height: 1.4;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  border-radius: 5px;
+}
+#nwEvent {
+  margin: 22px 0;
+  padding: 13px 18px;
+  background: var(--sage);
+  font-size: 15px;
+  border-left: 4px solid var(--ink);
+}
+#nwStatus {
+  border-radius: 7px;
+  background: var(--peach);
+  padding: 22px 26px;
+  color: #792818;
+}
+#nwStatus.nwOK {
+  background: var(--ink);
+  color: var(--white);
+}
+#nwStatus.nwPending {
+  background: #f3e5bd;
+  color: #674915;
+}
+#networkApp #nwStatus h3 {
+  color: inherit;
+  font-size: clamp(31px, 3.5vw, 44px);
+  margin-top: 6px;
+}
+#nwStatus p {
+  margin-top: 8px;
+  line-height: 1.45;
+}
+#nwShops {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.nwShop,
+.nwControls {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.nwShop {
+  padding: clamp(17px, 2.25vw, 27px);
+}
+.nwShop .nwRow {
+  gap: 10px;
+}
+.nwShop .nwRow b {
+  font-size: 13px;
+  border-radius: 4px;
+  background: var(--sage);
+  padding: 5px 9px;
+  line-height: 1.4;
+}
+.nwRisk .nwRow b {
+  color: var(--brick);
+  background: var(--peach);
+}
+.nwHold .nwRow b {
+  color: #694711;
+  background: #f3e5bd;
+}
+.nwRatio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 12px 0 17px;
+  font-size: 16px;
+}
+.nwRatio strong {
+  font: 40px/1.1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.nwRatio b {
+  margin-left: auto;
+  font-size: 15px;
+}
+.nwRisk .nwRatio strong,
+.nwRisk .nwRatio b {
+  color: var(--brick);
+}
+.nwStage {
+  display: grid;
+  grid-template-columns: 100px 1fr 33px;
+  gap: 13px;
+  align-items: center;
+  font-size: 14px;
+  padding: 5px 0;
+}
+.nwStage b {
+  text-align: right;
+}
+.nwTrack {
+  height: 11px;
+  position: relative;
+  background: #eef0e8;
+  border-radius: 1px;
+}
+.nwTrack div {
+  height: 100%;
+  background: #8da589;
+  border-radius: 1px;
+}
+.nwBind {
+  font-weight: bold;
+}
+.nwBind .nwTrack div {
+  background: var(--ink);
+}
+.nwRisk .nwBind .nwTrack div {
+  background: #b63e2b;
+}
+.nwTrack i {
+  position: absolute;
+  width: 2px;
+  height: 19px;
+  top: -4px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--white);
+  transform: translateX(-1px);
+}
+.nwBlank {
+  background: repeating-linear-gradient(135deg, #e7cf95 0 4px, #f9efcf 4px 8px);
+}
+.nwLimit {
+  border-top: 1px dashed #acb7a7;
+  margin: 14px 0 5px;
+  padding-top: 12px;
+  font: 16px/1.4 var(--sans);
+}
+.nwKey {
+  margin: 12px 0 0;
+}
+.nwControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 26px;
+  overflow: hidden;
+}
+.nwReassign,
+.nwBoost {
+  padding: clamp(19px, 2.4vw, 29px);
+}
+.nwReassign {
+  background: var(--sage);
+}
+.nwReassign .nwRow {
+  gap: 6px 10px;
+}
+.nwReassign .nwLink {
+  font-size: 13px;
+}
+#nwFlow {
+  font: 25px/1.18 var(--serif);
+  letter-spacing: -0.03em;
+  min-height: 2.36em;
+  margin: 17px 0 9px;
+}
+.nwSlider {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.nwSlider button {
+  border: 1px solid #afbcaa;
+  background: var(--white);
+  color: var(--ink);
+  font: 24px var(--sans);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.nwSlider button:not(:disabled):hover {
+  background: var(--ink);
+  color: white;
+}
+#networkApp #nwMove {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  height: 34px;
+  min-height: 34px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(
+      to right,
+      transparent calc(var(--zero) - 1px),
+      #728966 calc(var(--zero) - 1px),
+      #728966 calc(var(--zero) + 1px),
+      transparent calc(var(--zero) + 1px)
+    )
+    no-repeat center/ calc(100% - 16px) 23px;
+  accent-color: var(--ink);
+  margin: 0;
+  cursor: pointer;
+}
+.nwScale {
+  font-size: 13px;
+  margin-top: 7px;
+  gap: 5px;
+}
+.nwReassign p {
+  margin-top: 13px;
+}
+.nwBoost label {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  margin-top: 16px;
+  cursor: pointer;
+  padding: 14px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  border-top: 1px dashed #acb7a7;
+}
+.nwBoost input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin: 3px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.nwBoost input:disabled {
+  cursor: default;
+}
+.nwBoost label:has(:disabled) {
+  cursor: default;
+  color: #5b685b;
+}
+.nwBoost label span {
+  flex: 1;
+}
+.nwBoost label b {
+  display: inline-block;
+  padding-left: 6px;
+}
+.nwBoost small {
+  display: block;
+  font-size: 13px;
+  color: #536553;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.nwLive {
+  grid-column: 1/-1;
+  padding: 18px 28px;
+  border-top: 1px solid var(--line);
+  gap: 14px 32px;
+  justify-content: flex-start;
+}
+.nwLive strong {
+  display: block;
+  font-size: 18px;
+}
+.nwLive .nwLink {
+  margin-left: auto;
+}
+.nwReview {
+  padding: 22px 0 12px;
+  display: flex;
+  gap: 20px 32px;
+  justify-content: space-between;
+  align-items: center;
+}
+.nwReview h3 {
+  margin-top: 6px;
+}
+.nwReview p {
+  max-width: 67ch;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.nwReviewBtns {
+  flex-shrink: 0;
+  display: grid;
+  justify-items: stretch;
+  gap: 8px;
+}
+#networkApp details {
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px dashed #adbca9;
+  margin-top: 18px;
+  font-size: 15px;
+  background: none;
+}
+#networkApp summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+#networkApp details p {
+  max-width: 82ch;
+}
+#nwAudit table {
+  margin-top: 13px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 15px;
+  background: var(--white);
+}
+#nwAudit th,
+#nwAudit td {
+  text-align: right;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: inherit;
+  background: transparent;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+  padding: 9px 15px;
+}
+#nwAudit th:first-child {
+  width: 44%;
+  text-align: left;
+}
+#nwAudit thead th {
+  background: var(--sage);
+}
+.nwForward {
+  margin-top: 25px;
+}
+.nwForward p {
+  margin: 0;
+  max-width: 64ch;
+  flex: 1 1 40%;
+}
+.nwIntro {
+  font-size: 17px;
+  max-width: 78ch;
+  line-height: 1.6;
+}
+#nwSummary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 24px 0 30px;
+  background: var(--ink);
+  border-radius: 6px;
+  color: var(--white);
+  padding: 22px 0;
+  gap: 14px 0;
+}
+#nwSummary div {
+  padding: 0 24px;
+  border-left: 1px solid #ffffff36;
+}
+#nwSummary div:first-child {
+  border-left: none;
+}
+#nwSummary b {
+  display: block;
+  font: 37px/1.15 var(--serif);
+  letter-spacing: -0.03em;
+}
+#nwSummary span {
+  font-size: 14px;
+}
+.nwLegend {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.nwYear {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+#networkApp .nwYear h3 {
+  font-size: 25px;
+}
+.nwYear > div {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 7px;
+}
+.nwYear button {
+  border: 1px solid transparent;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  padding: 11px 2px;
+  min-height: 82px;
+  border-radius: 5px;
+}
+.nwYear button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.nwYear button:hover,
+.nwYear button[aria-pressed="true"]:focus-visible {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px;
+}
+.nwYear b {
+  font-size: 22px;
+}
+.nwYear small {
+  font-size: 11px;
+  color: inherit;
+}
+.nwYear .nwClear {
+  background: #dce7d6;
+}
+.nwYear .nwRisk {
+  background: #f7ddd0;
+  color: #8f301d;
+}
+.nwYear .nwHold {
+  background: #f2e1af;
+  color: #624714;
+}
+#nwBatch {
+  margin-top: 11px;
+}
+.nwExports {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 28px;
+}
+.nwExports p {
+  margin-top: 9px;
+  max-width: 56ch;
+}
+.nwExports .nwActions {
+  margin-top: 0;
+}
+.nwClose {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 8px;
+  padding: clamp(25px, 4vw, 50px);
+  margin-top: 8px;
+}
+.nwClose .eyebrow,
+.nwClose h2 em {
+  color: #f4d79c;
+}
+.nwClose p {
+  max-width: 75ch;
+  line-height: 1.6;
+}
+#networkApp .nwClose .button {
+  margin-top: 24px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#networkApp .nwClose .button:hover {
+  background: #f3d69f;
+}
+.nwBack {
+  margin: 25px 0 42px;
+  justify-content: space-between;
+}
+@media (max-width: 1000px) {
+  #networkApp .hero {
+    gap: 4%;
+  }
+  #networkApp .nwChoices button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .nwStage {
+    grid-template-columns: 86px 1fr 32px;
+    gap: 8px;
+  }
+  .nwYear {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 840px) {
+  #networkApp .hero {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 34px 0;
+  }
+  #networkApp h1 {
+    font-size: clamp(50px, 11vw, 75px);
+  }
+  #networkApp .lead {
+    font-size: 17px;
+    max-width: 59ch;
+  }
+  .nwArt {
+    padding: 6px 5% 29px;
+  }
+  .nwSection {
+    padding: 32px 0;
+  }
+  .nwControls {
+    grid-template-columns: 1fr;
+  }
+  .nwLive {
+    grid-row: 2;
+    border-bottom: 1px solid var(--line);
+    padding: 15px 19px;
+    gap: 12px 20px;
+  }
+  .nwReview {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nwReviewBtns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    align-items: center;
+  }
+  .nwYear > div {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .nwYear {
+    margin-bottom: 20px;
+  }
+  #nwSummary div {
+    padding: 0 16px;
+  }
+  #nwSummary b {
+    font-size: 31px;
+  }
+  #nwSummary span {
+    font-size: 13px;
+  }
+  .nwRatio {
+    font-size: 14px;
+  }
+  .nwRatio strong {
+    font-size: 32px;
+  }
+  .nwLimit {
+    font-size: 14px;
+  }
+  .nwStage {
+    font-size: 13px;
+    grid-template-columns: 76px 1fr 28px;
+  }
+}
+@media (max-width: 680px) {
+  #nwShops {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #networkApp .nwChoices button {
+    flex: 1 1 40%;
+  }
+  #nwEvent {
+    margin: 16px 0;
+  }
+  #nwStatus {
+    padding: 20px;
+  }
+  .nwForward .button {
+    width: 100%;
+  }
+  #nwSummary {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 18px 0;
+  }
+  #nwSummary div:nth-child(3) {
+    border-left: 0;
+  }
+  .nwYear > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .nwIntro {
+    font-size: 16px;
+  }
+  .nwLive .nwLink {
+    margin: 0;
+  }
+  #nwAudit th,
+  #nwAudit td {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  .nwInputs {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+  .nwInputs select {
+    width: 100%;
+    font-size: 16px;
+    padding-inline: 6px;
+  }
+  .nwInputs label {
+    min-width: 0;
+  }
+  #networkApp .nwRow h2 {
+    font-size: 34px;
+  }
+  .nwArt .nwMicro {
+    gap: 3px 6px;
+    letter-spacing: 0.09em;
+    font-size: 10px;
+  }
+  .nwArt .nwRow {
+    flex-wrap: wrap;
+  }
+  #networkApp .receipt {
+    padding: 16px;
+  }
+  .nwScale {
+    font-size: 12px;
+  }
+  .nwYear button {
+    min-height: 77px;
+    font-size: 13px;
+    padding: 8px 1px;
+  }
+  .nwYear b {
+    font-size: 19px;
+  }
+  .nwExports .nwActions,
+  .nwActions {
+    gap: 9px 14px;
+  }
+}
+@media (max-width: 390px) {
+  #networkApp .nwChoices button {
+    padding-inline: 7px;
+  }
+  .nwInputs select {
+    font-size: 14px;
+    padding-inline: 3px;
+  }
+  .nwReassign,
+  .nwBoost {
+    padding: 16px;
+  }
+  #networkApp .nwReviewBtns .button,
+  #networkApp .nwActions .button {
+    width: 100%;
+  }
+  .nwReviewBtns {
+    justify-content: center;
+  }
+  #nwSummary b {
+    font-size: 28px;
+  }
+  #nwSummary span {
+    font-size: 12px;
+  }
+  .nwShop .nwRow {
+    gap: 6px;
+  }
+  .nwShop .nwRow b {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .nwShop .nwRatio b {
+    font-size: 13px;
+  }
+}
+
+#nwJuly {
+  margin: 28px 0;
+  padding: clamp(18px, 3vw, 32px);
+  background: #e7ecdf;
+  border-radius: 8px;
+}
+#nwJuly h3 {
+  margin: 9px 0 12px;
+}
+#nwJuly .nwTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 5%;
+}
+#nwJuly .nwLink {
+  font-size: 16px;
+}
+#nwJuly p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 4px 0 0;
+}
+@media (max-width: 680px) {
+  #nwJuly .nwTwo {
+    grid-template-columns: 1fr;
+  }
+}</style>
+</head>
+<body data-standalone="network">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="nav">
+<a class="identity" href="../index.html">Olivia N. Wright<small>Operations × design × technology</small></a>
+<nav class="nav-links" aria-label="Case studies"><a href="../index.html">All cases</a><a href="../weekly/index.html">06 · Weekly</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<noscript>Enable JavaScript to run this offline case study.</noscript>
+<section id="networkApp" hidden aria-label="Beyond the First Location">
+ <div class="hero" id="nwHero" tabindex="-1">
+  <div>
+   <div class="eyebrow">Last Slice Pizzeria / Case study 07</div>
+   <h1>Beyond the<br><em>first location.</em></h1>
+   <p class="lead">It’s the first Friday with two kitchens. Last Slice has 300 orders for the dinner rush and room to make 320 pizzas. The owner wants to accept another twenty.</p>
+   <p class="lead">Old Town’s order printer just hit ticket 210. Across town, Riverside has just 90. Each kitchen can make 160 pizzas.</p>
+   <p><strong>How would you split tonight’s 300 orders?</strong></p>
+   <div class="nwChoices" role="group" aria-label="Opening plan">
+    <button class="button" data-nw="start" data-n="0">Keep orders local</button>
+    <button class="button" data-nw="start" data-n="1">Split 150 / 150</button>
+    <button class="button" data-nw="start" data-n="2">Move the fewest</button>
+   </div>
+   <div class="nwLinks"><button data-nw="desk">Plan the rush</button><button data-nw="horizon">See all 19 months</button></div>
+   <p class="fine">Fictional case · Tactical capacity planning · About 4 minutes</p>
+  </div>
+  <div class="nwArt">
+    <svg viewBox="0 0 460 310" role="img" aria-labelledby="nwArtTitle" xmlns="http://www.w3.org/2000/svg">
+ <title id="nwArtTitle">A red pizza scooter follows the curved road from Old Town to Riverside, the two Last Slice pizzerias.</title>
+ <defs>
+  <pattern id="nwArtBrick" width="28" height="16" patternUnits="userSpaceOnUse">
+   <path d="M0 0H28M0 8H28M6 0V8M20 8V16" stroke="#ba7757" stroke-width="1.5" fill="none"/>
+  </pattern>
+  <g id="nwArtSlice" stroke="#263d32" stroke-linejoin="round" stroke-width="1.45">
+   <path d="M-11 -7Q0 -11 11 -7L0 12Z" fill="#ffde80"/>
+   <path d="M-11 -4Q0 -8 11 -4L13 -9Q0 -14 -13 -9Z" fill="#efa55e"/>
+   <path d="M-11 -4Q0 -8 11 -4" stroke="#263d32" fill="none"/>
+   <g fill="#b63e2b" stroke="none"><circle cx="-4" cy="-2" r="2"/><circle cx="4" cy="-1" r="2"/><circle cy="4" r="2"/></g>
+  </g>
+  <g id="nwArtBadge">
+   <circle r="19" fill="#fff7dc" stroke="#263d32" stroke-width="2.5"/>
+   <circle r="15.5" fill="none" stroke="#c99858"/>
+   <use href="#nwArtSlice" transform="rotate(13)"/>
+  </g>
+  <g id="nwArtAwning" stroke-linejoin="round">
+   <path d="M-75 0H75L88 21V27Q80 37 72 27Q64 37 56 27Q48 37 40 27Q32 37 24 27Q16 37 8 27Q0 37 -8 27Q-16 37 -24 27Q-32 37 -40 27Q-48 37 -56 27Q-64 37 -72 27Q-80 37 -88 27V21Z" fill="#fff6db" stroke="#263d32" stroke-width="2.4"/>
+   <path d="M-75 0H-61L-72 21V27Q-80 37 -88 27V21Z M-48 0H-34L-40 21V27Q-48 37 -56 27V21Z M-20 0H-7L-8 21V27Q-16 37 -24 27V21Z M7 0H20L24 21V27Q16 37 8 27V21Z M34 0H48L56 21V27Q48 37 40 27V21Z M61 0H75L88 21V27Q80 37 72 27V21Z"/>
+   <path d="M-75 0H75M-88 21H88" stroke="#263d32" stroke-width="1.8"/>
+  </g>
+  <g id="nwArtWindow" stroke="#263d32" stroke-width="2.5">
+   <rect width="75" height="55" fill="#f9d594"/>
+   <path d="M3 4H72V16H3Z" fill="#e7ae68" stroke="none"/>
+   <path d="M4 48H70M13 48V39H27V48M18 39V29M15 32H21M51 48V38H65V48M56 38V27M53 31H59" stroke-width="2" fill="#658063"/>
+   <path d="M37.5 0V54M0 47H75M19 0V19M56 0V19" fill="none"/>
+   <path d="M11 22Q19 9 27 22ZM48 22Q56 9 64 22Z" fill="#b63e2b" stroke-width="1.5"/>
+   <path d="M13 24H25M50 24H62" stroke="#fffbe3" stroke-width="3"/>
+   <path d="M4 29L10 22M28 35L35 27M63 35L71 25" stroke="#fffbec" stroke-width="2.5"/>
+   <path d="M-3 54H78V59H-3Z" fill="#fff8df"/>
+  </g>
+  <g id="nwArtDoor" stroke="#263d32" stroke-width="2">
+   <rect width="34" height="70" fill="#263d32"/>
+   <rect x="4" y="4" width="26" height="43" fill="#acc8bb"/>
+   <path d="M7 30L22 15M9 38L19 28" stroke="#fff6e0" stroke-width="2.4"/>
+   <path d="M5 52H29V65H5Z" stroke="#94ad90"/>
+   <circle cx="29" cy="40" r="3" fill="#ffd682" stroke-width="1.3"/>
+  </g>
+  <g id="nwArtBasil" stroke="#263d32" stroke-width="1.6" stroke-linejoin="round">
+   <path d="M0 -11Q-19 -11 -15 -25Q-6 -26 -3 -20Q-10 -33 1 -39Q10 -33 5 -21Q10 -30 16 -25Q18 -13 0 -11Z" fill="#658963"/>
+   <path d="M0 -31V-12M-10 -21L0 -13L11 -21" fill="none"/>
+   <path d="M-10 -12H10L7 0H-7Z" fill="#bb5839"/>
+   <rect x="-12" y="-16" width="24" height="5" rx="1" fill="#efaa6b"/>
+  </g>
+  <g id="nwArtWheel">
+   <circle r="12" fill="#263d32"/>
+   <circle r="7" fill="#fdf3d8"/>
+   <circle r="3.5" fill="#617764"/>
+  </g>
+ </defs>
+ <circle cx="226" cy="83" r="52" fill="#f3c171"/>
+ <path d="M121 56H195C193 50 188 49 183 49C178 32 155 30 149 49C137 45 128 50 121 56ZM250 88H328Q322 81 311 81C306 63 282 64 278 80Q263 77 250 88Z" fill="#fff8e2"/>
+ <path d="M270 38Q278 36 282 43Q286 36 295 36M293 55Q299 54 302 59Q305 54 311 53M204 76Q210 75 214 80Q218 74 225 74" stroke="#415d4b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M117 135L169 101L204 117L256 91L346 143V191H117Z" fill="#b1c2a4"/>
+ <path d="M116 144Q178 107 230 142Q289 106 344 144V181H116Z" fill="#829d7a"/>
+ <path d="M182 169H285V224H177Z" fill="#9ab9aa"/>
+ <path d="M184 180H234M244 180H270M202 188H223M229 196H263M207 207H240" stroke="#f8f1d6" stroke-width="2.2"/>
+ <path d="M183 178V152H277V178H261C259 154 201 154 199 178Z" fill="#e6ce9e" stroke="#455a43" stroke-width="2"/>
+ <path d="M187 152V144H273V152M205 144V152M217 144V152M230 144V152M243 144V152M255 144V152" fill="none" stroke="#455a43" stroke-width="2"/>
+ <path d="M8 226Q29 208 80 208H387Q434 209 451 226Q436 244 368 244H78Q29 244 8 226Z" fill="#a2b698"/>
+ <path d="M69 225Q230 362 391 225H322Q230 282 138 225Z" fill="#637d6b"/>
+ <path d="M81 232Q230 352 379 232" stroke="#263d32" fill="none" stroke-width="2.4"/>
+ <path d="M108 233Q230 320 352 233" fill="none" stroke="#fff7db" stroke-width="3" stroke-dasharray="14 10"/>
+ <g stroke="#263d32" stroke-width="2.3" stroke-linejoin="round">
+  <path d="M42 227V106H66V92H88V82H144V92H166V106H190V227Z" fill="#e5a676"/>
+  <path d="M42 227V106H66V92H88V82H144V92H166V106H190V227Z" fill="url(#nwArtBrick)" stroke="none"/>
+  <path d="M39 106H66V92H88V82H144V92H166V106H193" fill="none" stroke-width="4"/>
+  <rect x="40" y="107" width="152" height="32" rx="2" fill="#9f3627"/>
+  <path d="M270 227V108L344 75L418 108V227Z" fill="#f9eac1"/>
+  <path d="M277 179H412M277 187H412M277 195H412M277 203H412M277 211H412M277 219H412" stroke="#ddc491" stroke-width="1.6"/>
+  <path d="M262 106L344 68L426 106L422 114L344 79L266 114Z" fill="#46664c"/>
+  <rect x="268" y="107" width="152" height="32" rx="2" fill="#304f3d"/>
+ </g>
+ <use href="#nwArtBadge" x="116" y="87"/>
+ <use href="#nwArtBadge" x="344" y="87"/>
+ <g text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="20" letter-spacing=".6" fill="#fff6db">
+  <text x="116" y="130">OLD TOWN</text>
+  <text x="344" y="130">RIVERSIDE</text>
+ </g>
+ <use href="#nwArtWindow" x="55" y="157"/><use href="#nwArtDoor" x="143" y="157"/>
+ <use href="#nwArtWindow" x="330" y="157"/><use href="#nwArtDoor" x="283" y="157"/>
+ <use href="#nwArtAwning" x="116" y="138" fill="#b63e2b"/>
+ <use href="#nwArtAwning" x="344" y="138" fill="#436c53"/>
+ <path d="M30 227H191M269 227H430" stroke="#263d32" stroke-width="4" stroke-linecap="round"/>
+ <use href="#nwArtBasil" x="42" y="226"/><use href="#nwArtBasil" x="418" y="226"/>
+ <ellipse cx="234" cy="277" rx="52" ry="5" fill="#263d32" opacity=".52"/>
+ <g transform="translate(233 266) scale(.94)">
+  <use href="#nwArtWheel" x="-29"/><use href="#nwArtWheel" x="29"/>
+  <g stroke="#263d32" stroke-linejoin="round" stroke-width="2.4">
+   <path d="M-45 -4Q-42 -22 -20 -22L-10 -22Q-3 -21 -4 -8H8Q16 -8 13 -22L9 -34H18L27 -6L16 1H-8Q-25 -9 -45 -4Z" fill="#b63e2b"/>
+   <path d="M16 -4Q21 -19 36 -13L44 -5Z" fill="#ca4a32"/>
+   <path d="M17 -28L26 -12M16 -35L7 -39H-1" fill="none" stroke-linecap="round"/>
+   <rect x="-27" y="-26" width="24" height="6" rx="3" fill="#263d32"/>
+   <path d="M12 -33Q13 -41 24 -40L24 -30Q15 -29 12 -33Z" fill="#f9d27d"/>
+   <path d="M5 -39L2 -48" fill="none"/><ellipse cx="1" cy="-49" rx="4" ry="3" fill="#fdf5da"/>
+   <rect x="-47" y="-47" width="30" height="24" rx="3" fill="#fff5da"/>
+   <rect x="-49" y="-50" width="34" height="6" rx="2" fill="#b63e2b"/>
+   <path d="M-34 -14H-19M-37 -10H-22" stroke="#f7cd91" stroke-width="1.5"/>
+  </g>
+  <use href="#nwArtSlice" transform="translate(-32 -33) scale(.67)"/>
+ </g>
+</svg>
+
+    <div class="receipt">
+     <div class="nwRow nwMicro"><b>Opening Friday</b><span>5–8 PM</span></div>
+     <div class="nwSlip receipt-rule">
+      <span>Kitchen</span><span>Orders</span><span>Capacity</span>
+      <b>Old Town</b><b>210</b><b>160</b><b>Riverside</b><b>90</b><b>160</b>
+      <strong>Total</strong><strong>300</strong><strong>320</strong>
+     </div>
+    </div>
+  </div>
+ </div>
+ <div class="checker"></div>
+ <section class="nwSection" id="nwDesk" tabindex="-1" aria-labelledby="nwTitle">
+  <div class="nwRow">
+   <div><div class="eyebrow">01 / Kitchen allocation</div><h2 id="nwTitle">Who makes <em>what?</em></h2></div>
+   <div class="nwInputs">
+    <label>Peak Friday<select id="nwMonth"></select></label>
+    <label>Demand<select id="nwBand"><option value="90">Low · −10%</option><option value="100" selected>Plan · 100%</option><option value="110">High · +10%</option></select></label>
+   </div>
+  </div>
+  <div id="nwEvent"><span id="nwChange"></span> <button class="nwLink" data-nw="reply" hidden>Read the supplier reply</button></div>
+  <div id="nwStatus" aria-live="polite"></div>
+  <div id="nwShops"></div>
+  <p class="fine nwKey">Each bar shows one stage’s capacity in pizzas. The vertical mark is the work assigned to that kitchen. Its smallest stage capacity sets the limit.</p>
+  <div class="nwControls">
+    <div class="nwReassign">
+     <div class="nwRow"><label for="nwMove"><strong>Reroute deliveries</strong></label><button data-nw="local" class="nwLink">Return to zero</button></div>
+     <div id="nwFlow"></div>
+     <div class="nwSlider">
+      <button data-nw="minus" aria-label="Move one order toward Old Town">−</button>
+      <input id="nwMove" type="range" step="1" min="-36" max="84" value="0" aria-describedby="nwFlow nwEligible">
+      <button data-nw="plus" aria-label="Move one order toward Riverside">+</button>
+     </div>
+     <div class="nwRow nwScale"><span id="nwLeft"></span><span id="nwRight"></span></div>
+     <p class="fine" id="nwEligible"></p>
+    </div>
+    <div class="nwBoost">
+     <b>Extra capacity for this rush</b>
+     <label><input type="checkbox" id="nwOven"><span>Old Town · Run the spare oven <b>$85</b><small id="nwOvenRule"></small></span></label>
+     <label><input type="checkbox" id="nwPrep"><span>Riverside · Add a prep cook <b>$60</b><small id="nwPrepRule"></small></span></label>
+    </div>
+    <div class="nwLive">
+     <div><span class="nwMicro">Your plan</span><strong id="nwTotal"></strong></div>
+     <div><span class="nwMicro">Added cost</span><strong id="nwFee"></strong></div>
+     <button class="nwLink" data-nw="reset">Reset this month</button>
+    </div>
+  </div>
+  <div class="nwReview">
+   <div><div class="eyebrow" id="nwAdviceLabel"></div><h3 id="nwAdviceH"></h3><p id="nwAdvice"></p></div>
+   <div class="nwReviewBtns"><button class="button red" data-nw="best">Use this plan</button><button class="nwLink" data-nw="even">Try an even split</button></div>
+  </div>
+  <details id="nwCheck">
+   <summary>Check the capacity and transfer math</summary>
+   <div id="nwAudit"></div>
+   <p>One ticket represents one pizza. Local pickups and out-of-zone deliveries stay at their original shop. Moving a delivery changes its assigned kitchen and costs $1. Each order leaves one kitchen’s list and enters the other’s exactly once.</p>
+   <p>Each pizza needs dough prep, oven time, a box and cheese. The smallest confirmed capacity limits each shop. At 200 g per pizza, each kilogram of mozzarella supports five orders. If supply is missing, the other stages give an upper bound and the plan stays pending.</p>
+   <p>The recommendation checks every eligible whole-order transfer in both directions and every available combination of extra shifts. It covers as many orders as possible first, then minimizes added cost, then prefers fewer transfers.</p>
+  </details>
+  <div class="nwForward"><p class="fine">Try April’s festival, June’s missing delivery confirmation or July’s pickup promotion.</p><button class="button" data-nw="horizon">Review all 19 months →</button></div>
+ </section>
+ <div class="checker"></div>
+ <section id="nwHorizon" class="nwSection" tabindex="-1" aria-labelledby="nwHorizonTitle">
+  <div class="nwRow">
+    <div><div class="eyebrow">02 / February 2027 – August 2028</div><h2 id="nwHorizonTitle">Where does the plan <em>break?</em></h2></div>
+    <label class="nwBand">Demand<select id="nwRange"><option value="90">Low · −10%</option><option value="100" selected>Plan · 100%</option><option value="110">High · +10%</option></select></label>
+  </div>
+  <p class="nwIntro">Look ahead from opening month (M0) through M18. Each month represents one peak Friday. Select a month to see which orders you can move and where another shift would help.</p>
+  <div id="nwSummary"></div>
+  <div class="nwRow nwLegend"><strong>Orders still uncovered</strong><span class="fine">✓ Covered &nbsp; / &nbsp; Number = gap &nbsp; / &nbsp; ? Pending</span></div>
+  <div id="nwTimeline" role="group" aria-label="Choose a peak Friday"></div>
+  <p id="nwForecast" class="nwIntro"></p>
+  <div class="nwActions"><button class="button" data-nw="all">Apply recommendations</button><button class="button light" data-nw="undo" hidden>Undo batch</button><button class="nwLink" data-nw="exception">Inspect next exception</button></div>
+  <p id="nwBatch" class="fine" role="status"></p>
+  <aside id="nwJuly" aria-labelledby="nwJulyTitle">
+   <div class="eyebrow">With the recommended plans</div>
+   <h3 id="nwJulyTitle">Two Julys, a year apart.</h3>
+   <div class="nwTwo">
+    <div><button class="nwLink" data-nw="period" data-n="5">Inspect July 2027 →</button><p id="nwPickup"></p></div>
+    <div><button class="nwLink" data-nw="period" data-n="17">Inspect July 2028 →</button><p id="nwBox"></p></div>
+   </div>
+  </aside>
+  <details id="nwAssumptions">
+   <summary>How the monthly plans work</summary>
+   <p>Each demand setting keeps its own trial plans until refresh. The low and high settings adjust each shop’s original forecast by 10% and round to the nearest whole pizza. The two shops can share 40% of each shop’s orders, rounded down. During the July 2027 promotion only 15% of Old Town’s orders can move.</p>
+   <p>Old Town’s spare oven becomes available in April. Maintenance cuts the regular oven’s capacity by 40 in May. Riverside’s mixer adds 30 prep slots in August 2027, replacing the temporary cook option. April’s availability and August’s installation continue into 2028.</p>
+   <p>Costs cover rerouting, the spare oven and the extra prep cook for the selected three-hour windows. Travel limits are reflected in eligibility. The model assumes uniform pizzas, enough drivers for eligible deliveries and no carryover between months. It does not estimate profit or total monthly sales.</p>
+  </details>
+  <div class="nwExports">
+    <div><h3>Take the plan to the team.</h3><p id="nwExportScope" class="fine"></p></div>
+    <div class="nwActions"><button class="button" data-nw="note">Save decision note</button><button class="button light" data-nw="csv">Export plan CSV</button></div>
+  </div>
+ </section>
+ <div class="nwClose">
+  <div class="eyebrow">Last Slice Pizzeria / Seven decisions later</div>
+  <h2>One kilo ahead. <em>Twenty pizzas to spare.</em></h2>
+  <p>At the first shop, nine extra kilos of sauce hid eight missing kilos of mozzarella. Now the spare capacity across town can hide a queue of fifty orders. In both cases, the total looked fine.</p>
+  <p>The series began with a walk through one kitchen. It ends with a promise to a customer. Can we have your pizza ready here at seven?</p>
+  <a class="button" href="../index.html">Explore all seven cases →</a>
+ </div>
+ <div class="nwLinks nwBack"><a href="../weekly/index.html">← 06 · The Friday Effect</a><button data-nw="top">Revisit opening Friday ↑</button></div>
+</section>
+</main>
+<footer class="footer"><a href="../index.html">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.6.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
+</div>
+<script>/* Beyond the First Location. Each month is one representative peak Friday, 5–8 PM.
+   One order is one pizza. Costs are incremental dollars for this service only. */
+const NetworkModel = (() => {
+  "use strict";
+  const sites = ["Old Town", "Riverside"],
+    stages = ["Dough prep", "Oven", "Boxing", "Mozzarella"];
+  const bands = [90, 100, 110];
+  // Orders initially assigned to each kitchen. These are separate windows, never monthly totals.
+  const demand = [
+    [210, 90],
+    [195, 110],
+    [120, 200],
+    [200, 115],
+    [135, 170],
+    [230, 95],
+    [190, 150],
+    [145, 180],
+    [200, 165],
+    [155, 150],
+    [210, 170],
+    [170, 185],
+    [180, 160],
+    [210, 135],
+    [160, 200],
+    [185, 155],
+    [175, 195],
+    [190, 200],
+    [200, 180],
+  ];
+  const zero = () => ({ move: 0, oven: false, prep: false });
+  const month = (t) => new Date(Date.UTC(2027, 1 + t, 1)).toISOString().slice(0, 7);
+  const label = (t) =>
+    new Date(month(t) + "-01T12:00Z").toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  const sum = (a) => a.reduce((s, x) => s + x, 0);
+  const dollars = (x) => "$" + x.toLocaleString("en-US");
+  function context(t = 0, band = 100, verified = false) {
+    if (
+      !Number.isInteger(t) ||
+      t < 0 ||
+      t >= demand.length ||
+      !bands.includes(band) ||
+      typeof verified !== "boolean"
+    )
+      throw RangeError("Invalid planning window.");
+    const orders = demand[t].map((n) => Math.round((n * band) / 100));
+    // Coverage zones: 40% can normally be dispatched from either shop, rounded down.
+    const free = orders.map((n, i) =>
+      t === 5 && i === 0 ? Math.floor((n * 15) / 100) : Math.floor((n * 40) / 100),
+    );
+    const pending = t === 4 && !verified;
+    const levels = [
+      [200, t === 3 ? 120 : 160, 180, 190],
+      [t < 6 ? 160 : 190, 200, 180, pending ? null : t === 4 ? 140 : 200],
+    ];
+    return {
+      t,
+      band,
+      orders,
+      free,
+      locked: orders.map((n, i) => n - free[i]),
+      total: sum(orders),
+      pending,
+      levels,
+      canOven: t >= 2,
+      canPrep: t < 6,
+      label: label(t),
+    };
+  }
+  function score(c, p = zero()) {
+    const { move, oven, prep } = p;
+    if (
+      !Number.isInteger(move) ||
+      move > c.free[0] ||
+      move < -c.free[1] ||
+      typeof oven !== "boolean" ||
+      typeof prep !== "boolean" ||
+      (oven && !c.canOven) ||
+      (prep && !c.canPrep)
+    )
+      throw RangeError("Check delivery eligibility and available capacity actions.");
+    const stations = c.levels.map((a) => a.slice());
+    if (oven) stations[0][1] += 30;
+    if (prep) stations[1][0] += 30;
+    const assigned = [c.orders[0] - move, c.orders[1] + move];
+    const shops = stations.map((limits, i) => {
+      const limit = Math.min(...limits.filter((v) => v !== null));
+      const unknown = limits.includes(null);
+      const binds = stages.filter((_, k) => limits[k] === limit);
+      const gap = Math.max(0, assigned[i] - limit);
+      return {
+        limits,
+        limit,
+        unknown,
+        binds,
+        gap,
+        assigned: assigned[i],
+        served: assigned[i] - gap,
+        spare: Math.max(0, limit - assigned[i]),
+      };
+    });
+    const gap = sum(shops.map((s) => s.gap)),
+      capacity = sum(shops.map((s) => s.limit));
+    return {
+      p: { move, oven, prep },
+      shops,
+      capacity,
+      assigned,
+      served: c.total - gap,
+      gap,
+      net: sum(assigned) - c.total,
+      fee: Math.abs(move) + (oven ? 85 : 0) + (prep ? 60 : 0),
+      confirmed: !c.pending,
+      covered: !c.pending && gap === 0,
+    };
+  }
+  // Search every eligible signed transfer, and each permitted combination of one-service actions.
+  // Prioritize service, then incremental spending, then fewer transfers.
+  function solve(c) {
+    if (c.pending) return null;
+    let best = null;
+    for (const oven of c.canOven ? [false, true] : [false])
+      for (const prep of c.canPrep ? [false, true] : [false]) {
+        for (let move = -c.free[1]; move <= c.free[0]; move++) {
+          const r = score(c, { move, oven, prep });
+          if (
+            !best ||
+            r.gap < best.gap ||
+            (r.gap === best.gap &&
+              (r.fee < best.fee || (r.fee === best.fee && Math.abs(move) < Math.abs(best.p.move))))
+          )
+            best = r;
+        }
+      }
+    return best;
+  }
+  function balanced(c) {
+    const move = Math.min(c.free[0], Math.max(-c.free[1], Math.round((c.orders[0] - c.orders[1]) / 2)));
+    return { ...zero(), move };
+  }
+  function route(x) {
+    if (!x) return "Keep all orders local";
+    return `Move ${Math.abs(x)} ${Math.abs(x) === 1 ? "delivery" : "deliveries"} from ${sites[x > 0 ? 0 : 1]} to ${sites[x > 0 ? 1 : 0]}`;
+  }
+  function describe(r) {
+    return (
+      [
+        route(r.p.move),
+        ...(r.p.oven ? ["Run the spare oven at Old Town"] : []),
+        ...(r.p.prep ? ["Add a prep cook at Riverside"] : []),
+      ].join(". ") + "."
+    );
+  }
+  function event(c) {
+    if (c.t === 0)
+      return "Opening month. The spare oven starts in April. Riverside can already call in a prep cook.";
+    if (c.t === 1)
+      return "The spare oven is still being installed. Only Riverside can add a shift this month.";
+    if (c.t === 2)
+      return "A riverside festival shifts demand east. Old Town’s spare oven is now available.";
+    if (c.t === 3) return "Maintenance cuts Old Town’s usual oven capacity by 40 pizzas this Friday.";
+    if (c.t === 4)
+      return c.pending
+        ? "Riverside’s cheese allocation is missing. Check the supplier’s reply before committing orders."
+        : "The supplier confirmed 28 kg for Riverside. At 200 g per pizza, that covers 140 orders.";
+    if (c.t === 5)
+      return "A local pickup promotion means only 15% of Old Town’s orders can move this month.";
+    if (c.t === 6)
+      return "Riverside’s new mixer adds 30 prep slots. Boxing now limits the shop to 180. The mixer replaces the temporary prep shift.";
+    return "The new mixer is already in Riverside’s plan. Extra prep would leave the boxing limit unchanged.";
+  }
+  function advise(c, best) {
+    if (!best) return "Hold the commitment until Riverside’s mozzarella allocation is confirmed.";
+    if (best.covered)
+      return (
+        describe(best) +
+        " All " +
+        c.total +
+        " orders fit for " +
+        dollars(best.fee) +
+        " in additional cost."
+      );
+    const stuck = best.shops.findIndex((s, i) => s.gap > 0 && c.locked[i] > s.limit);
+    const why =
+      stuck >= 0
+        ? `${sites[stuck]} must keep ${c.locked[stuck]} local orders, above its ${best.shops[stuck].limit} slots.`
+        : best.shops.every((s) => s.binds.includes("Boxing"))
+          ? `The two teams can box ${best.capacity} pizzas against ${c.total} orders. Moving deliveries cannot raise that limit.`
+          : `The kitchens can make ${best.capacity} pizzas against ${c.total} orders with the available shifts.`;
+    return (
+      describe(best) +
+      " " +
+      why +
+      ` Offer a later time for ${best.gap} ${best.gap === 1 ? "order" : "orders"} before confirming the rush.`
+    );
+  }
+  function horizon(band = 100, verified = false, plans = {}) {
+    return demand.map((_, t) => {
+      const c = context(t, band, verified),
+        base = score(c),
+        current = score(c, plans[t] || zero()),
+        best = solve(c);
+      return { c, base, current, best };
+    });
+  }
+  const csvRow = (list) => list.map((v) => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(",");
+  function csv(rows) {
+    const fields = [
+      "Period",
+      "Month",
+      "Demand_percent",
+      "Status",
+      "Shop",
+      "Original_orders",
+      "Eligible_deliveries",
+      "Locked_orders",
+      "Net_in",
+      "Assigned_orders",
+      "Prep_slots",
+      "Oven_slots",
+      "Boxing_slots",
+      "Cheese_slots",
+      "Known_limit",
+      "Limiting_known_stage",
+      "Confirmed_shortfall",
+      "Spare_according_to_known_limits",
+      "Spare_oven",
+      "Prep_cook",
+      "Local_action_USD",
+      "Outbound_delivery_USD",
+      "Suggested_net_in",
+      "Suggested_oven",
+      "Suggested_cook",
+      "Suggested_shortfall",
+    ];
+    const lines = [csvRow(fields)];
+    for (const { c, current: r, best } of rows)
+      r.shops.forEach((s, i) => {
+        const flow = (i ? 1 : -1) * r.p.move;
+        lines.push(
+          csvRow([
+            "M" + c.t,
+            month(c.t),
+            c.band,
+            c.pending ? "Pending" : r.covered ? "Covered" : "Gap",
+            sites[i],
+            c.orders[i],
+            c.free[i],
+            c.locked[i],
+            flow,
+            s.assigned,
+            ...s.limits,
+            s.limit,
+            s.binds.join(" + "),
+            c.pending ? null : s.gap,
+            s.spare,
+            +(!i && r.p.oven),
+            +(i === 1 && r.p.prep),
+            i ? (r.p.prep ? 60 : 0) : r.p.oven ? 85 : 0,
+            Math.max(0, -flow),
+            best ? (i ? 1 : -1) * best.p.move : null,
+            best ? +(!i && best.p.oven) : null,
+            best ? +(i === 1 && best.p.prep) : null,
+            best?.shops[i].gap,
+          ]),
+        );
+      });
+    return lines.join("\r\n");
+  }
+  return {
+    sites,
+    stages,
+    bands,
+    zero,
+    month,
+    label,
+    context,
+    score,
+    solve,
+    balanced,
+    horizon,
+    route,
+    describe,
+    event,
+    advise,
+    csv,
+    dollars,
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = NetworkModel;
+;
+(() => {
+  "use strict";
+  const M = NetworkModel,
+    root = document.getElementById("networkApp");
+  const get = (id) => root.querySelector("#nw" + id),
+    button = (cmd) => root.querySelector('[data-nw="' + cmd + '"]');
+  const set = (id, x) => (get(id).textContent = x),
+    html = (id, x) => (get(id).innerHTML = x);
+  const { sites, stages, dollars } = M;
+  const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+  const plural = (n, noun) => n.toLocaleString("en-US") + " " + noun + (n === 1 ? "" : "s");
+  const signed = (v) => (v === 0 ? "0" : v > 0 ? "+" + v : "−" + Math.abs(v));
+  const jump = (id) => {
+    const x = get(id);
+    x.focus({ preventScroll: true });
+    x.scrollIntoView({ block: "start" });
+  };
+  const percent = (v, den) => Math.round((100 * v) / den) + "%";
+  let t = 0,
+    band = 100,
+    verified = false,
+    ready = false,
+    first = null;
+  const books = {},
+    backups = {};
+  const rows = () => (books[band] ??= M.horizon(band, verified));
+  const selected = () => rows()[t];
+  function update(plan) {
+    const row = selected();
+    row.current = M.score(row.c, plan);
+    delete backups[band];
+    render();
+  }
+  function openMonth(index) {
+    t = index;
+    render();
+    jump("Desk");
+  }
+  function shopHTML(s, i, c, p) {
+    const top = Math.max(...p.assigned, 200);
+    const desc = s.unknown
+      ? "Supply pending"
+      : s.gap
+        ? plural(s.gap, "order") + " over capacity"
+        : s.spare
+          ? plural(s.spare, "slot") + " left"
+          : "At capacity";
+    return `<article class="nwShop ${s.unknown ? "nwHold" : s.gap ? "nwRisk" : ""}">
+  <div class="nwRow"><h3>${sites[i]}</h3><b>${desc}</b></div>
+  <div class="nwRatio"><strong>${s.assigned}</strong><span> / ${s.limit} ${s.unknown ? "known " : ""}slots</span><b>${s.unknown ? "Unverified" : percent(s.assigned, s.limit) + " load"}</b></div>
+  <div class="nwStages">${s.limits
+    .map(
+      (limit, k) => `<div class="nwStage ${limit === s.limit ? "nwBind" : ""}"><span>${stages[k]}</span>
+   <div class="nwTrack ${limit == null ? "nwBlank" : ""}" aria-hidden="true">${limit == null ? "" : `<div style="width:${(100 * limit) / top}%"></div>`}<i style="left:${(100 * s.assigned) / top}%"></i></div>
+   <b>${limit ?? "?"}</b></div>`,
+    )
+    .join("")}</div>
+  <div class="nwLimit">${s.unknown ? "Known limit" : "Bottleneck"} · <b>${s.binds.join(" + ")}</b></div>
+  <div class="fine">${c.orders[i]} original orders · ${c.locked[i]} must stay · ${c.free[i]} can move</div>
+  </article>`;
+  }
+  function status(c, plan) {
+    const s = get("Status");
+    s.classList.toggle("nwOK", plan.covered);
+    s.classList.toggle("nwPending", c.pending);
+    let headline, explanation;
+    if (c.pending) {
+      headline = "Supply confirmation pending.";
+      explanation = `Known stages allow up to ${plan.capacity} pizzas. Riverside’s missing mozzarella quantity prevents a firm commitment. Read the supplier reply to finish the check.`;
+    } else if (plan.covered) {
+      headline = `All ${c.total} orders covered.`;
+      const spare = plan.shops.map((x) => x.spare);
+      explanation = `Old Town can take ${spare[0]} more and Riverside can take ${spare[1]} more, if those customers can be served there.`;
+      if (t === 0 && band === 100 && plan.p.move === 60 && !plan.p.prep)
+        explanation =
+          "Both shops have ten slots left. Moving 50 deliveries instead would save $10, but all 20 open slots would then be at Riverside.";
+      if (t === 0 && band === 100 && plan.p.move === 50 && !plan.p.prep)
+        explanation =
+          "Old Town is full. All 20 free slots are at Riverside. Accept those extra orders only if Riverside can serve them.";
+    } else {
+      headline = plural(plan.gap, "order") + " at risk.";
+      const lost = plan.shops
+        .map((s, i) => (s.gap ? `${sites[i]} is ${s.gap} short` : null))
+        .filter(Boolean)
+        .join(" and ");
+      const spare = plan.shops.findIndex((s) => s.spare > 0);
+      explanation = `${lost}. ${spare < 0 ? "Neither kitchen has room to take more orders." : `${sites[spare]} has ${plan.shops[spare].spare} free slots. Only eligible deliveries can cross town.`}`;
+    }
+    html(
+      "Status",
+      `<div class="nwMicro">${c.label} · ${c.total} orders · ${plan.capacity} ${c.pending ? "known " : ""}slots</div><h3>${headline}</h3><p>${explanation}</p>`,
+    );
+  }
+  function controls(c, r) {
+    const { move, oven, prep } = r.p;
+    const slider = get("Move");
+    slider.min = -c.free[1];
+    slider.max = c.free[0];
+    slider.value = move;
+    slider.setAttribute("aria-valuetext", M.route(move));
+    slider.style.setProperty("--zero", (100 * c.free[1]) / (c.free[0] + c.free[1]) + "%");
+    button("minus").disabled = move <= -c.free[1];
+    button("plus").disabled = move >= c.free[0];
+    set("Flow", M.route(move));
+    set("Left", `← ${c.free[1]} to Old Town`);
+    set("Right", `${c.free[0]} to Riverside →`);
+    set(
+      "Eligible",
+      "Only deliveries inside both service areas can move. Each costs $1 to reroute. Pickups stay local.",
+    );
+    get("Oven").checked = oven;
+    get("Prep").checked = prep;
+    get("Oven").disabled = !c.canOven;
+    get("Prep").disabled = !c.canPrep;
+    set(
+      "OvenRule",
+      c.canOven
+        ? "Adds 30 oven slots. The boxing team can handle 180."
+        : "Available from Apr 2027 · 30 extra oven slots.",
+    );
+    set(
+      "PrepRule",
+      c.canPrep
+        ? "Adds 30 prep slots. The boxing team can handle 180."
+        : "The new mixer already includes this increase.",
+    );
+    set(
+      "Total",
+      c.pending
+        ? "Pending supply"
+        : r.covered
+          ? `${r.served} covered`
+          : `${r.served} served · ${r.gap} short`,
+    );
+    set("Fee", dollars(r.fee));
+  }
+  function advice(c, current, best) {
+    let title = "Confirm the cheese delivery.",
+      title2 = "Decision on hold";
+    if (best) {
+      const extra = current.gap - best.gap,
+        diff = current.fee - best.fee;
+      title2 = "Recommended plan · " + dollars(best.fee) + " added";
+      if (extra > 0) title = `Cover ${extra} more ${extra === 1 ? "order" : "orders"}.`;
+      else if (diff > 0) title = `Save ${dollars(diff)} with the same coverage.`;
+      else if (best.gap > 0)
+        title = `${plural(best.gap, "order")} still ${best.gap === 1 ? "needs" : "need"} another time.`;
+      else title = "Your plan covers the rush at the lowest cost.";
+    }
+    set("AdviceLabel", title2);
+    set("AdviceH", title);
+    set("Advice", M.advise(c, best));
+    const same = best && ["move", "prep", "oven"].every((k) => best.p[k] === current.p[k]);
+    const b = button("best");
+    b.disabled = !best || same;
+    b.textContent = !best ? "Awaiting reply" : same ? "Plan applied" : "Use this plan";
+    const even = M.balanced(c);
+    button("even").textContent =
+      Math.abs(c.orders[0] - c.orders[1] - 2 * even.move) > 1
+        ? "Split as evenly as allowed"
+        : "Try an even split";
+  }
+  function audit(c, base, r) {
+    const row = (key, a, b) => `<tr><th scope="row">${key}</th><td>${a}</td><td>${b}</td></tr>`;
+    const both = (key, fn) => row(key, ...[0, 1].map(fn));
+    const increase = r.capacity - base.capacity;
+    html(
+      "Audit",
+      `<table aria-label="Kitchen allocation and capacity calculation">
+    <thead><tr><th scope="col">${c.label}</th><th scope="col">Old Town</th><th scope="col">Riverside</th></tr></thead><tbody>
+    ${row("Original orders", ...c.orders)}
+    ${row("Net transfer", signed(-r.p.move), signed(r.p.move))}
+    ${row("Assigned orders", ...r.assigned)}
+    ${both("Original limit", (i) => base.shops[i].limit)}
+    ${both("Extra stage slots", (i) => (i === 0 ? (r.p.oven ? "+30" : "0") : r.p.prep ? "+30" : "0"))}
+    ${both("Usable gain", (i) => signed(r.shops[i].limit - base.shops[i].limit))}
+    ${both("Cheese supply", (i) => (r.shops[i].limits[3] === null ? "Pending" : r.shops[i].limits[3] / 5 + " kg"))}
+    ${both("Final limit", (i) => (r.shops[i].unknown ? "Up to " + r.shops[i].limit : r.shops[i].limit))}
+    ${both("Rerouting cost", (i) => dollars(Math.max(0, (i ? -1 : 1) * r.p.move)))}
+    ${row("Extra capacity cost", dollars(r.p.oven ? 85 : 0), dollars(r.p.prep ? 60 : 0))}
+    </tbody></table>
+    <p><b>Order check</b> · ${r.assigned[0]} + ${r.assigned[1]} = ${c.total}. The two transfers net to ${r.net}.</p>
+    <p><b>Capacity check</b> · ${base.capacity} original slots + ${increase} usable slots = ${r.capacity}${c.pending ? " before the supplier check" : ""}. ${(r.p.oven || r.p.prep) && increase < 30 * (+r.p.oven + +r.p.prep) ? "A different stage limits the gain from the extra shift." : ""}</p>`,
+    );
+  }
+  function totals() {
+    const all = rows(),
+      ok = all.filter((x) => x.best),
+      pending = all.length - ok.length;
+    return {
+      ok,
+      pending,
+      gap: sum(ok, (x) => x.current.gap),
+      cost: sum(ok, (x) => x.current.fee),
+      full: sum(ok, (x) => Number(x.current.covered)),
+      minimum: sum(ok, (x) => x.best.gap),
+      bestCost: sum(ok, (x) => x.best.fee),
+    };
+  }
+  function drawMonths() {
+    const { ok, pending, gap, cost, full, minimum, bestCost } = totals();
+    const stat = (v, k) => `<div><b>${v}</b><span>${k}</span></div>`;
+    html(
+      "Summary",
+      stat(full + " / " + ok.length, "Fridays fully covered") +
+        stat(gap, "Uncovered orders") +
+        stat(dollars(cost), "Added cost") +
+        stat(pending, "Pending supply"),
+    );
+    for (const b of get("Timeline").querySelectorAll("button")) {
+      const j = +b.dataset.n,
+        { c, current: r } = rows()[j];
+      const label = c.pending ? "pending" : r.gap ? r.gap + " uncovered" : "covered";
+      b.setAttribute("aria-pressed", j === t);
+      b.setAttribute("aria-label", `M${j} · ${c.label}, ${label}`);
+      b.className = c.pending ? "nwHold" : r.gap ? "nwRisk" : "nwClear";
+      b.querySelector("b").textContent = c.pending ? "?" : r.gap || "✓";
+    }
+    const pendingText = pending
+      ? " June 2027 stays out of the totals until you read the supplier reply."
+      : "";
+    set(
+      "Forecast",
+      `Across ${ok.length} checked Fridays, the best available plans leave ${plural(minimum, "order")} uncovered at ${dollars(bestCost)} in added cost.${pendingText}`,
+    );
+    const pickup = rows()[5],
+      boxing = rows()[17];
+    const largest = Math.max(...ok.map((x) => x.best.gap));
+    set(
+      "Pickup",
+      `The promotion keeps ${pickup.c.locked[0]} orders at Old Town. Even with the spare oven, the team can box ${pickup.best.shops[0].limit}. ` +
+        (pickup.best.gap
+          ? `Offer ${pickup.best.gap} customers a later pickup or a different shop.`
+          : `Reroute ${pickup.best.p.move} deliveries and every pickup fits.`),
+    );
+    set(
+      "Box",
+      `Together, the teams can box ${boxing.best.capacity} pizzas for ${boxing.c.total} orders. ` +
+        (boxing.best.gap
+          ? `The gap of ${boxing.best.gap}${boxing.best.gap === largest ? " is the largest in the plan" : " remains"}. Test a longer pickup window or add boxing capacity.`
+          : `That leaves ${boxing.best.capacity - boxing.c.total} slots across both kitchens. Try higher demand to find the limit.`),
+    );
+    button("undo").hidden = !backups[band];
+    button("exception").disabled = rows().every((x) => x.current.covered);
+    const matched =
+      gap === minimum &&
+      cost === bestCost &&
+      ok.every((x) => Math.abs(x.current.p.move) === Math.abs(x.best.p.move));
+    button("all").disabled = matched;
+    button("all").textContent = matched ? "Recommendations applied" : "Apply recommendations";
+    set(
+      "Batch",
+      backups[band]
+        ? "Batch applied. Undo restores the previous plans for this demand setting until your next edit."
+        : `Apply to all checked Fridays at ${band}% demand. You can undo this batch. Other demand settings keep their own plans.`,
+    );
+    const { c } = selected();
+    set(
+      "ExportScope",
+      `The note explains ${c.label}. The CSV includes both kitchens across all 19 Fridays at ${band}% demand. Changes last until refresh.`,
+    );
+  }
+  function render() {
+    const { c, base, current: r, best } = selected();
+    get("Month").value = t;
+    get("Band").value = band;
+    get("Range").value = band;
+    set("Change", M.event(c));
+    button("reply").hidden = !c.pending;
+    status(c, r);
+    html("Shops", r.shops.map((s, i) => shopHTML(s, i, c, r)).join(""));
+    controls(c, r);
+    advice(c, r, best);
+    audit(c, base, r);
+    drawMonths();
+    root
+      .querySelectorAll('[data-nw="start"]')
+      .forEach((b) => selectedFlag(b, t === 0 && band === 100 && +b.dataset.n === first));
+  }
+  function selectedFlag(b, state) {
+    b.setAttribute("aria-pressed", String(state));
+  }
+  function note() {
+    const { c, base, current: r, best } = selected();
+    const { ok, pending, gap, cost, minimum, bestCost } = totals();
+    return [
+      "LAST SLICE PIZZERIA / CAPACITY DECISION",
+      "Fictional exercise · " + c.label + " · Peak Friday 5–8 PM · " + band + "% demand",
+      "",
+      M.event(c),
+      "",
+      `Current allocation · ${c.total} orders · ${dollars(r.fee)} incremental cost`,
+      M.describe(r),
+      ...r.shops.map(
+        (s, i) =>
+          `${sites[i]} · ${c.orders[i]} originally assigned, ${c.locked[i]} locked, ${signed(s.assigned - c.orders[i])} net moved, ${s.assigned} now assigned. ${s.unknown ? "Upper bound" : "Capacity"} ${s.limit}. ${s.binds.join(" + ")} limits the known stages. ${s.unknown ? "Confirm ingredient supply." : s.gap + " uncovered."}`,
+      ),
+      `Order balance · ${r.assigned[0]} + ${r.assigned[1]} = ${c.total}, net change ${r.net}.`,
+      `Added cost · ${dollars(Math.abs(r.p.move))} deliveries + ${dollars(r.p.oven ? 85 : 0)} spare oven + ${dollars(r.p.prep ? 60 : 0)} prep.`,
+      c.pending
+        ? "Decision pending. Confirm supply before accepting these orders."
+        : `Without changes, ${base.gap} orders are at risk. Your plan leaves ${r.gap} uncovered.`,
+      "",
+      "Recommended next step",
+      M.advise(c, best),
+      best
+        ? `Added cost ${dollars(best.fee)}. Confirm delivery eligibility and staffing before promising the time.`
+        : "No verified recommendation yet.",
+      "",
+      `19-month view · ${ok.length} checked peak Fridays · ${pending} pending`,
+      `Your plans leave ${gap} orders uncovered at ${dollars(cost)}. The lowest-cost plans for maximum service leave ${minimum} uncovered at ${dollars(bestCost)}.`,
+      "Each month represents one service, one pizza per order. Excludes pending months from totals. No changes sent to a kitchen.",
+    ].join("\n");
+  }
+  function download(name, text) {
+    const link = document.createElement("a");
+    link.download = "Last-Slice-07-" + name;
+    const url = URL.createObjectURL(
+      new Blob([text], { type: (name.endsWith(".csv") ? "text/csv" : "text/plain") + ";charset=utf-8" }),
+    );
+    link.href = url;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  function edit(p) {
+    if (t === 0 && band === 100) first = null;
+    update(p);
+  }
+  function evidence() {
+    verified = true;
+    for (const book of Object.values(books)) {
+      const c = M.context(4, book[4].c.band, true);
+      book[4] = { c, base: M.score(c), current: M.score(c, book[4].current.p), best: M.solve(c) };
+    }
+    render();
+    get("Event").focus();
+  }
+  function applyAll(undo) {
+    if (undo && !backups[band]) return;
+    if (!undo) backups[band] = rows().map((row) => ({ ...row.current.p }));
+    rows().forEach(({ c, best }, i) => {
+      const p = undo ? backups[band][i] : best?.p;
+      if (p) rows()[i].current = M.score(c, p);
+    });
+    if (undo) delete backups[band];
+    if (band === 100) first = null;
+    render();
+  }
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-nw]");
+    if (!b) return;
+    const n = +b.dataset.n,
+      { c, current, best } = selected(),
+      p = current.p;
+    switch (b.dataset.nw) {
+      case "start": {
+        t = 0;
+        band = 100;
+        first = n;
+        const opening = selected();
+        update(n === 1 ? M.balanced(opening.c) : n === 2 ? opening.best.p : M.zero());
+        jump("Desk");
+        break;
+      }
+      case "period":
+        openMonth(n);
+        break;
+      case "desk":
+        jump("Desk");
+        break;
+      case "horizon":
+        jump("Horizon");
+        break;
+      case "top":
+        jump("Hero");
+        break;
+      case "reply":
+        evidence();
+        break;
+      case "local":
+        edit({ ...p, move: 0 });
+        break;
+      case "minus":
+        edit({ ...p, move: p.move - 1 });
+        break;
+      case "plus":
+        edit({ ...p, move: p.move + 1 });
+        break;
+      case "best":
+        if (best) edit(best.p);
+        break;
+      case "even":
+        edit({ ...p, move: M.balanced(c).move });
+        break;
+      case "reset":
+        edit(M.zero());
+        break;
+      case "all":
+        applyAll(false);
+        break;
+      case "undo":
+        applyAll(true);
+        break;
+      case "exception": {
+        for (let k = 1; k <= 19; k++) {
+          const j = (t + k) % 19;
+          if (!rows()[j].current.covered) {
+            openMonth(j);
+            break;
+          }
+        }
+        break;
+      }
+      case "csv":
+        download("plan-" + band + ".csv", M.csv(rows()));
+        break;
+      case "note":
+        download("decision-" + M.month(t) + ".txt", note());
+        break;
+    }
+  });
+  get("Month").addEventListener("change", (e) => {
+    t = +e.target.value;
+    render();
+  });
+  for (const id of ["Band", "Range"])
+    get(id).addEventListener("change", (e) => {
+      band = +e.target.value;
+      render();
+    });
+  get("Move").addEventListener("input", (e) => edit({ ...selected().current.p, move: +e.target.value }));
+  for (const id of ["Oven", "Prep"])
+    get(id).addEventListener("change", (e) =>
+      edit({ ...selected().current.p, [id.toLowerCase()]: e.target.checked }),
+    );
+  window.activateNetwork = () => {
+    if (ready) return;
+    get("Event").tabIndex = -1;
+    html(
+      "Month",
+      rows()
+        .map(({ c }) => `<option value="${c.t}">${c.label} · M${c.t}</option>`)
+        .join(""),
+    );
+    html(
+      "Timeline",
+      [2027, 2028]
+        .map(
+          (year) =>
+            `<div class="nwYear"><h3>${year}</h3><div>${rows()
+              .filter(({ c }) => c.label.endsWith(String(year)))
+              .map(
+                ({ c }) =>
+                  `<button data-nw="period" data-n="${c.t}"><span>${c.label.slice(0, 3)}</span><b></b><small>M${c.t}</small></button>`,
+              )
+              .join("")}</div></div>`,
+        )
+        .join(""),
+    );
+    render();
+    ready = true;
+  };
+  if (document.body.dataset.standalone === "network") {
+    root.hidden = false;
+    window.activateNetwork();
+  }
+})();</script>
+</body>
+</html>
