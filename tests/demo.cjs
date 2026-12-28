@@ -55,7 +55,8 @@ const server = http.createServer((req, res) => {
         await page.locator(selector).first().waitFor();
         await fit();
       };
-      await visit("", "#story");
+      await visit("", "#ownerJourney");
+      await visit("#overview", "#story");
       assert.match(await page.title(), /Last Slice Pizzeria/);
       const legacy = JSON.stringify({ mode: "summary", step: 2, values: [2, 4, 3] });
       const current = "last_slice_opening_draft_v2";

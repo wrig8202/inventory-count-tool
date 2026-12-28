@@ -184,7 +184,7 @@ p {
 }
 .fine {
   font-size: 12px;
-  color: #647060;
+  color: #506450;
   line-height: 1.6;
 }
 .hero {
@@ -1783,21 +1783,81 @@ dialog .history {
  .nav-links a[href="#process"]{display:inline}
  .nav-links a{font-size:12px}
 }</style>
-</head>
+<style>
+html:has(#ownerStrip:not([hidden])) { scroll-padding-top:calc(var(--owner-strip-height,48px) + 6px) }
+#ownerStrip {
+  display:grid;
+  position:sticky;
+  top:0;
+  z-index:60;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:stretch;
+  padding-inline:5px;
+  background:#263d32;
+  color:#fffdf4;
+  border-radius:0 0 7px 7px;
+  font:600 14px/1.3 var(--sans,Arial,sans-serif);
+}
+#ownerStrip [hidden], #ownerStrip[hidden], body.bayTV #ownerStrip { display:none!important }
+#ownerStrip a {
+  display:flex;align-items:center;justify-content:center;
+  min-height:48px;padding:4px 14px;gap:7px;
+  text-decoration:none;color:inherit;touch-action:manipulation;
+}
+#ownerStrip a:hover { text-decoration:underline;text-underline-offset:4px }
+#ownerStrip a:focus-visible { outline:3px solid #ffdf91;outline-offset:-4px;border-radius:5px }
+#ownerPrev { justify-self:start }
+#ownerStrip #ownerNext { justify-self:end;color:#ffe29e }
+#ownerStrip #ownerNext span+span { margin-inline-start:-.24em }
+#ownerStrip svg { flex-shrink:0;width:17px;height:17px }
+#ownerStrip #ownerHere { gap:10px }
+#ownerStrip #ownerHere svg { width:21px;height:21px;color:#ffe29e }
+#ownerStrip b {
+  font:600 12px/1.5 var(--sans,Arial,sans-serif);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  border-left:1px dashed #abb8a2;padding-left:10px;color:#ffe29e;
+}
+@media (max-width:600px) {
+  #ownerStrip { grid-template-columns:auto 1fr auto;padding-inline:1px;font-size:13px }
+  #ownerStrip a { min-height:46px;padding:4px 8px;gap:5px }
+  #ownerStrip svg { width:15px;height:15px }
+  #ownerStrip #ownerHere { gap:6px }
+  #ownerStrip #ownerHere svg { display:none }
+  #ownerStrip b { padding-left:6px }
+}
+@media (max-width:380px) {
+  #ownerStrip #ownerNext span+span { display:none }
+  #ownerStrip a { padding-inline:6px }
+}
+@media (max-width:297px) {
+  #ownerStrip b { display:none }
+  #ownerStrip a { padding-inline:3px }
+}
+@media (max-height:360px) {
+  #ownerStrip { position:static }
+  html:has(#ownerStrip:not([hidden])) { scroll-padding-top:0 }
+}
+@media print { #ownerStrip { display:none!important } }
+</style></head>
 <body data-home="case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 <header class="nav">
 <a class="identity" href="#case">Olivia N. Wright<small>Operations × design × technology</small></a>
-<nav class="nav-links" aria-label="Main navigation"><a href="../index.html" class="backOverview">All cases</a><a href="#case">Case study</a><a href="#process">The process</a><a href="#start" id="demoLink">Try the demo <i class=up-arrow aria-hidden=true></i></a></nav>
+<nav class="nav-links" aria-label="Main navigation"><a href="../index.html#overview" class="backOverview">All cases</a><a href="#case">Case study</a><a href="#process">The process</a><a href="#start" id="demoLink">Try the demo <i class=up-arrow aria-hidden=true></i></a></nav>
 </header>
+<nav id="ownerStrip" aria-label="Your decisions as the owner" hidden>
+<a id="ownerPrev"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10H2M9 3L2 10L9 17"/></svg>Back</a>
+<a id="ownerHere"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M4 6Q12 1 20 6L12 22ZM3 6L2 3Q12-2 22 3L21 6Q12 2 3 6Z"/><circle cx="10" cy="9" r="1.1"/><circle cx="14.8" cy="10" r=".9"/><circle cx="12" cy="15" r=".85"/></svg>Your story<b></b></a>
+<a id="ownerNext"><span>Next</span><span>decision</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
+</nav>
 <main tabindex="-1" id="main">
 <noscript>Enable JavaScript to run this offline demonstration.</noscript>
 <div id="case" hidden><section class="hero">
   <div>
     <div class="eyebrow">Before the First Order / Case study 01</div>
     <h1>12 kg on file.<br><em>4 kg on the shelf.</em></h1>
-    <p class="lead">I shadowed a manufacturing inventory count and saw how easily a discrepancy could lose its location. I built a counting tool that keeps the quantity, shelf and observation together for the next shift.</p>
+    <p class="lead">You own Last Slice Pizzeria. It’s Friday morning and the cooler holds two cases of mozzarella. Your records say six. Before you send someone to buy more, what else do you need to check?</p>
     <div class="actions">
       <button class="button red" data-sample-brief>See sample results <span aria-hidden="true"><i class=up-arrow aria-hidden=true></i></span></button>
       <a class="button light" href="#start">Try the opening count</a>
@@ -1822,14 +1882,14 @@ dialog .history {
 </section>
 <div class="checker" aria-hidden="true"></div>
 <div class="meta">
-  <div><span>My role</span><strong>Floor observation · design · development</strong></div>
+  <div><span>Olivia’s role</span><strong>Floor observation · design · development</strong></div>
   <div><span>The workflow</span><strong>Count → reconcile → plan</strong></div>
   <div><span>The setting</span><strong>Three kitchen stops · One opening shift</strong></div>
 </div>
 <section class="section">
   <div class="section-head">
-    <div><div class="eyebrow">01 / The problem</div><h2>Where did the<br>difference come from?</h2></div>
-    <p class="lead">While shadowing a daily inventory count, I watched someone tally stock on paper, then enter totals in a spreadsheet. When the numbers disagreed, we still had to figure out where to look.</p>
+    <div><div class="eyebrow">01 / Olivia’s field notes</div><h2>Where did the<br>difference come from?</h2></div>
+    <p class="lead">I was the planner waiting for the count. In the plant, I followed the person who tallied stock on paper and entered totals in a spreadsheet. When two numbers disagreed, the first thing I needed was the location.</p>
   </div>
   <div class="cards">
     <article class="card"><span class="num">01 — WALK-IN COOLER</span><h3>Eight kilos below the record.</h3><p>The record shows six cases of mozzarella. The opener finds two. Saving the shelf location gives the next shift a place to start investigating.</p></article>
@@ -1848,7 +1908,7 @@ dialog .history {
   <div class="cards">
     <article class="card"><span class="num">01 — CHOOSE</span><h3>Set the route.</h3><p>Choose the whole kitchen or just the stops you need. Check against the system or count blind to record an independent observation.</p></article>
     <article class="card"><span class="num">02 — RECORD</span><h3>Keep the evidence.</h3><p>Enter containers or kilograms. Record an empty shelf as zero. Leave an unchecked stop open. Add a note while the details are fresh.</p></article>
-    <article class="card"><span class="num">03 — HAND OFF</span><h3>Know what’s ready.</h3><p>A spot check can explain a local discrepancy. A complete kitchen count unlocks the inventory review and the CSV for <em>Before the Dinner Rush</em>.</p></article>
+    <article class="card"><span class="num">03 — HAND OFF</span><h3>Know what’s ready.</h3><p>A spot check tells you what’s on one shelf. Finish all three stops to take your count into <em>Before the Dinner Rush</em> and see how long it will last.</p></article>
   </div>
   <div class="actions">
     <a class="button" href="#start">Take the kitchen walk <i class=up-arrow aria-hidden=true></i></a>
@@ -1877,7 +1937,7 @@ dialog .history {
     </div>
   </div>
 </section></div>
-<article class="article" id="process" hidden><div class="eyebrow">Behind the project / Last Slice 01</div>
+<article class="article" id="process" hidden><div class="eyebrow">Olivia’s field notes / Last Slice 01</div>
 <h1>What can a planner<br><em>trust about a count?</em></h1>
 <p class="lead">I was the planner waiting for the number. Following the person who collected it changed what I wanted the tool to capture.</p>
 <div class="actions"><a class="button red" href="#start">Try the opening count <i class=up-arrow aria-hidden=true></i></a><a class="button light" href="#case">Read the case study</a></div>
@@ -1930,8 +1990,8 @@ dialog .history {
 <div>
 <div class="eyebrow">Last Slice Pizzeria / Case study 01</div>
 <h1>Before the<br><em>first order.</em></h1>
-<p class="welcome-kicker">Can the next shift trust the count?</p>
-<p class="lead">Check three shelves for the opening shift, or jump to the sample results to see how two discrepancies can hide in one total.</p>
+<p class="welcome-kicker">Can you trust your opening count?</p>
+<p class="lead">You own Last Slice Pizzeria. Before you open, check three shelves or use your team’s sample count. One total can hide two very different surprises.</p>
 <p id="legacyGuide" class="fine" hidden></p>
 <p id="setupHint">Check three stops and give the next shift a count they can plan from.</p>
 <div class="actions"><button class="button red" id="guideStart">Start the opening count <span aria-hidden="true"><i class=up-arrow aria-hidden=true></i></span></button><button class="button light" data-sample-brief>See sample results</button></div>
@@ -1952,7 +2012,7 @@ dialog .history {
 <div id="live" hidden></div>
 <div id="saveNotice" class="feedback" role="alert" hidden>Local saving is unavailable. Download a backup before closing this tab.</div>
 </main>
-<footer class="footer"><a class="seriesLink" href="../index.html">Last Slice Pizzeria <i class=up-arrow aria-hidden=true></i></a><span>Olivia N. Wright · AI-assisted development · v2.6.0</span><span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio <i class=up-arrow aria-hidden=true></i></a></span></footer>
+<footer class="footer"><a class="seriesLink" href="../index.html#overview">Last Slice Pizzeria <i class=up-arrow aria-hidden=true></i></a><span>Olivia N. Wright · AI-assisted development · v2.8.0</span><span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio <i class=up-arrow aria-hidden=true></i></a></span></footer>
 </div>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="dialogtop"><div class="eyebrow">Last Slice / Opening shift</div><button class="clear" id="close" aria-label="Close">×</button></div><h2 id="modalTitle"></h2><div id="modalContent"></div></dialog>
 <div id="toast" role="status"></div>
@@ -2387,10 +2447,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
     openWork();
   }
   const route = () => location.hash.slice(1) || document.body.dataset.entry || document.body.dataset.home;
-  function sampleBrief() {
-    if (beforeSample) return;
-    beforeSample = { a, screen, activeTab };
-    a = create();
+  function sampleOpening() {
+    const a = create();
     const opening = new Date(2026, 11, 18, 8);
     a.date = date(opening);
     a.started = opening.toISOString();
@@ -2399,6 +2457,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
       save(a, i, String(s.seen), "containers", "");
       a.data[i].time = a.started;
     });
+    return a;
+  }
+  if (window.openOutlook) window.sampleOpening = sampleOpening;
+  function sampleBrief() {
+    if (beforeSample) return;
+    beforeSample = { a, screen, activeTab };
+    a = sampleOpening();
     screen = "brief";
     activeTab = "compare";
   }
@@ -2408,6 +2473,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
     beforeSample = null;
   }
   function show() {
+    // The paired planner overlays this screen. Keep any draft or sample edits behind it.
+    if (window.isForecastRoute?.(location.hash)) return;
     const key = route();
     const network = key === "network" && $("networkApp");
     const weekly = key === "weekly" && $("weeklyApp");
@@ -2769,7 +2836,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
      (x) => `<div class="result"><div><h3>${x.s.name}</h3><small>${where(x.i)}</small>
  <span>${blind ? "Verified" : kg(x.sys) + " on file →"} <b>${kg(x.kg)}</b> counted</span>
  ${x.r.note ? `<p class="fine">${esc(x.r.note)}</p>` : ""}</div>
- <div><strong class="${x.diff ? "red" : ""}">${blind ? states[x.status] : x.diff === 0 ? "Match" : sign(x.diff)}</strong><br><button class="link" data-stop="${x.i}">Edit</button></div></div>`,
+ <div><strong class="${x.diff ? "red" : ""}">${blind ? states[x.status] : x.diff === 0 ? "Match" : sign(x.diff)}</strong><br><button class="link" data-stop="${x.i}" aria-label="Edit ${x.s.name}">Edit</button></div></div>`,
    )
    .join("")}
  <div class="actions">${tool("desk", "Explore the full workspace", "button")}${tool("review", "Review CSV", "button light")}</div>
@@ -2814,7 +2881,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
  ${blind ? "" : `<div>${kg(x.sys)}<small>System</small></div>`}
  <div>${kg(x.kg)}<small>Counted</small></div>
  <div class="${x.diff ? "red" : ""}">${blind || !x.ok ? "" : sign(x.diff)}<small>${a.pending[x.i] ? "Unsaved edit" : states[x.status]}</small></div>
- <button class="link" data-stop="${x.i}">${x.ok ? "Edit" : "Count"}</button>
+ <button class="link" data-stop="${x.i}" aria-label="${x.ok ? "Edit" : "Count"} ${x.s.name}">${x.ok ? "Edit" : "Count"}</button>
  <div class="rowNotes">${x.ok ? `${formatTime(x.r.time)} · Limit ${x.s.limit} ${x.s.plural}${x.over ? " · <b>Over limit</b>" : ""}${x.r.rev > 1 ? " · Revision " + x.r.rev : ""}${x.r.note ? " · " + esc(x.r.note) : ""}` : ""}
  ${rec ? `<br>Same direction of difference in ${rec} earlier saved full count${rec === 1 ? "" : "s"}.` : ""}</div></div>`;
    })
@@ -3288,4 +3355,51 @@ if (typeof module !== "undefined" && module.exports) module.exports = Audit;</sc
   show();
 })();</script>
 
+<script>(function mountOwnerStrip(standalone) {
+  const strip = document.getElementById("ownerStrip");
+  if (!strip || (window !== window.top && location.protocol === "blob:")) return;
+  const routes = new Map([
+    ["case", 1],
+    ["start", 1],
+    ["process", 1],
+    ["sample", 1],
+    ["walk", 1],
+    ["accuracy", 3],
+    ["receiving", 4],
+    ["suppliers", 5],
+    ["weekly", 6],
+    ["network", 7],
+  ]);
+  const base = standalone ? "../index.html#" : "#";
+  const back = strip.querySelector("#ownerPrev");
+  const here = strip.querySelector("#ownerHere");
+  const next = strip.querySelector("#ownerNext");
+  function update() {
+    const step = standalone || routes.get(location.hash.slice(1));
+    strip.hidden = !step;
+    if (!step) return;
+    strip.dataset.step = String(step);
+    back.href = base + (step === 1 ? "overview" : "owner-" + (step - 1));
+    back.setAttribute("aria-label", step === 1 ? "Back to the overview" : "Back to decision " + (step - 1));
+    here.href = base + "owner-" + step;
+    here.setAttribute("aria-label", "Your story as the owner, return to decision " + step + " of 7");
+    here.querySelector("b").textContent = step + " / 7";
+    next.href = base + (step === 7 ? "owner-end" : "owner-" + (step + 1));
+    next.querySelector("span").textContent = step === 7 ? "Finish" : "Next";
+    next.querySelector("span + span").hidden = step === 7;
+    next.setAttribute(
+      "aria-label",
+      step === 7 ? "Finish your story" : "Next decision, " + (step + 1) + " of 7",
+    );
+  }
+  update();
+  if (!standalone) window.addEventListener("hashchange", update);
+  // Preserve scroll clearance for keyboard navigation and the tools' section jumps.
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      if (strip.offsetHeight)
+        document.documentElement.style.setProperty("--owner-strip-height", strip.offsetHeight + "px");
+    }).observe(strip);
+  }
+})(1);</script>
 </body></html>

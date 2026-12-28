@@ -14,10 +14,20 @@ function connectForecast(initial) {
     },
     true,
   );
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !event.defaultPrevented && !dialog.open) {
+      event.preventDefault();
+      tell("close-forecast");
+    }
+  });
   window.addEventListener("message", (event) => {
     if (event.source !== parent || !event.data) return;
     if (event.data.type === "import-count") {
       if (!dialog.open) document.querySelector("#start [data-csv]").click();
+      return;
+    }
+    if (event.data.type === "show-screen" && ["brief", "case", "simulate"].includes(event.data.route)) {
+      navigate(event.data.route);
       return;
     }
     if (event.data.type !== "delivery-update") return;
@@ -47,41 +57,99 @@ function bridge(template, connect) {
   const panel = document.getElementById("forecastPanel");
   let frame = document.getElementById("forecastFrame");
   const close = document.getElementById("returnCount");
+  const routes = { "#forecast": "brief", "#forecast-case": "case", "#forecast-simulate": "simulate" };
+  window.isForecastRoute = (hash) => Object.hasOwn(routes, hash);
+  let pending,
+    origin,
+    session = 0;
   const open = () => {
-    panel.showModal();
+    if (!panel.open) panel.showModal();
     document.body.style.overflow = "hidden";
     close.focus();
   };
-  close.onclick = () => panel.close();
-  panel.onclose = () => (document.body.style.overflow = "");
+  const dismiss = () => {
+    if (!panel.open) return;
+    if (origin) history.back();
+    else location.replace("#owner-2");
+  };
+  close.onclick = dismiss;
+  panel.querySelector('[href="#owner-2"]').onclick = (event) => {
+    if (origin && origin !== "#owner-2") return;
+    event.preventDefault();
+    dismiss();
+  };
+  panel.oncancel = (event) => {
+    event.preventDefault();
+    dismiss();
+  };
   const resume = document.createElement("button");
   resume.className = "button light small";
   resume.textContent = "Resume dinner forecast";
   resume.hidden = true;
-  resume.onclick = open;
+  resume.onclick = () => {
+    pending = { resume: true };
+    location.hash = "forecast";
+  };
   document.querySelector("#case .actions")?.append(resume);
   window.addEventListener("message", (e) => {
     if (e.source !== frame.contentWindow) return;
+    if (e.data === "close-forecast") dismiss();
     if (e.data === "other-count") active = undefined;
     if (e.data === "forecast-ready") ready = true;
     if (e.data === "overview") {
-      panel.close();
       location.hash = "overview";
       return;
     }
     if (e.data === "count-story" || e.data === "count-home") {
-      panel.close();
       if (e.data === "count-story") {
         resume.hidden = false;
         location.hash = "case";
-      }
+      } else location.hash = "start";
     }
   });
   const manual = document.createElement("button");
   manual.textContent = "Import an existing count CSV";
   manual.onclick = () => window.openOutlook(null);
   document.querySelector("#start .tools").prepend(manual);
+  // A bookmark always reopens the fictional data. Real counts and receipts stay in memory.
   window.openOutlook = (raw, delivery) => {
+    pending = { raw, delivery };
+    location.hash = "forecast";
+  };
+  window.routeForecast = (event, sample) => {
+    if (!window.isForecastRoute(location.hash)) {
+      pending = undefined;
+      if (panel.open) {
+        panel.close();
+        document.body.style.overflow = "";
+      }
+      return false;
+    }
+    document.title = "Before the Dinner Rush · Last Slice · Olivia N. Wright";
+    const previous = event && new URL(event.oldURL).hash;
+    // Store routing hints only. A direct arrival (including reload) has no safe back target.
+    origin =
+      event && history.state?.forecastSession
+        ? history.state.forecastOrigin
+        : !event || window.isForecastRoute(previous)
+          ? null
+          : ["#walk", "#sample", "#owner-2"].includes(previous)
+            ? previous
+            : "other";
+    close.textContent = origin === "#walk" || origin === "#sample" ? "Back to count" : "Close";
+    const data = pending;
+    pending = undefined;
+    // Browser forward can resume the exact frame if the session is still in memory.
+    if (data?.resume || (!data && ready && session && history.state?.forecastSession === session)) {
+      open();
+    } else {
+      if (data) present(data.raw, data.delivery);
+      else present(sample, undefined, routes[location.hash]);
+    }
+    history.replaceState({ ...history.state, forecastSession: session, forecastOrigin: origin }, "");
+    return true;
+  };
+  function present(raw, delivery, route) {
     // Opening a picker is reversible. Replace the current session only
     // after the user accepts a different count in the forecast itself.
     if (raw === null && ready) {
@@ -90,10 +158,8 @@ function bridge(template, connect) {
       return;
     }
     if (raw !== active || !ready) {
-      const initial = JSON.stringify({ raw, delivery, route: window.requestedForecastView }).replaceAll(
-        "<",
-        "\\u003c",
-      );
+      session++;
+      const initial = JSON.stringify({ raw, delivery, route }).replaceAll("<", "\\u003c");
       const markup = template.replace("/* PAIR_IMPORT */", () => "(" + connect + ")(" + initial + ");");
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       objectUrl = URL.createObjectURL(new Blob([markup], { type: "text/html;charset=utf-8" }));
@@ -105,10 +171,12 @@ function bridge(template, connect) {
       active = raw;
     } else if (delivery !== activeDelivery) {
       frame.contentWindow.postMessage({ type: "delivery-update", delivery }, "*");
+    } else if (route) {
+      frame.contentWindow.postMessage({ type: "show-screen", route }, "*");
     }
     activeDelivery = delivery;
     open();
-  };
+  }
 }
 
 // The iframe is a local blob. Route its navigation inside this page, including
@@ -126,11 +194,14 @@ function embed(dinner) {
 #forecastPanel{border:0;border-radius:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh}
 #forecastPanel[open]{display:flex;flex-direction:column}
 #forecastPanel header{background:var(--ink);color:white;display:flex;justify-content:space-between;padding:8px max(16px,calc((100vw - 1096px) / 2));align-items:center;gap:8px;font-size:12px}
-#returnCount{background:none;border:1px solid #b9c6b8;border-radius:4px;color:white;padding:5px 10px;font-weight:bold}
+#forecastPanel header a,#returnCount{display:inline-flex;align-items:center;justify-content:center;min-height:42px;font:600 14px/1.25 var(--sans);color:white;padding:5px 10px;text-decoration:none}
+#returnCount{background:none;border:1px solid #b9c6b8;border-radius:4px}
+#forecastPanel header a:hover{text-decoration:underline}
+#forecastPanel header a:focus-visible,#returnCount:focus-visible{outline:2px solid white;outline-offset:1px}
 #forecastFrame{border:0;flex:1 1 auto;min-height:0;width:100%;background:var(--paper)}
-@media(max-width:490px){#forecastPanel header{font-size:11px}#forecastPanel header b{display:none}}
+@media(max-width:680px){#forecastPanel header{padding:4px 10px;gap:5px}#forecastPanel header span{display:none}#forecastPanel header a,#returnCount{font-size:13px;padding:4px 6px}}
 </style>
-<dialog id="forecastPanel" aria-label="Dinner forecast"><header><button id="returnCount">Back to opening count</button><span><b>Last Slice / </b>Before the Dinner Rush</span></header><iframe title="Before the Dinner Rush" id="forecastFrame"></iframe></dialog>
+<dialog id="forecastPanel" aria-label="Dinner forecast"><header><button id="returnCount">Close</button><span>Last Slice / Before the Dinner Rush</span><a href="#owner-2">← Decision 02</a><a href="#owner-3" aria-label="Next decision · 03">Next · 03 →</a></header><iframe title="Before the Dinner Rush" id="forecastFrame"></iframe></dialog>
 <script>(${bridge.toString()})(${embedded},${JSON.stringify(connectForecast.toString()).replaceAll("<", "\\u003c")});</script>`;
 
   return addon;

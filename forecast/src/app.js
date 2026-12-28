@@ -263,7 +263,7 @@
       if (x.gap) a.push(`Secure ${kg(pickup(x.gap))} before ${when(x.first)}.`);
     const o = Kitchen.order(i, plan);
     if (c.transfer)
-      a.push(`Sister kitchen · ${kg(c.transfer)} received Friday at 4 PM. No supplier credit.`);
+      a.push(`Neighboring pizzeria · ${kg(c.transfer)} received Friday at 4 PM. No supplier credit.`);
     if (o.posted) {
       if (!o.closed) a.push(`Confirm ${kg(o.remaining)} remaining by ${when(c.at + 24)}.`);
       else if (o.variance)

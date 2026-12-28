@@ -2,7 +2,7 @@
 <div class="hero" id="bayIntro" tabindex="-1">
  <div><div class="eyebrow">Last Slice Pizzeria / Case study 04</div>
  <h1>At the<br><em>back door.</em></h1>
- <p class="lead">It’s 11:30 on Saturday. The flour van has been waiting 25 minutes. The dairy van is still on the road. You have one door and a line of lunch orders.</p>
+ <p class="lead">Friday dinner was busy at your pizzeria. Now it’s 11:30 on Saturday. The flour driver has waited 25 minutes. Your cheese is still on the road. You have one door and a line of lunch orders.</p>
  <p id="bayQuestion"></p>
  <div class="actions"><button class="button" data-b="flour">Unload flour now</button><button class="button red" data-b="dairy">Wait for dairy</button></div>
  <div class="bLinks"><button data-b="board">View receiving board</button><button data-b="watch">Watch replay</button><button data-b="import">Import count</button><a id="bayBack" hidden>Back to count</a></div>
@@ -58,12 +58,13 @@
 </section>
 <div id="bayNotice" role="status"></div>
 <div class="bNotes">
-<div><div class="eyebrow">Design notes / Olivia N. Wright</div><h2>A truck can be here while the shelf is <em>empty.</em></h2></div>
+<div><div class="eyebrow">Olivia’s field notes / Receiving</div><h2>A truck can be here while the shelf is <em>empty.</em></h2></div>
 <div><p>I designed this board around the question a receiver can act on right now. Which load will protect the next service? A truck number, an ingredient and the time left to act belong together.</p>
 <p>I kept the gate scan, manifest and physical count separate. That way the team can see what’s waiting outside without promising the kitchen stock it can’t use yet.</p>
-<details><summary>How Saturday follows Friday</summary><p>Case 02’s 30% Friday dinner rush follows a 4 kg local pickup. In the example, 4 kg at opening plus 4 kg collected minus 7.2 kg used leaves 0.8 kg on Saturday. At lunch the kitchen uses 2 kg evenly from 11 AM to 2 PM. That puts the first uncovered order at 12:12 PM.</p>
+<details><summary>How Saturday follows Friday</summary><p>This shift starts with a fresh version of the busy Friday from <em>Before the Dinner Rush</em>. Your trial settings stay there. In this example, you picked up 4 kg and dinner demand rose 30%. You started with 4 kg, collected 4 kg and used 7.2 kg, leaving 0.8 kg for Saturday. At lunch the kitchen uses 2 kg evenly from 11 AM to 2 PM. That puts the first uncovered order at 12:12 PM.</p>
 <p>For this receiving exercise, the delayed 8 kg dairy order is expected at 11:45 AM. The regular flour and sauce orders move up to Saturday. One crew unloads one entire van at a time. Gate and count checks take no simulated time. The shift clock advances with your actions. Watch replay runs a separate, automated example.</p></details>
 <details><summary>How I set priorities</summary><p>HOT means usable stock is below one day of positive demand. Coverage divides modeled stock by Saturday’s daily demand. With no demand there’s no coverage ratio. The board subtracts service demand as time passes and counts only confirmed receipts.</p><p>The two schedules use ordered quantities and put the disputed sauce van last, assuming its ID is corrected by then. The recommendation minimizes the sum of minutes each ingredient is unavailable during lunch. Simultaneous gaps count separately. A tie favors the waiting flour van. Check HOT items separately if neither plan can cover lunch.</p></details>
+<p class="fine">Before you pay the dairy, count the cases. Take the confirmed delivery into <em>The Missing Ingredient</em> to decide who gets your next order. You can also start with the sample receipt.</p>
 <div class="bLinks"><a href="../index.html">All cases</a><button data-b="intro">Back to the decision</button></div></div>
 </div>
 <input type="file" id="bayInput" hidden accept=".csv,text/csv" aria-label="Import a Case 01 opening CSV">

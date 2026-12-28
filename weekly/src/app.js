@@ -395,6 +395,8 @@
         if (r.minimum !== null) {
           r = M.replay(c, r.minimum, r.opening);
           replay();
+          get("Impact").tabIndex=-1;
+          get("Impact").focus();
         }
         break;
       case "cell":

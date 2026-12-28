@@ -185,7 +185,7 @@ p {
 }
 .fine {
   font-size: 12px;
-  color: #647060;
+  color: #506450;
   line-height: 1.6;
 }
 .hero {
@@ -707,7 +707,7 @@ input[type="range"] {
   padding: 8px 0;
 }
 .text-button:disabled {
-  color: #647060;
+  color: #506450;
   opacity: 0.75;
   text-decoration: none;
 }
@@ -2299,12 +2299,72 @@ input::file-selector-button {
     display: none;
   }
 }</style>
-</head>
+<style>
+html:has(#ownerStrip:not([hidden])) { scroll-padding-top:calc(var(--owner-strip-height,48px) + 6px) }
+#ownerStrip {
+  display:grid;
+  position:sticky;
+  top:0;
+  z-index:60;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:stretch;
+  padding-inline:5px;
+  background:#263d32;
+  color:#fffdf4;
+  border-radius:0 0 7px 7px;
+  font:600 14px/1.3 var(--sans,Arial,sans-serif);
+}
+#ownerStrip [hidden], #ownerStrip[hidden], body.bayTV #ownerStrip { display:none!important }
+#ownerStrip a {
+  display:flex;align-items:center;justify-content:center;
+  min-height:48px;padding:4px 14px;gap:7px;
+  text-decoration:none;color:inherit;touch-action:manipulation;
+}
+#ownerStrip a:hover { text-decoration:underline;text-underline-offset:4px }
+#ownerStrip a:focus-visible { outline:3px solid #ffdf91;outline-offset:-4px;border-radius:5px }
+#ownerPrev { justify-self:start }
+#ownerStrip #ownerNext { justify-self:end;color:#ffe29e }
+#ownerStrip #ownerNext span+span { margin-inline-start:-.24em }
+#ownerStrip svg { flex-shrink:0;width:17px;height:17px }
+#ownerStrip #ownerHere { gap:10px }
+#ownerStrip #ownerHere svg { width:21px;height:21px;color:#ffe29e }
+#ownerStrip b {
+  font:600 12px/1.5 var(--sans,Arial,sans-serif);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  border-left:1px dashed #abb8a2;padding-left:10px;color:#ffe29e;
+}
+@media (max-width:600px) {
+  #ownerStrip { grid-template-columns:auto 1fr auto;padding-inline:1px;font-size:13px }
+  #ownerStrip a { min-height:46px;padding:4px 8px;gap:5px }
+  #ownerStrip svg { width:15px;height:15px }
+  #ownerStrip #ownerHere { gap:6px }
+  #ownerStrip #ownerHere svg { display:none }
+  #ownerStrip b { padding-left:6px }
+}
+@media (max-width:380px) {
+  #ownerStrip #ownerNext span+span { display:none }
+  #ownerStrip a { padding-inline:6px }
+}
+@media (max-width:297px) {
+  #ownerStrip b { display:none }
+  #ownerStrip a { padding-inline:3px }
+}
+@media (max-height:360px) {
+  #ownerStrip { position:static }
+  html:has(#ownerStrip:not([hidden])) { scroll-padding-top:0 }
+}
+@media print { #ownerStrip { display:none!important } }
+</style></head>
 <body data-home="case">
 <a href="#main" class="skip">Skip to content</a>
 <div class="shell">
 <header class="nav"><a class="identity" href="#case">Olivia N. Wright<small>Operations × design × technology</small></a>
-<nav class="nav-links" aria-label="Main navigation"><a href="../index.html" class="backOverview">All cases</a><a href="#case">Case study</a><a href="#process">The process</a><a href="#start" id="tryLink">Try the demo <i class=up-arrow aria-hidden=true></i></a></nav></header>
+<nav class="nav-links" aria-label="Main navigation"><a href="../index.html#overview" class="backOverview">All cases</a><a href="#case">Case study</a><a href="#process">The process</a><a href="#start" id="tryLink">Try the demo <i class=up-arrow aria-hidden=true></i></a></nav></header>
+<nav id="ownerStrip" aria-label="Your decisions as the owner" hidden>
+<a id="ownerPrev"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10H2M9 3L2 10L9 17"/></svg>Back</a>
+<a id="ownerHere"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M4 6Q12 1 20 6L12 22ZM3 6L2 3Q12-2 22 3L21 6Q12 2 3 6Z"/><circle cx="10" cy="9" r="1.1"/><circle cx="14.8" cy="10" r=".9"/><circle cx="12" cy="15" r=".85"/></svg>Your story<b></b></a>
+<a id="ownerNext"><span>Next</span><span>decision</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
+</nav>
 <main id="main" tabindex="-1">
 <noscript>This forecast runs locally. Enable JavaScript to open the interactive demo.</noscript>
 <div id="start" hidden>
@@ -2313,8 +2373,8 @@ input::file-selector-button {
 <div class="eyebrow">Last Slice Pizzeria / Case study 02</div>
 <h1>Before the<br><em>dinner rush.</em></h1>
 <p class="welcome-kicker">Will the mozzarella last through tonight?</p>
-<p class="lead">It’s Friday morning. The kitchen counted 4 kg of mozzarella. Today’s orders will take 6 kg. The next truck arrives Saturday at 8 AM.</p>
-<p>Test a 4 PM pickup. Then see what happens when demand rises and the truck runs late.</p>
+<p class="lead">It’s Friday morning at your pizzeria. You counted 4 kg of mozzarella. Today’s orders need 6 kg. Your next delivery is due Saturday at 8 AM.</p>
+<p>Decide how much to pick up at 4 PM. Then try a busier dinner and a late truck.</p>
 <div class="actions"><a class="button red" href="#brief" id="begin">Start the forecast <span aria-hidden="true"><i class=up-arrow aria-hidden=true></i></span></a><button class="button light" data-csv>Import count CSV</button></div>
 <p class="fine" id="startSource">Use the sample count or bring your CSV from <a href="../count/index.html#start" target="_blank" rel="noopener">Before the First Order <i class=up-arrow aria-hidden=true></i></a>.<br>About 2 minutes · Fictional data · Runs in your browser</p>
 <div class="welcome-steps"><span>01 · Check stock</span><span>02 · Test the rush</span><span>03 · Plan a pickup</span></div>
@@ -2340,7 +2400,7 @@ input::file-selector-button {
 <div id="case" hidden>
 <section class="hero"><div><div class="eyebrow">Before the Dinner Rush / Case study 02</div>
 <h1>Dinner at 5 PM.<br><em>Out by 7 PM.</em></h1>
-<p class="lead">I built a forecast so another planner could see when stock would run out between physical counts. Here, the next truck arrives on Saturday. A 2 kg pickup on Friday can keep dinner service running.</p>
+<p class="lead">Your team counted 4 kg of mozzarella this morning. Your pizzeria needs 6 kg today. The next truck is due Saturday. How much should you pick up at 4 PM, and will it get you through lunch tomorrow?</p>
 <div class="actions"><a class="button red" href="#brief">Try the forecast <i class=up-arrow aria-hidden=true></i></a><button class="button light" data-csv>Import count CSV</button></div>
 <p class="fine">Supply planning · Fictional kitchen data · Works offline</p>
 </div><div class="receipt-wrap"><div class="receipt">
@@ -2360,8 +2420,8 @@ input::file-selector-button {
 <div class="stamp">2 KG SHORT BY CLOSE</div><p class="fine">Sample forecast · Friday, 8 AM to 9 PM</p>
 </div></div></section>
 <div class="checker"></div>
-<div class="meta"><div><span>My role</span><strong>Workflow design · forecasting · validation</strong></div><div><span>The tool</span><strong>Verified count → outlook → shift plan</strong></div><div><span>Built for handoff</span><strong>Opening count + delivery record</strong></div></div>
-<section class="section"><div class="section-head"><div><div class="eyebrow">01 / The problem</div><h2>How long can we trust<br>an opening count?</h2></div><p class="lead">In manufacturing, I could walk the floor to check stock. The harder question was whether the next shift could see a shortage coming without repeating that walk.</p></div>
+<div class="meta"><div><span>Olivia’s role</span><strong>Workflow design · forecasting · validation</strong></div><div><span>The tool</span><strong>Verified count → outlook → shift plan</strong></div><div><span>Built for handoff</span><strong>Opening count + delivery record</strong></div></div>
+<section class="section"><div class="section-head"><div><div class="eyebrow">01 / Olivia’s field notes</div><h2>How long can we trust<br>an opening count?</h2></div><p class="lead">In manufacturing, I could walk the floor to check stock. The harder question was whether the next shift could see a shortage coming without repeating that walk.</p></div>
 <div class="cards">
 <article class="card"><span class="num">01 — RECORDS</span><h3>12 kg on file.</h3><p>The system balance suggests two days of supply. A planner looking only at that number would see no reason to call the supplier.</p></article>
 <article class="card"><span class="num">02 — OBSERVATION</span><h3>4 kg on the shelf.</h3><p>The morning count changes the decision. Two cases of mozzarella cover lunch and only part of dinner.</p></article>
@@ -2371,14 +2431,14 @@ input::file-selector-button {
 <div class="cards">
 <article class="card"><span class="num">01 — START</span><h3>Verify the source.</h3><p>Compare the count with the record. In the sample, the record hides a mozzarella shortage and raises a false alarm about sauce.</p></article>
 <article class="card"><span class="num">02 — TEST</span><h3>Change the timing.</h3><p>Try a busier dinner and a six-hour delay together. Even after buying two extra cases, the kitchen runs short at 12:12 PM on Saturday.</p></article>
-<article class="card"><span class="num">03 — ACT</span><h3>Cover the gap.</h3><p>Borrow a case from the other kitchen. Friday’s gap closes. The supplier still owes exactly what it owed before the transfer.</p></article></div>
+<article class="card"><span class="num">03 — ACT</span><h3>Cover the gap.</h3><p>Borrow a case from a neighboring pizzeria. It covers a normal Friday. Your supplier still owes the full delivery.</p></article></div>
 <div class="actions"><a class="button" href="#brief">Open the morning brief <i class=up-arrow aria-hidden=true></i></a><a class="button light" href="#process">Explore the design decisions</a></div></section>
-<section class="section"><div class="split"><div><div class="eyebrow">03 / What changes</div><h2>A warning at 8 AM.<br>A decision by 4 PM.</h2><p class="lead">In the sample, the shift lead can plan for a 7 PM shortage eleven hours ahead. A 2 kg pickup at 4 PM covers dinner under normal demand.</p><p>In a pilot, I’d track the warning time before a shortage, extra counts requested, and missed or false alerts. A shift handoff would test whether another planner can reach the same decision.</p><p class="fine">All example quantities and outcomes are synthetic. No operational savings are claimed.</p></div>
+<section class="section"><div class="split"><div><div class="eyebrow">03 / What changes</div><h2>A warning at 8 AM.<br>A decision by 4 PM.</h2><p class="lead">You can spot the 7 PM shortage eleven hours ahead. A 2 kg pickup at 4 PM covers a normal dinner.</p><p>In a pilot, I’d track the warning time before a shortage, extra counts requested, and missed or false alerts. A shift handoff would test whether another planner can reach the same decision.</p><p class="fine">All example quantities and outcomes are synthetic. No operational savings are claimed.</p></div>
 <div class="callout"><div class="eyebrow">Try the math / sample Friday</div><h3>What if dinner gets busier?</h3><p>The kitchen starts with 4 kg. Lunch uses 2 kg and a typical dinner takes 4 kg more.</p><label class="calc-label" for="teaser">Dinner demand <output id="teaserVal">+0%</output></label><input id="teaser" type="range" min="0" max="60" step="5" value="0"><div class="calc-result" id="teaserResult" aria-live="polite"></div><p class="fine">The pickup covers Friday’s unmet demand under the selected assumption. You can test delayed and partial shipments in the simulator.</p></div>
 </div></section>
 </div>
 <article class="article" id="process" hidden>
-<div class="eyebrow">Behind the project / Last Slice 02</div>
+<div class="eyebrow">Olivia’s field notes / Last Slice 02</div>
 <h1>How a count becomes<br><em>a forecast.</em></h1>
 <p class="lead">A count has a short shelf life. I wanted the next person at the desk to know what had been verified, what was still an assumption, and when to intervene.</p>
 <div class="actions"><a class="button red" href="#brief">Open the brief <i class=up-arrow aria-hidden=true></i></a><a class="button light" href="../count/index.html" target="_blank" rel="noopener">Read case 01 <i class=up-arrow aria-hidden=true></i></a></div>
@@ -2412,10 +2472,10 @@ input::file-selector-button {
 </nav>
 <div class="bar"><div id="picks" role="group" aria-label="Ingredient"></div><div class="utilities"><button class="text-button" id="useSample" hidden>Use sample count</button><button class="text-button" id="reset">Reset scenario</button></div></div>
 <div id="content"></div>
-<p class="fine modelnote">Fictional service week · All quantities in kg · <a href="#process">How the forecast works</a></p>
+<p class="fine modelnote">Before your next order, check the last four Fridays in <em>Behind the Counter</em>. In <em>At the Back Door</em>, you’ll run Saturday lunch after a busy Friday. Each opens with its own example.<br>Fictional service week · All quantities in kg · <a href="#process">How the forecast works</a></p>
 </section>
 </main>
-<footer class="footer"><a class="seriesLink" href="../index.html">Last Slice Pizzeria <i class=up-arrow aria-hidden=true></i></a><span>Olivia N. Wright · AI-assisted development · v2.6.0</span><span><a href="../count/index.html" target="_blank" rel="noopener">Case 01 <i class=up-arrow aria-hidden=true></i></a> &nbsp; <a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio <i class=up-arrow aria-hidden=true></i></a></span></footer>
+<footer class="footer"><a class="seriesLink" href="../index.html#overview">Last Slice Pizzeria <i class=up-arrow aria-hidden=true></i></a><span>Olivia N. Wright · AI-assisted development · v2.8.0</span><span><a href="../count/index.html" target="_blank" rel="noopener">Case 01 <i class=up-arrow aria-hidden=true></i></a> &nbsp; <a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio <i class=up-arrow aria-hidden=true></i></a></span></footer>
 </div>
 <dialog id="importDialog" aria-labelledby="importTitle">
 <div class="dialoghead"><div class="eyebrow">From the opening brief</div><button class="close" id="cancel" aria-label="Close import">×</button></div>
@@ -2577,7 +2637,7 @@ const Kitchen = (() => {
       base.push({
         t: 16,
         q: c.transfer,
-        id: "Sister kitchen",
+        id: "Neighboring pizzeria",
         index: -2,
         state: "received",
         source: "transfer",
@@ -3842,7 +3902,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = SupplierHi
       if (x.gap) a.push(`Secure ${kg(pickup(x.gap))} before ${when(x.first)}.`);
     const o = Kitchen.order(i, plan);
     if (c.transfer)
-      a.push(`Sister kitchen · ${kg(c.transfer)} received Friday at 4 PM. No supplier credit.`);
+      a.push(`Neighboring pizzeria · ${kg(c.transfer)} received Friday at 4 PM. No supplier credit.`);
     if (o.posted) {
       if (!o.closed) a.push(`Confirm ${kg(o.remaining)} remaining by ${when(c.at + 24)}.`);
       else if (o.variance)
@@ -4172,7 +4232,7 @@ function deliveryView() {
  <div id="impact" aria-live="polite"></div></aside></div>
  <div id="orderCard"></div>
  <div class="two extras">
- <section class="plot"><div class="eyebrow">Sister kitchen / Friday · 4 PM</div><h3>Borrow a ${items[k].unit}?</h3><p>Try a confirmed ${kg(items[k].pack)} transfer of ${items[k].name.toLowerCase()} from our other kitchen. It helps cover service and leaves the supplier’s balance unchanged.</p>
+ <section class="plot"><div class="eyebrow">Neighboring pizzeria / Friday · 4 PM</div><h3>Borrow a ${items[k].unit}?</h3><p>Try a confirmed ${kg(items[k].pack)} transfer of ${items[k].name.toLowerCase()} from the pizzeria down the street. You can use it now. Your supplier still owes the same amount.</p>
  <button class="button light small" id="transfer">${c.transfer ? "Undo transfer" : "Receive " + kg(items[k].pack) + " transfer"}</button>
  <p class="fine" id="transferImpact"></p></section>
  <section class="plot"><div class="eyebrow">From the opening count</div><h3>Match a delivery</h3>
@@ -4790,5 +4850,52 @@ $("work").addEventListener("click", (e) => {
   /* PAIR_IMPORT */
 })();</script>
 
+<script>(function mountOwnerStrip(standalone) {
+  const strip = document.getElementById("ownerStrip");
+  if (!strip || (window !== window.top && location.protocol === "blob:")) return;
+  const routes = new Map([
+    ["case", 1],
+    ["start", 1],
+    ["process", 1],
+    ["sample", 1],
+    ["walk", 1],
+    ["accuracy", 3],
+    ["receiving", 4],
+    ["suppliers", 5],
+    ["weekly", 6],
+    ["network", 7],
+  ]);
+  const base = standalone ? "../index.html#" : "#";
+  const back = strip.querySelector("#ownerPrev");
+  const here = strip.querySelector("#ownerHere");
+  const next = strip.querySelector("#ownerNext");
+  function update() {
+    const step = standalone || routes.get(location.hash.slice(1));
+    strip.hidden = !step;
+    if (!step) return;
+    strip.dataset.step = String(step);
+    back.href = base + (step === 1 ? "overview" : "owner-" + (step - 1));
+    back.setAttribute("aria-label", step === 1 ? "Back to the overview" : "Back to decision " + (step - 1));
+    here.href = base + "owner-" + step;
+    here.setAttribute("aria-label", "Your story as the owner, return to decision " + step + " of 7");
+    here.querySelector("b").textContent = step + " / 7";
+    next.href = base + (step === 7 ? "owner-end" : "owner-" + (step + 1));
+    next.querySelector("span").textContent = step === 7 ? "Finish" : "Next";
+    next.querySelector("span + span").hidden = step === 7;
+    next.setAttribute(
+      "aria-label",
+      step === 7 ? "Finish your story" : "Next decision, " + (step + 1) + " of 7",
+    );
+  }
+  update();
+  if (!standalone) window.addEventListener("hashchange", update);
+  // Preserve scroll clearance for keyboard navigation and the tools' section jumps.
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      if (strip.offsetHeight)
+        document.documentElement.style.setProperty("--owner-strip-height", strip.offsetHeight + "px");
+    }).observe(strip);
+  }
+})(2);</script>
 </body>
 </html>

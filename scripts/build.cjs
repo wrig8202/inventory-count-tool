@@ -129,13 +129,22 @@ const nav = `<nav id="seriesNav" aria-label="Case studies">
   <a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio ↗</a>
 </nav>`;
 const integrated = countHTML
-  .replace(
-    /<title>.*?<\/title>/,
-    "<title>Last Slice Pizzeria | Inventory and Supply Planning · Olivia N. Wright</title>",
-  )
+  .replace(/<title>.*?<\/title>/, "<title>You own Last Slice Pizzeria | Olivia N. Wright</title>")
   .replace(
     /<meta name="description".*?>/,
-    '<meta name="description" content="Explore seven interactive supply chain case studies by Olivia N. Wright, from counting the shelves at Last Slice Pizzeria to planning dinner across two kitchens.">',
+    `<meta name="description" content="Run a small pizza shop from your first Friday rush to opening a second kitchen. An interactive industrial engineering story by Olivia N. Wright.">
+<link rel="canonical" href="https://wrig8202.github.io/inventory-count-tool/">
+<meta name="theme-color" content="#263d32">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wrig8202.github.io/inventory-count-tool/">
+<meta property="og:title" content="Congratulations. You own a pizza shop.">
+<meta property="og:description" content="It’s Friday at Last Slice. Can you keep the pizza coming? Make the calls in Olivia Wright’s interactive story.">
+<meta property="og:image" content="https://wrig8202.github.io/inventory-count-tool/portfolio/last-slice.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Slice Pizzeria and a delivery scooter. You own a pizza shop. Can you save dinner?">
+<meta name="twitter:card" content="summary_large_image">`,
   )
   .replace('data-home="case"', 'data-home="start"')
   .replace(
@@ -147,22 +156,20 @@ const integrated = countHTML
   )
   .replace('<a class="identity" href="#case">', '<a class="identity" href="#overview">')
   .replace('<nav class="nav-links"', () => icons(nav) + '<nav class="nav-links"')
-  .replace(
-    '<div id="case" hidden>',
-    () =>
-      [
-        networkPanel.replaceAll('href="../weekly/index.html"', 'href="#weekly"'),
-        weeklyPanel
-          .replaceAll('href="../suppliers/index.html"', 'href="#suppliers"')
-          .replaceAll('href="../network/index.html"', 'href="#network"'),
-        supplierPanel
-          .replaceAll('href="../receiving/index.html"', 'href="#receiving"')
-          .replaceAll('href="../weekly/index.html"', 'href="#weekly"'),
-        bay("panel.html"),
-        panel,
-        icons(story("html")),
-        '<div id="case" hidden>',
-      ].join("\n"),
+  .replace('<div id="case" hidden>', () =>
+    [
+      networkPanel.replaceAll('href="../weekly/index.html"', 'href="#weekly"'),
+      weeklyPanel
+        .replaceAll('href="../suppliers/index.html"', 'href="#suppliers"')
+        .replaceAll('href="../network/index.html"', 'href="#network"'),
+      supplierPanel
+        .replaceAll('href="../receiving/index.html"', 'href="#receiving"')
+        .replaceAll('href="../weekly/index.html"', 'href="#weekly"'),
+      bay("panel.html"),
+      panel,
+      icons(story("html")),
+      '<div id="case" hidden>',
+    ].join("\n"),
   )
   .replaceAll('href="../index.html"', 'href="#overview"')
   .replace("<script>", () => embed(dinner) + "\n<script>")
@@ -173,7 +180,10 @@ const integrated = countHTML
         .map((js) => "<script>" + js + "</script>")
         .join("\n") + "</body>",
   );
-for (const [file, html] of Object.entries({
+const ownerStrip = require("./strip.cjs");
+const owner = require("./owner.cjs");
+let index = 0;
+for (const [file, assembled] of Object.entries({
   "index.html": integrated,
   "count/index.html": countHTML,
   "forecast/index.html": dinner,
@@ -183,6 +193,11 @@ for (const [file, html] of Object.entries({
   "weekly/index.html": weeklyHTML,
   "network/index.html": networkHTML,
 })) {
+  const html =
+    index === 0
+      ? owner(ownerStrip(assembled))
+      : ownerStrip(assembled.replaceAll('href="../index.html"', 'href="../index.html#overview"'), index);
+  index++;
   const dest = path.join(root, file);
   if (process.argv.includes("--check")) {
     if (!fs.existsSync(dest) || fs.readFileSync(dest, "utf8") !== html)

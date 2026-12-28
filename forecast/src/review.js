@@ -118,7 +118,7 @@ function deliveryView() {
  <div id="impact" aria-live="polite"></div></aside></div>
  <div id="orderCard"></div>
  <div class="two extras">
- <section class="plot"><div class="eyebrow">Sister kitchen / Friday · 4 PM</div><h3>Borrow a ${items[k].unit}?</h3><p>Try a confirmed ${kg(items[k].pack)} transfer of ${items[k].name.toLowerCase()} from our other kitchen. It helps cover service and leaves the supplier’s balance unchanged.</p>
+ <section class="plot"><div class="eyebrow">Neighboring pizzeria / Friday · 4 PM</div><h3>Borrow a ${items[k].unit}?</h3><p>Try a confirmed ${kg(items[k].pack)} transfer of ${items[k].name.toLowerCase()} from the pizzeria down the street. You can use it now. Your supplier still owes the same amount.</p>
  <button class="button light small" id="transfer">${c.transfer ? "Undo transfer" : "Receive " + kg(items[k].pack) + " transfer"}</button>
  <p class="fine" id="transferImpact"></p></section>
  <section class="plot"><div class="eyebrow">From the opening count</div><h3>Match a delivery</h3>

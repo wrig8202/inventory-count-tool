@@ -184,7 +184,7 @@ p {
 }
 .fine {
   font-size: 12px;
-  color: #647060;
+  color: #506450;
   line-height: 1.6;
 }
 .hero {
@@ -1112,14 +1112,74 @@ table.story th {
     font-size: 10px;
   }
 }</style>
-</head>
+<style>
+html:has(#ownerStrip:not([hidden])) { scroll-padding-top:calc(var(--owner-strip-height,48px) + 6px) }
+#ownerStrip {
+  display:grid;
+  position:sticky;
+  top:0;
+  z-index:60;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:stretch;
+  padding-inline:5px;
+  background:#263d32;
+  color:#fffdf4;
+  border-radius:0 0 7px 7px;
+  font:600 14px/1.3 var(--sans,Arial,sans-serif);
+}
+#ownerStrip [hidden], #ownerStrip[hidden], body.bayTV #ownerStrip { display:none!important }
+#ownerStrip a {
+  display:flex;align-items:center;justify-content:center;
+  min-height:48px;padding:4px 14px;gap:7px;
+  text-decoration:none;color:inherit;touch-action:manipulation;
+}
+#ownerStrip a:hover { text-decoration:underline;text-underline-offset:4px }
+#ownerStrip a:focus-visible { outline:3px solid #ffdf91;outline-offset:-4px;border-radius:5px }
+#ownerPrev { justify-self:start }
+#ownerStrip #ownerNext { justify-self:end;color:#ffe29e }
+#ownerStrip #ownerNext span+span { margin-inline-start:-.24em }
+#ownerStrip svg { flex-shrink:0;width:17px;height:17px }
+#ownerStrip #ownerHere { gap:10px }
+#ownerStrip #ownerHere svg { width:21px;height:21px;color:#ffe29e }
+#ownerStrip b {
+  font:600 12px/1.5 var(--sans,Arial,sans-serif);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  border-left:1px dashed #abb8a2;padding-left:10px;color:#ffe29e;
+}
+@media (max-width:600px) {
+  #ownerStrip { grid-template-columns:auto 1fr auto;padding-inline:1px;font-size:13px }
+  #ownerStrip a { min-height:46px;padding:4px 8px;gap:5px }
+  #ownerStrip svg { width:15px;height:15px }
+  #ownerStrip #ownerHere { gap:6px }
+  #ownerStrip #ownerHere svg { display:none }
+  #ownerStrip b { padding-left:6px }
+}
+@media (max-width:380px) {
+  #ownerStrip #ownerNext span+span { display:none }
+  #ownerStrip a { padding-inline:6px }
+}
+@media (max-width:297px) {
+  #ownerStrip b { display:none }
+  #ownerStrip a { padding-inline:3px }
+}
+@media (max-height:360px) {
+  #ownerStrip { position:static }
+  html:has(#ownerStrip:not([hidden])) { scroll-padding-top:0 }
+}
+@media print { #ownerStrip { display:none!important } }
+</style></head>
 <body data-standalone="suppliers">
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 <header class="nav">
-<a class="identity" href="../index.html">Olivia N. Wright<small>Operations × design × technology</small></a>
-<nav class="nav-links" aria-label="Case studies"><a href="../index.html">All cases</a><a href="../receiving/index.html">04 · Receiving</a></nav>
+<a class="identity" href="../index.html#overview">Olivia N. Wright<small>Operations × design × technology</small></a>
+<nav class="nav-links" aria-label="Case studies"><a href="../index.html#overview">All cases</a><a href="../receiving/index.html">04 · Receiving</a></nav>
 </header>
+<nav id="ownerStrip" aria-label="Your decisions as the owner" hidden>
+<a id="ownerPrev"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10H2M9 3L2 10L9 17"/></svg>Back</a>
+<a id="ownerHere"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M4 6Q12 1 20 6L12 22ZM3 6L2 3Q12-2 22 3L21 6Q12 2 3 6Z"/><circle cx="10" cy="9" r="1.1"/><circle cx="14.8" cy="10" r=".9"/><circle cx="12" cy="15" r=".85"/></svg>Your story<b></b></a>
+<a id="ownerNext"><span>Next</span><span>decision</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
+</nav>
 <main id="main" tabindex="-1">
 <noscript>Enable JavaScript to run this offline case study.</noscript>
 <section id="suppliersApp" hidden aria-label="The Missing Ingredient">
@@ -1127,8 +1187,8 @@ table.story th {
   <div>
    <div class="eyebrow">Last Slice Pizzeria / Case study 05</div>
    <h1>The missing<br><em>ingredient.</em></h1>
-   <p class="lead">Clover Dairy quoted $4 less than Bell Meadow for eight kilos of mozzarella. Over twelve Saturdays, Clover arrived on time more often, too.</p>
-   <p class="lead">On the last Saturday, the crew counted three cases. The delivery slip said four.</p>
+   <p class="lead">You’re buying eight kilos of mozzarella for your pizzeria. Clover Dairy quoted $4 less than Bell Meadow. Clover also arrived on time more often over twelve Saturdays.</p>
+   <p class="lead">Then you look at Saturday’s receipt from your back door. Your crew counted three cases. Clover’s slip said four.</p>
    <p><strong>Who gets next Saturday’s order?</strong></p>
    <div class="actions" role="group" aria-label="First choice for 8 kg">
     <button class="button" data-sp="pick" data-i="0" aria-pressed="false">Clover Dairy · $44</button>
@@ -1191,7 +1251,7 @@ table.story th {
  </div>
  <details id="spImport">
   <summary>From Case 04 · <span id="spSource"></span></summary>
-  <p>In <a href="../receiving/index.html">At the Back Door</a>, confirm the dairy receipt and export the shift log. Bring that CSV here to replace Clover’s last Saturday. The other 23 orders stay the same.</p>
+  <p>You can use the sample receipt. To bring your own, confirm the dairy delivery in <a href="../receiving/index.html">At the Back Door</a> and export the shift log. Import that CSV here to replace Clover’s last Saturday. The other 23 orders stay the same.</p>
   <div class="spLinks"><button data-sp="file">Choose shift log CSV</button><button data-sp="sample" hidden>Restore sample receipt</button></div>
   <input type="file" id="spFile" accept=".csv,text/csv" hidden aria-label="Case 04 shift log">
   <div id="spMessage" role="status"></div>
@@ -1205,6 +1265,7 @@ table.story th {
    <label class="spSelect">Compare <select id="spWeeks"><option value="12">12 Saturdays</option><option value="8">8 Saturdays</option><option value="4">4 Saturdays</option></select></label>
   </div>
   <p class="spIntro" id="spRead"></p>
+  <div class="spLinks"><button data-sp="price-now">Skip to pickup costs →</button></div>
   <div class="spScore" id="spScore"></div>
   <p class="fine" id="spBasis"></p>
   <div class="spRow spLedgerHead"><h3>Find the missing kilos.</h3><span class="fine">Select a delivery to check the paperwork.</span></div>
@@ -1217,7 +1278,7 @@ table.story th {
  <section class="spSection" id="spBuy" tabindex="-1" aria-labelledby="spPriceH">
   <div class="eyebrow">02 / Purchasing decision</div>
   <h2 id="spPriceH">What does a missing case <em>cost?</em></h2>
-  <p class="spIntro">Someone has to leave the kitchen to buy the difference. Replay those Saturdays with one dairy at a time. Change the pickup fee, local price or prep deadline to see when the cheaper quote wins.</p>
+  <p class="spIntro">Every time you run short, someone has to leave the kitchen. Try each dairy over the same Saturdays. How much can a backup trip cost before you switch suppliers?</p>
   <div class="spLayout">
    <div class="spInputs">
     <div id="spFast" aria-hidden="true"></div>
@@ -1239,11 +1300,13 @@ table.story th {
    <button class="button light" data-sp="csv">Export order history CSV</button>
   </div>
   <p class="fine">Downloads stay on your device. Changes last until you refresh.</p>
-  <div class="spLinks spBack"><a href="../receiving/index.html">← 04 · At the Back Door</a><a href="../index.html">All cases</a><a href="../weekly/index.html">06 · The Friday Effect →</a><button data-sp="top">Revisit your choice ↑</button></div>
+  <p class="fine"><strong>Olivia’s field notes</strong> · I used the gate time to judge the dairy and the time the cheese was ready to judge the cost. A delay at your own door can change one without changing the other.</p>
+  <p>In January, you spot a change on an order already on file. Did your team expect to sell more pizzas?</p>
+  <div class="spLinks spBack"><a href="../receiving/index.html">← 04 · At the Back Door</a><a href="../index.html#overview">All cases</a><a href="../weekly/index.html">06 · The Friday Effect →</a><button data-sp="top">Revisit your choice ↑</button></div>
  </section>
 </section>
 </main>
-<footer class="footer"><a href="../index.html">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.6.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
+<footer class="footer"><a href="../index.html#overview">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.8.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
 </div>
 <script>// Only the Case 04 event log records both the gate arrival and the physical receipt.
 // Match a single shift, then extract the dairy row. Never count ETA as an arrival.
@@ -1869,6 +1932,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = SupplierMo
       case "score":
         go("Compare");
         break;
+      case "price-now":
       case "next":
         if (window.innerWidth <= 840) {
           by("Fee").focus({ preventScroll: true });
@@ -1951,5 +2015,52 @@ if (typeof module !== "undefined" && module.exports) module.exports = SupplierMo
     window.activateSuppliers();
   }
 })();</script>
+<script>(function mountOwnerStrip(standalone) {
+  const strip = document.getElementById("ownerStrip");
+  if (!strip || (window !== window.top && location.protocol === "blob:")) return;
+  const routes = new Map([
+    ["case", 1],
+    ["start", 1],
+    ["process", 1],
+    ["sample", 1],
+    ["walk", 1],
+    ["accuracy", 3],
+    ["receiving", 4],
+    ["suppliers", 5],
+    ["weekly", 6],
+    ["network", 7],
+  ]);
+  const base = standalone ? "../index.html#" : "#";
+  const back = strip.querySelector("#ownerPrev");
+  const here = strip.querySelector("#ownerHere");
+  const next = strip.querySelector("#ownerNext");
+  function update() {
+    const step = standalone || routes.get(location.hash.slice(1));
+    strip.hidden = !step;
+    if (!step) return;
+    strip.dataset.step = String(step);
+    back.href = base + (step === 1 ? "overview" : "owner-" + (step - 1));
+    back.setAttribute("aria-label", step === 1 ? "Back to the overview" : "Back to decision " + (step - 1));
+    here.href = base + "owner-" + step;
+    here.setAttribute("aria-label", "Your story as the owner, return to decision " + step + " of 7");
+    here.querySelector("b").textContent = step + " / 7";
+    next.href = base + (step === 7 ? "owner-end" : "owner-" + (step + 1));
+    next.querySelector("span").textContent = step === 7 ? "Finish" : "Next";
+    next.querySelector("span + span").hidden = step === 7;
+    next.setAttribute(
+      "aria-label",
+      step === 7 ? "Finish your story" : "Next decision, " + (step + 1) + " of 7",
+    );
+  }
+  update();
+  if (!standalone) window.addEventListener("hashchange", update);
+  // Preserve scroll clearance for keyboard navigation and the tools' section jumps.
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      if (strip.offsetHeight)
+        document.documentElement.style.setProperty("--owner-strip-height", strip.offsetHeight + "px");
+    }).observe(strip);
+  }
+})(5);</script>
 </body>
 </html>

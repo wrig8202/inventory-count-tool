@@ -127,10 +127,8 @@
     openWork();
   }
   const route = () => location.hash.slice(1) || document.body.dataset.entry || document.body.dataset.home;
-  function sampleBrief() {
-    if (beforeSample) return;
-    beforeSample = { a, screen, activeTab };
-    a = create();
+  function sampleOpening() {
+    const a = create();
     const opening = new Date(2026, 11, 18, 8);
     a.date = date(opening);
     a.started = opening.toISOString();
@@ -139,6 +137,13 @@
       save(a, i, String(s.seen), "containers", "");
       a.data[i].time = a.started;
     });
+    return a;
+  }
+  if (window.openOutlook) window.sampleOpening = sampleOpening;
+  function sampleBrief() {
+    if (beforeSample) return;
+    beforeSample = { a, screen, activeTab };
+    a = sampleOpening();
     screen = "brief";
     activeTab = "compare";
   }
@@ -148,6 +153,8 @@
     beforeSample = null;
   }
   function show() {
+    // The paired planner overlays this screen. Keep any draft or sample edits behind it.
+    if (window.isForecastRoute?.(location.hash)) return;
     const key = route();
     const network = key === "network" && $("networkApp");
     const weekly = key === "weekly" && $("weeklyApp");
@@ -509,7 +516,7 @@
      (x) => `<div class="result"><div><h3>${x.s.name}</h3><small>${where(x.i)}</small>
  <span>${blind ? "Verified" : kg(x.sys) + " on file →"} <b>${kg(x.kg)}</b> counted</span>
  ${x.r.note ? `<p class="fine">${esc(x.r.note)}</p>` : ""}</div>
- <div><strong class="${x.diff ? "red" : ""}">${blind ? states[x.status] : x.diff === 0 ? "Match" : sign(x.diff)}</strong><br><button class="link" data-stop="${x.i}">Edit</button></div></div>`,
+ <div><strong class="${x.diff ? "red" : ""}">${blind ? states[x.status] : x.diff === 0 ? "Match" : sign(x.diff)}</strong><br><button class="link" data-stop="${x.i}" aria-label="Edit ${x.s.name}">Edit</button></div></div>`,
    )
    .join("")}
  <div class="actions">${tool("desk", "Explore the full workspace", "button")}${tool("review", "Review CSV", "button light")}</div>
@@ -554,7 +561,7 @@
  ${blind ? "" : `<div>${kg(x.sys)}<small>System</small></div>`}
  <div>${kg(x.kg)}<small>Counted</small></div>
  <div class="${x.diff ? "red" : ""}">${blind || !x.ok ? "" : sign(x.diff)}<small>${a.pending[x.i] ? "Unsaved edit" : states[x.status]}</small></div>
- <button class="link" data-stop="${x.i}">${x.ok ? "Edit" : "Count"}</button>
+ <button class="link" data-stop="${x.i}" aria-label="${x.ok ? "Edit" : "Count"} ${x.s.name}">${x.ok ? "Edit" : "Count"}</button>
  <div class="rowNotes">${x.ok ? `${formatTime(x.r.time)} · Limit ${x.s.limit} ${x.s.plural}${x.over ? " · <b>Over limit</b>" : ""}${x.r.rev > 1 ? " · Revision " + x.r.rev : ""}${x.r.note ? " · " + esc(x.r.note) : ""}` : ""}
  ${rec ? `<br>Same direction of difference in ${rec} earlier saved full count${rec === 1 ? "" : "s"}.` : ""}</div></div>`;
    })

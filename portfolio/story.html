@@ -4,12 +4,12 @@
       <div class="eyebrow">Last Slice Pizzeria / Supply Chain Analytics</div>
       <h1>One kilo ahead.<br><em>Out by 7 PM.</em></h1>
       <p class="lead">The opening count found 9 kg of extra sauce and 8 kg less mozzarella than expected. The kitchen comes out ahead on paper. It still runs out of cheese during dinner.</p>
-      <p>I built this series around a problem I saw in manufacturing. How could the next planner spot a shortage without repeating the count or calling me?</p>
-      <div class="actions">
+      <p>You own Last Slice. Start with the morning count, or open any of the seven projects below. Each one works on its own.</p>
+      <div class="actions"><a class="button" href="#owner-1">Run your pizzeria →</a>
         <a class="button red" id="sampleLink" href="#sample">Review the count <span aria-hidden="true">↗</span></a>
         <button class="button light" data-jump-forecast>See the forecast <span aria-hidden="true">↗</span></button>
       </div>
-      <p class="fine">One fictional Friday. Three shelves. <a href="#accuracy">Which gap keeps coming back? ↗</a></p>
+      <p class="fine">Seven decisions. One small business. <a href="#accuracy">Which gap keeps coming back? ↗</a></p>
     </div>
     <div class="receipt-wrap">
       <div class="receipt">
@@ -32,31 +32,31 @@
     <section>
       <div class="eyebrow">01 / Inventory reconciliation</div>
       <h2>Before the First Order</h2>
-      <p>I shadowed a counter moving between storage and production. When the total was off, the team had to retrace the walk. I kept the location, expected balance and observation together so a reviewer could start at the right shelf.</p>
+      <p>Your count is a kilo ahead, yet you’re missing eight kilos of mozzarella. Take a walk through your shop and see what each shelf holds.</p>
       <div class="storyLinks"><a href="#case">Read the case study ↗</a><a href="#start">Count it yourself ↗</a></div>
     </section>
     <section>
       <div class="eyebrow">02 / Supply planning</div>
       <h2>Before the Dinner Rush</h2>
-      <p>I modeled usage between deliveries so a shift lead could plan around a shortage. A 2 kg pickup covers a normal Friday. Even two extra cases can leave a gap at Saturday lunch if dinner is busier and the truck is late.</p>
+      <p>You have four kilos of cheese to get through lunch and dinner. A 2 kg pickup covers a normal Friday. Even two extra cases can leave a gap at Saturday lunch if dinner is busier and the truck is late.</p>
       <div class="storyLinks"><button data-jump-forecast="case">Read the case study ↗</button><button data-jump-forecast="simulate">Test a busier dinner ↗</button></div>
     </section>
     <section>
       <div class="eyebrow">03 / Inventory accuracy</div>
       <h2>Behind the Counter</h2>
-      <p>Friday’s count shows 86.0% agreement by weight. Only one of three shelves matches exactly. The extra 9 kg of sauce is the biggest gap, but when I lined up four Fridays, mozzarella was short every time.</p>
+      <p>Friday’s count shows 86.0% agreement by weight. Only one of three shelves matches exactly. The extra 9 kg of sauce is the biggest gap, but when you line up four Fridays, mozzarella comes up short every time.</p>
       <div class="storyLinks"><a href="#accuracy">Investigate the repeat gap ↗</a><a href="#sample">Check the opening count ↗</a></div>
     </section>
     <section>
       <div class="eyebrow">04 / Receiving priorities</div>
       <h2>At the Back Door</h2>
-      <p>Saturday lunch has started. One van is waiting with flour. Another is bringing the cheese. I built a receiving board to show when leaving the only door empty can protect more orders.</p>
+      <p>Saturday lunch has started. One van is waiting with flour. Another is bringing the cheese. Will leaving your only door empty protect more lunch orders?</p>
       <div class="storyLinks"><a href="#receiving">Choose the first delivery ↗</a></div>
     </section>
     <section class="supplierStep">
       <div class="eyebrow">05 / Supplier reliability</div>
       <h2>The Missing Ingredient</h2>
-      <p>Clover Dairy delivered three of the four cases we ordered. Before buying again, I compared price with the share of orders that arrived on time and in full (OTIF). Which supplier would you trust with the next dinner rush?</p>
+      <p>Clover Dairy delivered three of the four cases we ordered. Before buying again, compare price with the share of orders that arrived on time and in full. Which supplier would you trust with the next dinner rush?</p>
       <div class="storyLinks"><a href="#suppliers">Choose the next supplier ↗</a></div>
       <div class="dairySlip">
         <div class="dairyHeader"><b>Clover Dairy</b><span>Saturday / DEMO-01</span></div>
@@ -67,7 +67,7 @@
     <section class="weeklyStep">
       <div class="eyebrow">06 / Weekly order changes</div>
       <h2>The Friday Effect</h2>
-      <p>I lined up two orders for the same Friday. The newer one calls for 8 kg more mozzarella. Before I change the forecast, I need to know whether the kitchen expects to sell more pizzas or just moved a delivery.</p>
+      <p>You line up two orders for the same Friday. The newer one calls for 8 kg more mozzarella. Before you change the forecast, find out whether you expect to sell more pizzas or just moved a delivery.</p>
       <div class="storyLinks"><a href="#weekly">Compare the two orders ↗</a></div>
       <div class="dairySlip">
         <div class="dairyHeader"><b>Mozzarella</b><span>Order revision</span></div>
@@ -79,7 +79,7 @@
       <div>
         <div class="eyebrow">07 / Capacity planning</div>
         <h2>Beyond the <em>First Location</em></h2>
-        <p>Last Slice opens a second kitchen. At the original shop, the order printer won’t stop. Across town, there’s room in the oven. Can the two kitchens cover every order?</p>
+        <p>You open a second kitchen. At the original shop, the order printer won’t stop. Across town, there’s room in the oven. Can the two kitchens cover every order?</p>
         <a class="button" href="#network">Plan both kitchens ↗</a>
       </div>
       <svg viewBox="0 0 480 272" role="img" aria-labelledby="storyShopsTitle">
@@ -135,7 +135,7 @@
     <div><div class="eyebrow">My contribution</div><h2>From the first shelf<br>to the second kitchen.</h2></div>
     <div>
       <p>At the first shop, extra sauce made up for missing cheese on paper. The same question follows us across town. When the totals look good, where could we still fall short?</p>
-      <p>I designed the workflows and calculation rules for all seven cases. I used AI to help implement the interface and tests. Each tool runs locally in the browser, with a separate Python check for the Friday forecast.</p>
+      <p>I started with a question from manufacturing. Could another planner spot a shortage without repeating the count or calling me? I designed the workflows and calculation rules for all seven cases. I used AI to help implement the interface and tests. Each tool runs locally in the browser, with a separate Python check for the Friday forecast.</p>
       <p>All results are illustrative. On the floor, I’d measure how much warning the team gets, how often it repeats a count and which shortages it misses.</p>
     </div>
   </section>

@@ -184,7 +184,7 @@ p {
 }
 .fine {
   font-size: 12px;
-  color: #647060;
+  color: #506450;
   line-height: 1.6;
 }
 .hero {
@@ -1318,21 +1318,81 @@ body.bayTV :is(.nav, .footer, .skip),
     padding: 1vh 0;
   }
 }</style>
-</head>
+<style>
+html:has(#ownerStrip:not([hidden])) { scroll-padding-top:calc(var(--owner-strip-height,48px) + 6px) }
+#ownerStrip {
+  display:grid;
+  position:sticky;
+  top:0;
+  z-index:60;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:stretch;
+  padding-inline:5px;
+  background:#263d32;
+  color:#fffdf4;
+  border-radius:0 0 7px 7px;
+  font:600 14px/1.3 var(--sans,Arial,sans-serif);
+}
+#ownerStrip [hidden], #ownerStrip[hidden], body.bayTV #ownerStrip { display:none!important }
+#ownerStrip a {
+  display:flex;align-items:center;justify-content:center;
+  min-height:48px;padding:4px 14px;gap:7px;
+  text-decoration:none;color:inherit;touch-action:manipulation;
+}
+#ownerStrip a:hover { text-decoration:underline;text-underline-offset:4px }
+#ownerStrip a:focus-visible { outline:3px solid #ffdf91;outline-offset:-4px;border-radius:5px }
+#ownerPrev { justify-self:start }
+#ownerStrip #ownerNext { justify-self:end;color:#ffe29e }
+#ownerStrip #ownerNext span+span { margin-inline-start:-.24em }
+#ownerStrip svg { flex-shrink:0;width:17px;height:17px }
+#ownerStrip #ownerHere { gap:10px }
+#ownerStrip #ownerHere svg { width:21px;height:21px;color:#ffe29e }
+#ownerStrip b {
+  font:600 12px/1.5 var(--sans,Arial,sans-serif);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  border-left:1px dashed #abb8a2;padding-left:10px;color:#ffe29e;
+}
+@media (max-width:600px) {
+  #ownerStrip { grid-template-columns:auto 1fr auto;padding-inline:1px;font-size:13px }
+  #ownerStrip a { min-height:46px;padding:4px 8px;gap:5px }
+  #ownerStrip svg { width:15px;height:15px }
+  #ownerStrip #ownerHere { gap:6px }
+  #ownerStrip #ownerHere svg { display:none }
+  #ownerStrip b { padding-left:6px }
+}
+@media (max-width:380px) {
+  #ownerStrip #ownerNext span+span { display:none }
+  #ownerStrip a { padding-inline:6px }
+}
+@media (max-width:297px) {
+  #ownerStrip b { display:none }
+  #ownerStrip a { padding-inline:3px }
+}
+@media (max-height:360px) {
+  #ownerStrip { position:static }
+  html:has(#ownerStrip:not([hidden])) { scroll-padding-top:0 }
+}
+@media print { #ownerStrip { display:none!important } }
+</style></head>
 <body data-standalone="receiving">
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 <header class="nav">
-<a class="identity" href="../index.html">Olivia N. Wright<small>Operations × design × technology</small></a>
-<nav class="nav-links" aria-label="Case studies"><a href="../index.html">All cases</a><a href="../count/index.html">01 · Count</a><a href="../forecast/index.html">02 · Forecast</a><a href="../accuracy/index.html">03 · Accuracy</a></nav>
+<a class="identity" href="../index.html#overview">Olivia N. Wright<small>Operations × design × technology</small></a>
+<nav class="nav-links" aria-label="Case studies"><a href="../index.html#overview">All cases</a><a href="../count/index.html">01 · Count</a><a href="../forecast/index.html">02 · Forecast</a><a href="../accuracy/index.html">03 · Accuracy</a></nav>
 </header>
+<nav id="ownerStrip" aria-label="Your decisions as the owner" hidden>
+<a id="ownerPrev"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10H2M9 3L2 10L9 17"/></svg>Back</a>
+<a id="ownerHere"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M4 6Q12 1 20 6L12 22ZM3 6L2 3Q12-2 22 3L21 6Q12 2 3 6Z"/><circle cx="10" cy="9" r="1.1"/><circle cx="14.8" cy="10" r=".9"/><circle cx="12" cy="15" r=".85"/></svg>Your story<b></b></a>
+<a id="ownerNext"><span>Next</span><span>decision</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
+</nav>
 <main id="main" tabindex="-1">
 <noscript>Enable JavaScript to run this offline case study.</noscript>
 <section id="bay" hidden aria-label="At the Back Door">
 <div class="hero" id="bayIntro" tabindex="-1">
  <div><div class="eyebrow">Last Slice Pizzeria / Case study 04</div>
  <h1>At the<br><em>back door.</em></h1>
- <p class="lead">It’s 11:30 on Saturday. The flour van has been waiting 25 minutes. The dairy van is still on the road. You have one door and a line of lunch orders.</p>
+ <p class="lead">Friday dinner was busy at your pizzeria. Now it’s 11:30 on Saturday. The flour driver has waited 25 minutes. Your cheese is still on the road. You have one door and a line of lunch orders.</p>
  <p id="bayQuestion"></p>
  <div class="actions"><button class="button" data-b="flour">Unload flour now</button><button class="button red" data-b="dairy">Wait for dairy</button></div>
  <div class="bLinks"><button data-b="board">View receiving board</button><button data-b="watch">Watch replay</button><button data-b="import">Import count</button><a id="bayBack" hidden>Back to count</a></div>
@@ -1388,19 +1448,20 @@ body.bayTV :is(.nav, .footer, .skip),
 </section>
 <div id="bayNotice" role="status"></div>
 <div class="bNotes">
-<div><div class="eyebrow">Design notes / Olivia N. Wright</div><h2>A truck can be here while the shelf is <em>empty.</em></h2></div>
+<div><div class="eyebrow">Olivia’s field notes / Receiving</div><h2>A truck can be here while the shelf is <em>empty.</em></h2></div>
 <div><p>I designed this board around the question a receiver can act on right now. Which load will protect the next service? A truck number, an ingredient and the time left to act belong together.</p>
 <p>I kept the gate scan, manifest and physical count separate. That way the team can see what’s waiting outside without promising the kitchen stock it can’t use yet.</p>
-<details><summary>How Saturday follows Friday</summary><p>Case 02’s 30% Friday dinner rush follows a 4 kg local pickup. In the example, 4 kg at opening plus 4 kg collected minus 7.2 kg used leaves 0.8 kg on Saturday. At lunch the kitchen uses 2 kg evenly from 11 AM to 2 PM. That puts the first uncovered order at 12:12 PM.</p>
+<details><summary>How Saturday follows Friday</summary><p>This shift starts with a fresh version of the busy Friday from <em>Before the Dinner Rush</em>. Your trial settings stay there. In this example, you picked up 4 kg and dinner demand rose 30%. You started with 4 kg, collected 4 kg and used 7.2 kg, leaving 0.8 kg for Saturday. At lunch the kitchen uses 2 kg evenly from 11 AM to 2 PM. That puts the first uncovered order at 12:12 PM.</p>
 <p>For this receiving exercise, the delayed 8 kg dairy order is expected at 11:45 AM. The regular flour and sauce orders move up to Saturday. One crew unloads one entire van at a time. Gate and count checks take no simulated time. The shift clock advances with your actions. Watch replay runs a separate, automated example.</p></details>
 <details><summary>How I set priorities</summary><p>HOT means usable stock is below one day of positive demand. Coverage divides modeled stock by Saturday’s daily demand. With no demand there’s no coverage ratio. The board subtracts service demand as time passes and counts only confirmed receipts.</p><p>The two schedules use ordered quantities and put the disputed sauce van last, assuming its ID is corrected by then. The recommendation minimizes the sum of minutes each ingredient is unavailable during lunch. Simultaneous gaps count separately. A tie favors the waiting flour van. Check HOT items separately if neither plan can cover lunch.</p></details>
-<div class="bLinks"><a href="../index.html">All cases</a><button data-b="intro">Back to the decision</button></div></div>
+<p class="fine">Before you pay the dairy, count the cases. Take the confirmed delivery into <em>The Missing Ingredient</em> to decide who gets your next order. You can also start with the sample receipt.</p>
+<div class="bLinks"><a href="../index.html#overview">All cases</a><button data-b="intro">Back to the decision</button></div></div>
 </div>
 <input type="file" id="bayInput" hidden accept=".csv,text/csv" aria-label="Import a Case 01 opening CSV">
 <dialog id="bayModal" aria-labelledby="bayTitle"><div id="bayPrompt"></div><button class="bText" data-b="cancel">Cancel</button></dialog>
 </section>
 </main>
-<footer class="footer"><a href="../index.html">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.6.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
+<footer class="footer"><a href="../index.html#overview">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.8.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
 </div>
 <script>/* Last Slice • All times are hours from Friday midnight, all inventory in kg.
  * Synthetic assumptions. These functions are independent of the browser.
@@ -1551,7 +1612,7 @@ const Kitchen = (() => {
       base.push({
         t: 16,
         q: c.transfer,
-        id: "Sister kitchen",
+        id: "Neighboring pizzeria",
         index: -2,
         state: "received",
         source: "transfer",
@@ -2709,5 +2770,52 @@ if (typeof module !== "undefined" && module.exports) module.exports = Receiving;
     render();
   }
 })();</script>
+<script>(function mountOwnerStrip(standalone) {
+  const strip = document.getElementById("ownerStrip");
+  if (!strip || (window !== window.top && location.protocol === "blob:")) return;
+  const routes = new Map([
+    ["case", 1],
+    ["start", 1],
+    ["process", 1],
+    ["sample", 1],
+    ["walk", 1],
+    ["accuracy", 3],
+    ["receiving", 4],
+    ["suppliers", 5],
+    ["weekly", 6],
+    ["network", 7],
+  ]);
+  const base = standalone ? "../index.html#" : "#";
+  const back = strip.querySelector("#ownerPrev");
+  const here = strip.querySelector("#ownerHere");
+  const next = strip.querySelector("#ownerNext");
+  function update() {
+    const step = standalone || routes.get(location.hash.slice(1));
+    strip.hidden = !step;
+    if (!step) return;
+    strip.dataset.step = String(step);
+    back.href = base + (step === 1 ? "overview" : "owner-" + (step - 1));
+    back.setAttribute("aria-label", step === 1 ? "Back to the overview" : "Back to decision " + (step - 1));
+    here.href = base + "owner-" + step;
+    here.setAttribute("aria-label", "Your story as the owner, return to decision " + step + " of 7");
+    here.querySelector("b").textContent = step + " / 7";
+    next.href = base + (step === 7 ? "owner-end" : "owner-" + (step + 1));
+    next.querySelector("span").textContent = step === 7 ? "Finish" : "Next";
+    next.querySelector("span + span").hidden = step === 7;
+    next.setAttribute(
+      "aria-label",
+      step === 7 ? "Finish your story" : "Next decision, " + (step + 1) + " of 7",
+    );
+  }
+  update();
+  if (!standalone) window.addEventListener("hashchange", update);
+  // Preserve scroll clearance for keyboard navigation and the tools' section jumps.
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      if (strip.offsetHeight)
+        document.documentElement.style.setProperty("--owner-strip-height", strip.offsetHeight + "px");
+    }).observe(strip);
+  }
+})(4);</script>
 </body>
 </html>

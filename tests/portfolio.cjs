@@ -29,7 +29,7 @@ const url = pathToFileURL(process.env.PORTFOLIO_FILE || path.resolve(__dirname, 
         const [dl] = await Promise.all([p.waitForEvent("download"), el.click()]);
         return splitCSV(fs.readFileSync(await dl.path(), "utf8"));
       };
-      await p.goto(url);
+      await p.goto(url + "#overview");
       await p.locator("#story").waitFor();
       await fit();
       assert.match(await p.locator("#storyResult").innerText(), /7:00 PM/);

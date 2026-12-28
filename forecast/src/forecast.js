@@ -147,7 +147,7 @@ const Kitchen = (() => {
       base.push({
         t: 16,
         q: c.transfer,
-        id: "Sister kitchen",
+        id: "Neighboring pizzeria",
         index: -2,
         state: "received",
         source: "transfer",

@@ -21,8 +21,8 @@
 <div class="eyebrow">Last Slice Pizzeria / Case study 02</div>
 <h1>Before the<br><em>dinner rush.</em></h1>
 <p class="welcome-kicker">Will the mozzarella last through tonight?</p>
-<p class="lead">It’s Friday morning. The kitchen counted 4 kg of mozzarella. Today’s orders will take 6 kg. The next truck arrives Saturday at 8 AM.</p>
-<p>Test a 4 PM pickup. Then see what happens when demand rises and the truck runs late.</p>
+<p class="lead">It’s Friday morning at your pizzeria. You counted 4 kg of mozzarella. Today’s orders need 6 kg. Your next delivery is due Saturday at 8 AM.</p>
+<p>Decide how much to pick up at 4 PM. Then try a busier dinner and a late truck.</p>
 <div class="actions"><a class="button red" href="#brief" id="begin">Start the forecast <span aria-hidden="true">↗</span></a><button class="button light" data-csv>Import count CSV</button></div>
 <p class="fine" id="startSource">Use the sample count or bring your CSV from <a href="../count/index.html#start" target="_blank" rel="noopener">Before the First Order ↗</a>.<br>About 2 minutes · Fictional data · Runs in your browser</p>
 <div class="welcome-steps"><span>01 · Check stock</span><span>02 · Test the rush</span><span>03 · Plan a pickup</span></div>
@@ -33,13 +33,13 @@
 <div id="case" hidden>
 <section class="hero"><div><div class="eyebrow">Before the Dinner Rush / Case study 02</div>
 <h1>Dinner at 5 PM.<br><em>Out by 7 PM.</em></h1>
-<p class="lead">I built a forecast so another planner could see when stock would run out between physical counts. Here, the next truck arrives on Saturday. A 2 kg pickup on Friday can keep dinner service running.</p>
+<p class="lead">Your team counted 4 kg of mozzarella this morning. Your pizzeria needs 6 kg today. The next truck is due Saturday. How much should you pick up at 4 PM, and will it get you through lunch tomorrow?</p>
 <div class="actions"><a class="button red" href="#brief">Try the forecast ↗</a><button class="button light" data-csv>Import count CSV</button></div>
 <p class="fine">Supply planning · Fictional kitchen data · Works offline</p>
 </div><!--RECEIPT--></section>
 <div class="checker"></div>
-<div class="meta"><div><span>My role</span><strong>Workflow design · forecasting · validation</strong></div><div><span>The tool</span><strong>Verified count → outlook → shift plan</strong></div><div><span>Built for handoff</span><strong>Opening count + delivery record</strong></div></div>
-<section class="section"><div class="section-head"><div><div class="eyebrow">01 / The problem</div><h2>How long can we trust<br>an opening count?</h2></div><p class="lead">In manufacturing, I could walk the floor to check stock. The harder question was whether the next shift could see a shortage coming without repeating that walk.</p></div>
+<div class="meta"><div><span>Olivia’s role</span><strong>Workflow design · forecasting · validation</strong></div><div><span>The tool</span><strong>Verified count → outlook → shift plan</strong></div><div><span>Built for handoff</span><strong>Opening count + delivery record</strong></div></div>
+<section class="section"><div class="section-head"><div><div class="eyebrow">01 / Olivia’s field notes</div><h2>How long can we trust<br>an opening count?</h2></div><p class="lead">In manufacturing, I could walk the floor to check stock. The harder question was whether the next shift could see a shortage coming without repeating that walk.</p></div>
 <div class="cards">
 <article class="card"><span class="num">01 — RECORDS</span><h3>12 kg on file.</h3><p>The system balance suggests two days of supply. A planner looking only at that number would see no reason to call the supplier.</p></article>
 <article class="card"><span class="num">02 — OBSERVATION</span><h3>4 kg on the shelf.</h3><p>The morning count changes the decision. Two cases of mozzarella cover lunch and only part of dinner.</p></article>
@@ -49,14 +49,14 @@
 <div class="cards">
 <article class="card"><span class="num">01 — START</span><h3>Verify the source.</h3><p>Compare the count with the record. In the sample, the record hides a mozzarella shortage and raises a false alarm about sauce.</p></article>
 <article class="card"><span class="num">02 — TEST</span><h3>Change the timing.</h3><p>Try a busier dinner and a six-hour delay together. Even after buying two extra cases, the kitchen runs short at 12:12 PM on Saturday.</p></article>
-<article class="card"><span class="num">03 — ACT</span><h3>Cover the gap.</h3><p>Borrow a case from the other kitchen. Friday’s gap closes. The supplier still owes exactly what it owed before the transfer.</p></article></div>
+<article class="card"><span class="num">03 — ACT</span><h3>Cover the gap.</h3><p>Borrow a case from a neighboring pizzeria. It covers a normal Friday. Your supplier still owes the full delivery.</p></article></div>
 <div class="actions"><a class="button" href="#brief">Open the morning brief ↗</a><a class="button light" href="#process">Explore the design decisions</a></div></section>
-<section class="section"><div class="split"><div><div class="eyebrow">03 / What changes</div><h2>A warning at 8 AM.<br>A decision by 4 PM.</h2><p class="lead">In the sample, the shift lead can plan for a 7 PM shortage eleven hours ahead. A 2 kg pickup at 4 PM covers dinner under normal demand.</p><p>In a pilot, I’d track the warning time before a shortage, extra counts requested, and missed or false alerts. A shift handoff would test whether another planner can reach the same decision.</p><p class="fine">All example quantities and outcomes are synthetic. No operational savings are claimed.</p></div>
+<section class="section"><div class="split"><div><div class="eyebrow">03 / What changes</div><h2>A warning at 8 AM.<br>A decision by 4 PM.</h2><p class="lead">You can spot the 7 PM shortage eleven hours ahead. A 2 kg pickup at 4 PM covers a normal dinner.</p><p>In a pilot, I’d track the warning time before a shortage, extra counts requested, and missed or false alerts. A shift handoff would test whether another planner can reach the same decision.</p><p class="fine">All example quantities and outcomes are synthetic. No operational savings are claimed.</p></div>
 <div class="callout"><div class="eyebrow">Try the math / sample Friday</div><h3>What if dinner gets busier?</h3><p>The kitchen starts with 4 kg. Lunch uses 2 kg and a typical dinner takes 4 kg more.</p><label class="calc-label" for="teaser">Dinner demand <output id="teaserVal">+0%</output></label><input id="teaser" type="range" min="0" max="60" step="5" value="0"><div class="calc-result" id="teaserResult" aria-live="polite"></div><p class="fine">The pickup covers Friday’s unmet demand under the selected assumption. You can test delayed and partial shipments in the simulator.</p></div>
 </div></section>
 </div>
 <article class="article" id="process" hidden>
-<div class="eyebrow">Behind the project / Last Slice 02</div>
+<div class="eyebrow">Olivia’s field notes / Last Slice 02</div>
 <h1>How a count becomes<br><em>a forecast.</em></h1>
 <p class="lead">A count has a short shelf life. I wanted the next person at the desk to know what had been verified, what was still an assumption, and when to intervene.</p>
 <div class="actions"><a class="button red" href="#brief">Open the brief ↗</a><a class="button light" href="../count/index.html" target="_blank" rel="noopener">Read case 01 ↗</a></div>
@@ -90,7 +90,7 @@
 </nav>
 <div class="bar"><div id="picks" role="group" aria-label="Ingredient"></div><div class="utilities"><button class="text-button" id="useSample" hidden>Use sample count</button><button class="text-button" id="reset">Reset scenario</button></div></div>
 <div id="content"></div>
-<p class="fine modelnote">Fictional service week · All quantities in kg · <a href="#process">How the forecast works</a></p>
+<p class="fine modelnote">Before your next order, check the last four Fridays in <em>Behind the Counter</em>. In <em>At the Back Door</em>, you’ll run Saturday lunch after a busy Friday. Each opens with its own example.<br>Fictional service week · All quantities in kg · <a href="#process">How the forecast works</a></p>
 </section>
 </main>
 <footer class="footer"><a class="seriesLink" href="../index.html">Last Slice Pizzeria ↗</a><span>Olivia N. Wright · AI-assisted development · v<!--VERSION--></span><span><a href="../count/index.html" target="_blank" rel="noopener">Case 01 ↗</a> &nbsp; <a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio ↗</a></span></footer>

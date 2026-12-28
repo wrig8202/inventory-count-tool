@@ -304,6 +304,7 @@
       case "score":
         go("Compare");
         break;
+      case "price-now":
       case "next":
         if (window.innerWidth <= 840) {
           by("Fee").focus({ preventScroll: true });

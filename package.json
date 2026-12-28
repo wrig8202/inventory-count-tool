@@ -1,6 +1,6 @@
 {
   "name": "last-slice-pizzeria",
-  "version": "2.6.0",
+  "version": "2.8.0",
   "private": true,
   "description": "Seven connected case studies in inventory, supply planning, receiving, sourcing, order changes and capacity planning at Last Slice Pizzeria.",
   "author": "Olivia N. Wright",
@@ -11,7 +11,7 @@
     "build": "node scripts/build.cjs",
     "check": "node scripts/build.cjs --check",
     "test": "node --test count/tests/count.cjs forecast/tests/forecast.cjs forecast/tests/handoff.cjs forecast/tests/dock.cjs forecast/tests/evidence.cjs forecast/tests/history.cjs forecast/tests/stress.cjs forecast/tests/coverage.cjs forecast/tests/audit.cjs accuracy/tests/import.cjs accuracy/tests/model.cjs receiving/tests/model.cjs suppliers/tests/log.cjs suppliers/tests/model.cjs weekly/tests/model.cjs weekly/tests/receipts.cjs network/tests/model.cjs",
-    "test:browser": "node count/tests/demo.cjs && node count/tests/audit.cjs && node forecast/tests/demo.cjs && node forecast/tests/replay.cjs && node tests/pair.cjs && node tests/portfolio.cjs && node tests/demo.cjs && node tests/accuracy.cjs && node tests/receiving.cjs && node tests/suppliers.cjs && node tests/weekly.cjs && node tests/network.cjs",
+    "test:browser": "node count/tests/demo.cjs && node count/tests/audit.cjs && node forecast/tests/demo.cjs && node forecast/tests/replay.cjs && node tests/pair.cjs && node tests/portfolio.cjs && node tests/demo.cjs && node tests/accuracy.cjs && node tests/receiving.cjs && node tests/suppliers.cjs && node tests/weekly.cjs && node tests/network.cjs && node tests/owner.cjs",
     "verify": "npm run check && npm test && npm run test:browser"
   },
   "devDependencies": {

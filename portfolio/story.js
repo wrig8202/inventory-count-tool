@@ -3,9 +3,8 @@
   "use strict";
   const doc = document;
   const pick = (s) => doc.querySelector(s);
-  const example = Audit.create();
-  Audit.stops.forEach((s, i) => Audit.save(example, i, String(s.seen), "containers", ""));
-  const record = Kitchen.readCount(Audit.exportCount(example)).values[0];
+  const openingCSV = Audit.exportCount(window.sampleOpening());
+  const record = Kitchen.readCount(openingCSV).values[0];
   function showResult(field) {
     const f = Kitchen.project(0, record[field], Kitchen.defaults(), false, record.demand);
     const r = f.rows[0];
@@ -30,8 +29,8 @@
     ${[8, 14, 17, 19, 21].map((t) => `<text font-size="11.5" fill="${r.first === t ? "#a32d1c" : "#435343"}" y="128" x="${x(t)}" text-anchor="middle">${Kitchen.clock(t).replace(":00", "")}</text>`).join("")}
     </svg><div class="receipt-line"><span>Stock in kg</span><b style="color:${r.gap ? "var(--red)" : "var(--ink)"}">${desc}</b></div>`;
   }
-  let route = null;
-  function switchPage() {
+  function switchPage(event) {
+    if (window.routeForecast(event, openingCSV)) return;
     const accuracy = !pick("#accuracyApp").hidden;
     const receiving = !pick("#bay").hidden;
     const suppliers = !pick("#suppliersApp").hidden;
@@ -67,26 +66,17 @@
       doc.title = "Last Slice Pizzeria · Supply planning by Olivia N. Wright";
       showResult("stock");
     } else doc.title = "Before the First Order · Last Slice · Olivia N. Wright";
-    if (location.hash === "#sample" && route) {
-      window.requestedForecastView = route;
-      route = null;
-      pick('#live [data-act="outlook"]').click();
-      delete window.requestedForecastView;
-    }
   }
   doc.addEventListener("click", (e) => {
     const basis = e.target.closest("[data-basis]");
     if (basis) showResult(basis.dataset.basis);
     const jump = e.target.closest("[data-jump-forecast]");
     if (jump) {
-      route = jump.dataset.jumpForecast || "brief";
-      location.hash = "sample";
+      e.preventDefault();
+      const target = jump.dataset.jumpForecast;
+      location.hash = ["case", "simulate"].includes(target) ? "forecast-" + target : "forecast";
     }
   });
   window.addEventListener("hashchange", switchPage);
-  window.addEventListener("hashchange", () => {
-    if (location.hash !== "#sample" && location.hash !== "#walk" && pick("#forecastPanel").open)
-      pick("#forecastPanel").close();
-  });
   switchPage();
 })();

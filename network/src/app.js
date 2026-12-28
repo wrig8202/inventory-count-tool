@@ -389,7 +389,7 @@
         edit({ ...p, move: p.move + 1 });
         break;
       case "best":
-        if (best) edit(best.p);
+        if (best) {edit(best.p); get("AdviceH").tabIndex=-1; get("AdviceH").focus();}
         break;
       case "even":
         edit({ ...p, move: M.balanced(c).move });
@@ -399,9 +399,11 @@
         break;
       case "all":
         applyAll(false);
+        button("undo").focus();
         break;
       case "undo":
         applyAll(true);
+        button("all").focus();
         break;
       case "exception": {
         for (let k = 1; k <= 19; k++) {
