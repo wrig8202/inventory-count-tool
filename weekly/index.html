@@ -1562,7 +1562,7 @@ html:has(#ownerStrip:not([hidden])) { scroll-padding-top:calc(var(--owner-strip-
  </section>
 </section>
 </main>
-<footer class="footer"><a href="../index.html#overview">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.8.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
+<footer class="footer"><a href="../index.html#overview">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.9.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
 </div>
 <script>/* The Friday Effect. All quantities are fictional whole kilos.
    Week zero begins on Sunday, Jan 3, 2027. A filing covers 21 delivery days. */
@@ -1971,13 +1971,21 @@ if (typeof module !== "undefined" && module.exports) module.exports = WeeklyRece
     e.scrollIntoView({ block: "start" });
   };
   const predictions = ["More pizzas", "A delivery moved", "A short shipment"];
+  // The opening question compares the same Friday in both ingredient plans.
+  // Changing a delivery date in the trial never changes either use forecast.
+  const cheese = M.compare(1, 0),
+    flour = M.compare(1, 1);
+  const prepCheck = `Friday’s planned mozzarella use stayed at ${kg(cheese.now.need[5])}. Planned flour use rose from ${kg(flour.old.need[5])} to ${kg(flour.now.need[5])}. Ask the prep lead what changed before mixing more dough.`;
+  const firstWeekCheese = () => c.w === 1 && c.i === 0;
   function verdict() {
     const { kind, demand, shift, net, allocation, old, now } = c;
     if (kind === "Timing") {
       const from = c.deltas.findIndex((n) => n < 0);
       return [
         `${names[from]}’s delivery moved to <em>Friday.</em>`,
-        `The buyer moved ${shift} kg from ${names[from]} to Friday. The weekly order stayed at ${sum(old.orders)} kg, and so did planned use. The risk is running out before Friday.`,
+        firstWeekCheese()
+          ? `You moved ${shift} kg from ${names[from]} to Friday. The week’s order stayed at ${kg(sum(old.orders))}. ${prepCheck}`
+          : `The buyer moved ${shift} kg from ${names[from]} to Friday. The weekly order stayed at ${sum(old.orders)} kg, and so did planned use. The risk is running out before Friday.`,
       ];
     }
     if (kind === "Supplier split")
@@ -2017,17 +2025,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = WeeklyRece
       .join("");
     html(
       "Detail",
-      `<div><div class="eyebrow">${day} / ${label(now.dates[f])}</div><h3>${now.orders[f]} kg ordered · ${sign(deltas[f])} kg change</h3><p class="fine">${c.demand ? `Kitchen use · ${old.need[f]} → ${now.need[f]} kg` : "Kitchen use · Revised plan missing"}</p></div><div class="wkList">${changes}</div>`,
+      `<div><div class="eyebrow">${day} / ${label(now.dates[f])}</div><h3>${now.orders[f]} kg ordered · ${sign(deltas[f])} kg change</h3><p class="fine">${c.demand ? `Planned use · ${old.need[f]} → ${now.need[f]} kg` : "Planned use · Revised plan missing"}</p></div><div class="wkList">${changes}</div>`,
     );
   }
   function compare() {
     const { old, now, demand, deltas } = c;
     const [headline, story] = verdict();
-    const main = c.w === 1 && c.i === 0;
+    const main = firstWeekCheese();
     const response =
       main && guess !== null
         ? [
-            "The kitchen still expects to use 6 kg on Friday.",
+            "An order alone can’t tell you how many pizzas you’ll sell.",
             "You spotted the shift.",
             "A past shortage might have influenced the buyer. The orders alone can’t establish that.",
           ][guess] + " "
@@ -2059,7 +2067,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = WeeklyRece
     set(
       "Hint",
       main
-        ? "Test the Jan 6 schedule first. Then compare Jan 17–23 to see a different reason for the same Friday increase."
+        ? "Select Flour to check the prep plan, or test the mozzarella schedule to see if you can make it to Friday."
         : c.i === 1 && c.w === 2
           ? "A dash means the forecast is unavailable. The receipt history is still available."
           : "Use the ingredient and week menus to compare other explanations.",
@@ -2105,7 +2113,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = WeeklyRece
       : "All seven days covered.";
     const advice =
       !trial.unmet && r.moved === r.minimum && r.minimum > 0
-        ? `That’s the smallest move that works. Confirm ${r.moved} kg for Tuesday and keep the weekly order at ${sum(r.trial)} kg.`
+        ? `That’s the smallest move that works. Confirm ${r.trial[2]} kg for Tuesday and keep the weekly order at ${sum(r.trial)} kg.`
         : earliest;
     return [result, advice];
   }
@@ -2137,7 +2145,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = WeeklyRece
     get("Impact").classList.toggle("wkClear", safe);
     html(
       "Impact",
-      `<div class="wkKicker">${r.moved ? "Trial" : "Revised order"} · ${sum(r.trial)} kg this week</div><h3>${title}</h3><p>${body}</p><div class="wkRow"><b>Tue · ${kg(r.trial[2])}</b><b>Fri · ${kg(r.trial[5])}</b></div>`,
+      `<div class="wkKicker">${r.moved ? "Trial" : "Revised order"} · ${sum(r.trial)} kg this week</div><h3>${title}</h3><p>${body}</p>${safe && firstWeekCheese() ? `<p>${prepCheck}</p>` : ""}<div class="wkRow"><b>Tue · ${kg(r.trial[2])}</b><b>Fri · ${kg(r.trial[5])}</b></div>`,
     );
     const btn = root.querySelector('[data-wk="minimum"]');
     btn.disabled = r.minimum === null || r.minimum === r.moved;
@@ -2225,11 +2233,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = WeeklyRece
       guess === null
         ? "No initial explanation selected."
         : "Initial explanation · " + predictions[guess],
-      "An 8 kg delivery moved from Tuesday to Friday. Both filings called for 32 kg of mozzarella for the same week.",
+      `An ${cheese.shift} kg delivery moved from Tuesday to Friday. Both filings called for ${kg(sum(cheese.old.orders))} of mozzarella for the same week.`,
+      prepCheck,
       "",
       `Order comparison · ${c.item.name} / ${desc(c.w)}`,
       `Dec 30 vs Jan 6 · ${sum(c.old.orders)} → ${sum(c.now.orders)} kg · ${c.kind}`,
-      verdict()[1],
+      // Keep the cross-ingredient evidence with the opening question once.
+      ...(firstWeekCheese() ? [] : [verdict()[1]]),
       ...c.item.suppliers.map((name, k) => `${name} · ${sum(c.old.lots[k])} → ${sum(c.now.lots[k])} kg`),
       "",
       "Prep trial · Changes only the schedule in this replay",
@@ -2382,6 +2392,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = WeeklyRece
   window.addEventListener("resize", () => {
     if (!root.hidden && active === 1 && r.proposal) plot();
   });
+  window.storyOrderTrial = () => ready ? {
+    guess, week: c.w, item: c.i, opening: r.opening, moved: r.moved,
+    label: c.item.name.toLowerCase() + " · " + desc(c.w)
+  } : null;
   window.activateWeekly = () => {
     if (!ready) {
       matrix();

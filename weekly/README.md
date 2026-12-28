@@ -8,8 +8,8 @@ Open [the connected case](../index.html#weekly) or [the independent version](ind
 
 ## Follow one decision
 
-1. Select **A delivery moved**. On the Jan 10–16 comparison, open Tuesday and Friday. The buyer removed 8 kg from Tuesday and added 8 kg to Friday on the same dairy contract. Both weekly orders total 32 kg. The two kitchen plans also call for 32 kg each.
-2. Open **Prep coverage**. With 8 kg on hand at the start of Sunday, the new schedule runs 4 kg short by Thursday. Move two 2 kg cases from Friday to Tuesday. This leaves 12 kg for Friday and closes the gap with the same 32 kg order.
+1. Select **A delivery moved**. On the Jan 10–16 comparison, open Tuesday and Friday. The buyer removed 8 kg from Tuesday and added 8 kg to Friday on the same dairy contract. Both weekly orders total 32 kg. The two kitchen plans also call for 32 kg each. Planned mozzarella use on Friday stays at 6 kg. Select **Flour** for that same week. Friday’s planned flour use rose from 15 kg to 40 kg. Ask the prep lead where the extra flour is going before changing the dough batch. A plan alone cannot establish actual sales.
+2. Select **Mozzarella** again and open **Prep coverage**. With 8 kg on hand at the start of Sunday, the new schedule runs 4 kg short by Thursday. Move two 2 kg cases from Friday to Tuesday. This leaves 12 kg for Friday and closes the gap with the same 32 kg order.
 3. Choose **Check actual receipts**. The original filing still calls for 16 kg on Friday. A Friday delivery of 8 kg and a Saturday scan of 6 kg at 06:55 yield 14 kg for Friday. The 07:00 receipt belongs to Saturday. The shortfall follows the revision, so it cannot explain the earlier change.
 4. Return to **Order changes**, then select Jan 17–23. Friday's order also rose by 8 kg here. This time the kitchen's planned use grew by 8 kg, too. Check the latest Wednesday filing before evaluating the dairy.
 

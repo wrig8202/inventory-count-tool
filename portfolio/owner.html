@@ -10,7 +10,7 @@
 button,select,input{font:inherit;accent-color:var(--ink);color:inherit;cursor:pointer}button,a,select{touch-action:manipulation}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a93825;outline-offset:4px}
 a{color:var(--ink);font-weight:bold;text-underline-offset:.2em}
-.outer{width:min(1080px,92%);margin:auto}
+.outer{width:min(1080px,92%);margin:auto;overflow-wrap:anywhere}
 header,footer,.line,.nav, .options, .detailnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{padding:20px 0 15px;border-bottom:1px solid var(--line)}
 .wordmark{display:flex;align-items:center;gap:10px;line-height:1.08}
@@ -18,12 +18,14 @@ header{padding:20px 0 15px;border-bottom:1px solid var(--line)}
 .small,.kicker{font:700 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em}
 .small{display:block;color:var(--muted);margin-top:5px}
 .kicker{color:var(--red)}
-#menu{padding:8px 28px 8px 12px;min-height:44px;min-width:0;background:var(--white);border:1px solid #7d8d78;border-radius:5px;font-size:15px;font-weight:bold}
+#menu{padding:8px 8px 8px 12px;min-height:44px;min-width:0;max-width:100%;width:max(162px,10em);background:var(--white);border:1px solid #7d8d78;border-radius:5px;font-size:15px;font-weight:bold}
 #progress{display:flex;gap:5px;margin-top:12px}
 #progress i{height:4px;background:#dcded2;flex:1}
-#progress .was{background:var(--ink)}#progress .on{background:var(--red)}
+#progress .was{background:var(--ink)}#progress .on{background:var(--red);position:relative}
+#progress .on::after{content:"";position:absolute;top:50%;left:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);background:var(--red);border:2px solid var(--paper)}
 #stage{padding:clamp(26px,5vh,68px) 0 24px;display:grid;grid-template-columns:1.17fr .93fr;align-items:start;gap:6%}
 h1,h2,p{margin:0}
+h1,h2{hyphens:auto}
 h1{font:normal clamp(48px,5.45vw,72px)/.99 var(--type);letter-spacing:-.055em;margin:16px 0 19px;text-wrap:balance}
 em{color:var(--red);font-weight:400}
 #context{max-width:48ch;font-size:clamp(17px,1.6vw,20px)}
@@ -49,9 +51,11 @@ aside{background:var(--leaf);border-radius:50% 50% 8px 8px;padding:8px 5% 30px;d
 .art svg{display:block;width:100%;max-height:245px}
 .ticket{background:var(--white);padding:22px 24px 32px;box-shadow:0 6px 12px #33463309;position:relative;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .ticket:after{position:absolute;content:'';inset:auto 0 0;height:8px;background:linear-gradient(45deg,var(--leaf) 5px,transparent 0) 0 0/14px 8px,linear-gradient(-45deg,var(--leaf) 5px,transparent 0) 0 0/14px 8px}
-#rows{font:15px/1.45 'Courier New',monospace;font-variant-numeric:tabular-nums}
+#rows{font:15px/1.45 'Courier New',monospace;font-variant-numeric:tabular-nums;container-type:inline-size}
 .ticket .line{display:grid;grid-template-columns:auto auto;gap:3px 12px;padding:6px 0;border-bottom:1px dashed var(--line)}
-.ticket b{text-align:right} .ticket .line:last-child{color:var(--red);font-weight:bold;border:0}
+.ticket b{text-align:right} .ticket .line:last-child{color:#286143;font-weight:bold;border:0}
+.ticket .line.risk{color:var(--red)}
+@container (max-width:22ch){.ticket #rows .line{grid-template-columns:1fr;gap:0}}
 #receiptTitle{margin:0 0 9px}
 .field{margin-top:20px;position:relative;border-top:1px solid #9da88e;padding-top:16px}
 .field h2{font:normal 23px/1.2 var(--type);letter-spacing:-.02em}
@@ -66,7 +70,7 @@ footer{font-size:14px;gap:16px;padding:0 0 22px}footer p{max-width:620px}footer 
 @media(max-width:750px){
  .outer{width:min(92%,520px)}header{padding:12px 0 9px;gap:6px}.wordmark strong{font-size:23px}.wordmark svg{width:33px;height:38px}.wordmark{gap:6px}
  .small{font-size:10px;letter-spacing:.05em;margin-top:2px}
- #menu{width:38%;max-width:162px;padding:6px;font-size:14px}
+ #menu{width:auto;min-width:min(100%,8.8em);padding:6px;font-size:14px}
  #stage{display:block;padding:23px 0 15px}
  h1{font-size:clamp(39px,10.9vw,54px);margin:9px 0 14px;line-height:1.02}
  .options{margin:16px 0 10px;gap:7px}
@@ -83,7 +87,7 @@ footer{font-size:14px;gap:16px;padding:0 0 22px}footer p{max-width:620px}footer 
  .field{margin-top:12px}
  .field p{font-size:16px}
 }
-@media(max-width:365px){.wordmark svg{display:none}.pick{padding-inline:7px;font-size:14px}h1{font-size:37px}#menu{width:42%}}
+@media(max-width:365px){.wordmark svg{display:none}.pick{padding-inline:7px;font-size:14px}h1{font-size:37px}}
 @media(prefers-reduced-motion:no-preference){#explain:not([hidden]){animation:reveal .22s ease-out}@keyframes reveal{from{opacity:.2;transform:translateY(4px)}}}
 #trail {margin-top:12px;justify-content:start;gap:6px 20px}
 #trail a{font-size:14px;padding:10px 0;font-weight:normal}
@@ -92,15 +96,14 @@ footer{font-size:14px;gap:16px;padding:0 0 22px}footer p{max-width:620px}footer 
 #finish h1{font-size:clamp(40px,6vw,66px)}
 #finish h2{font:normal 29px/1.2 var(--type);letter-spacing:-.035em}
 #record{margin:20px 0 24px}
-#record a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;border-bottom:1px dashed #9da88e;padding:13px 0;text-decoration:none}
+#record a{display:grid;grid-template-columns:minmax(34px,max-content) 1fr auto;align-items:center;gap:10px;border-bottom:1px dashed #9da88e;padding:13px 0;text-decoration:none}
 #record a:hover b{text-decoration:underline}
 #record span{color:var(--red);font-size:17px}
 #record small{display:block;font-weight:400;color:var(--muted);font-size:15px}
 .epilogue{padding:22px;background:var(--ink);color:var(--white);border-radius:6px}
 .epilogue p{font-size:16px;margin-top:12px}
-#menu{width:162px;max-width:42%;padding-right:5px}
 #next {font-size:15px}#full{padding:11px 0}
-@media(max-width:460px){#menu{font-size:13px;width:40%}.options{margin-top:13px}.sub{font-size:13px}}
+@media(max-width:460px){#menu{font-size:13px}.options{margin-top:13px}.sub{font-size:13px}}
 
 #stage{grid-template-areas:"intro receipt" "call receipt";grid-template-rows:auto 1fr;row-gap:0;min-height:calc(100svh - 200px);padding-top:clamp(30px,7vh,74px);padding-bottom:36px}
 #intro{grid-area:intro}
@@ -109,7 +112,6 @@ aside{grid-area:receipt;align-self:start;padding:16px 6% 34px;border-radius:240p
 aside .art svg{max-height:252px;margin:0 auto 9px}
 .ticket{padding:18px 24px 28px}
 .ticket .line{padding:8px 0}
-#stage[data-stop="0"]:not(:has(.pick[aria-pressed="true"])) .ticket .line:last-child{color:#286143}
 #rows{font-size:16px}
 #hint{font:normal 26px/1.14 var(--type);letter-spacing:-.025em;margin-top:25px}
 .options{margin:13px 0 0;display:grid;grid-template-columns:1fr 1fr;scroll-margin-top:14px;align-items:stretch}
@@ -172,10 +174,9 @@ details[open] summary::after{content:"−"}
  #next{font-size:16px;min-height:48px}
  #finish{margin-top:22px}
  #finish h1{font-size:41px}
- #record a{grid-template-columns:24px 1fr 14px}
+ #record a{grid-template-columns:auto 1fr auto}
  .then{font-size:14px;gap:4%}
  #trail a,#back{font-size:13px}
- #menu{max-width:38%}
  footer{font-size:13px}
 }
 @media(max-width:365px){
@@ -208,6 +209,17 @@ details[open] summary::after{content:"−"}
  #trail a,#back{font-size:13px}
  footer p{max-width:440px}
 }
+#bio{background:transparent;border:0;padding:5px 0;margin:-5px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-decoration:underline;text-decoration-color:#80937b;text-underline-offset:3px}
+#bio:hover{color:var(--red)}
+#maker{color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:9px;width:min(92%,495px);padding:clamp(18px,5vw,32px);overflow-wrap:anywhere}
+#maker::backdrop{background:#172a24a6}
+#maker h2{font:normal 34px/1.08 var(--type);letter-spacing:-.035em;margin:10px 0}
+#maker p{margin-top:13px;font-size:16px}
+#maker form button{background:none;border:0;text-decoration:underline;min-height:44px;padding:0 4px;font-size:15px}
+#maker .nav{justify-content:space-between;border-top:1px dashed #99a790;margin-top:18px}
+#trialInfo{margin:12px 0;font-size:14px;color:var(--muted)}
+#trialInfo + #trail{flex-wrap:wrap}
+#trialInfo:not([hidden]) + #trail #full{color:#286143}
 </style>
 </head>
 <body>
@@ -215,10 +227,19 @@ details[open] summary::after{content:"−"}
 <header>
 <div class="wordmark">
 <svg viewBox="0 0 54 54" width="46" height="46" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="#263d32"/><path d="M9 16Q25 3 45 16L27 45Z" stroke="#fffef9" stroke-width="2" fill="#f4c779"/><path d="M11 19Q24 9 43 19" fill="none" stroke="#a23423" stroke-width="3"/><g fill="#a23423"><circle cx="24" cy="22" r="3"/><circle cx="33" cy="24" r="3"/><circle cx="27" cy="32" r="3"/></g></svg>
-<div><strong>Last Slice</strong><span class="small">By Olivia N. Wright</span></div></div>
+<div><strong>Last Slice</strong><span class="small"><button id="bio" aria-haspopup="dialog" aria-controls="maker">By Olivia N. Wright</button></span></div></div>
 <select id="menu" aria-label="Choose your next decision"></select>
 </header>
+<dialog id="maker" aria-labelledby="makerTitle">
+ <div class="line"><span class="kicker">Behind Last Slice</span><form method="dialog"><button autofocus>Close</button></form></div>
+ <h2 id="makerTitle">I’m Olivia Wright, <em>an industrial engineer.</em></h2>
+ <p>On a plant floor, I walked the same route as the person counting inventory. If a total looked wrong, we had to retrace our steps. Could the next person find the gap without taking that walk again?</p>
+ <p>That’s why every count here keeps its location. It’s also why you can follow a single case of cheese from a shelf to a decision about dinner.</p>
+ <p>I designed the seven workflows and the rules behind them, drawing on my work in inventory and capacity planning. I used AI to help build and test the tools. The shop and its numbers are fictional.</p>
+ <div class="nav"><a href="https://oliviawright.me/2025/09/02/tactical-capacity-planning-bridging-strategy-operations/" target="_blank" rel="noopener">My planning work</a><a href="https://oliviawright.me/contact/" target="_blank" rel="noopener">Contact me</a></div>
+</dialog>
 <div id="progress" aria-hidden="true"></div>
+<span id="position" hidden></span>
 <main id="finish" hidden>
 <div class="kicker">Last Slice / Your shift book</div>
 <h1 id="finalTitle" tabindex="-1">Look how far <em>you’ve come.</em></h1>
@@ -240,7 +261,7 @@ details[open] summary::after{content:"−"}
 <main id="stage">
 <section id="intro">
 <div id="kicker" class="kicker"></div>
-<h1 tabindex="-1" id="question"></h1>
+<h1 tabindex="-1" id="question" aria-describedby="position"></h1>
 <p id="context"></p>
 </section>
 <aside>
@@ -260,7 +281,8 @@ details[open] summary::after{content:"−"}
 <details id="experiment" hidden><summary id="experimentTitle"></summary><div id="vary"></div></details>
 </div>
 <details class="field" id="fieldNotes"><summary>Olivia’s field notes</summary><p id="note"></p><a id="evidence" target="_blank" rel="noopener"></a></details>
-<div class="line" id="trail"><button id="back" hidden>← Back</button><a id="direct" href="#case">Full project</a><a id="full" hidden>Full project</a><a href="#overview">All projects</a></div>
+<p id="trialInfo" hidden></p>
+<div class="line" id="trail"><button id="back" hidden>← Back</button><a id="direct" href="#case">Full project</a><a id="full" hidden>Full project</a><a id="trial" hidden></a><a href="#overview">All projects</a></div>
 </section>
 </main>
 <div class="footrow"></div>
@@ -272,6 +294,7 @@ details[open] summary::after{content:"−"}
 <script>
 const art = __SVG__;
 const $ = id=>root.getElementById(id);
+$("bio").onclick=()=>$("maker").showModal();
 const repo="https://github.com/wrig8202/inventory-count-tool/blob/main/";
 const cases=[
   {
@@ -280,7 +303,7 @@ const cases=[
     "link": "#case",
     "proof": "count/README.md",
     "see": "See how the count works",
-    "q": "Congratulations. <em>You own a pizza shop.</em>",
+    "q": "Congratu<wbr>lations. <em>You own a pizza shop.</em>",
     "text": "It’s Friday, your busiest night of the week. Your crew just finished counting ingredients.",
     "choices": [
       "Absolutely. Let’s make pizza!",
@@ -318,14 +341,15 @@ const cases=[
       ],
       [
         "Missing mozzarella",
-        "−8 kg"
+        "−8 kg",
+        "risk"
       ],
       [
         "Cheese left",
         "4 kg"
       ]
     ],
-    "note": "I walked with the person counting inventory between storage and production. When the total looked wrong, the team had to retrace the walk. I kept the location with every count so the next person would know where to look.",
+    "note": "I walked with the person counting inventory between storage and production. When the total looked wrong, the team had to retrace the walk. I kept the location with every count. Here, nine extra kilos of sauce can hide eight missing kilos of cheese.",
     "time": "Friday · 9:00 AM",
     "ask": "Ready to open?",
     "next": "Can you save dinner?"
@@ -364,10 +388,11 @@ const cases=[
       ],
       [
         "Short by",
-        "2 kg"
+        "2 kg",
+        "risk"
       ]
     ],
-    "note": "I wanted another planner to know when to act without calling me for a second count. I put the shortage time next to the last practical chance to pick up a case.",
+    "note": "Could another planner act on my count without calling me? A warning at 7 PM is three hours too late for a 4 PM pickup. I wanted both times in view.",
     "time": "Friday · Before lunch",
     "ask": "What’s your call?",
     "next": "Check the last four Fridays"
@@ -398,22 +423,26 @@ const cases=[
     "rows": [
       [
         "Nov 27",
-        "−2 kg"
+        "−2 kg",
+        "risk"
       ],
       [
         "Dec 4",
-        "−4 kg"
+        "−4 kg",
+        "risk"
       ],
       [
         "Dec 11",
-        "−6 kg"
+        "−6 kg",
+        "risk"
       ],
       [
         "Dec 18",
-        "−8 kg"
+        "−8 kg",
+        "risk"
       ]
     ],
-    "note": "I keep the original counts intact while testing a timing change. If two kilos still need an explanation, the next person should be able to see them.",
+    "note": "I kept the original counts so you can test a theory without erasing the evidence. A gap alone doesn’t prove waste. Two kilos are still open. What would you check next?",
     "time": "Friday · In the cooler",
     "ask": "Which lead do you follow?",
     "next": "Open the back door"
@@ -467,51 +496,13 @@ const cases=[
     "proof": "suppliers/README.md",
     "see": "Check the cost assumptions",
     "q": "You ordered four cases. <em>Only three arrived.</em>",
-    "text": "Clover Dairy is cheaper and arrives on time more often. But every shortage means a $12 trip to buy replacement cheese.",
+    "text": "Clover quotes less and arrives on time more often. If the cheese misses prep, you’ll need a local pickup.",
     "choices": [
       "Stay with Clover",
       "Switch to Bell Meadow"
     ],
-    "out": [
-      [
-        "Clover cost you $29 more.",
-        "Over twelve Saturdays, Clover needed five backup trips. Bell Meadow needed one. Even with the higher quote, Bell Meadow came out ahead."
-      ],
-      [
-        "You’d save $29.",
-        "Bell Meadow needed one backup trip to Clover’s five. That covered the higher price over twelve Saturdays."
-      ]
-    ],
     "slip": "Quotes / 12 Saturdays",
-    "rows": [
-      [
-        "Clover",
-        "$44 · 5 trips"
-      ],
-      [
-        "Bell Meadow",
-        "$48 · 1 trip"
-      ],
-      [
-        "Each pickup",
-        "$12"
-      ]
-    ],
-    "after": [
-      [
-        "Clover on time & full",
-        "7 of 12"
-      ],
-      [
-        "Bell on time & full",
-        "10 of 12"
-      ],
-      [
-        "Backup trips",
-        "5 vs. 1"
-      ]
-    ],
-    "note": "I priced the cost of recovering from a short delivery. Before committing to a supplier, I’d check the pickup expense and review the next four Saturdays.",
+    "note": "I’d ask the cook when the cheese reached the shelf. A gate scan alone can’t tell me if it made prep. I’d try the lower-cost dairy for four Saturdays and record shelf time, shortages and pickup costs.",
     "time": "Saturday · At the van",
     "ask": "Who gets your next order?",
     "next": "Check the next order"
@@ -530,8 +521,8 @@ const cases=[
     ],
     "out": [
       [
-        "Hold the extra dough.",
-        "Eight kilos moved from Tuesday to Friday. You still ordered 32 kilos for the week, but Thursday comes up four kilos short."
+        "Check the flour plan first.",
+        "The weekly cheese order stayed at 32 kilos. Eight moved from Tuesday to Friday, leaving you four kilos short on Thursday. Check flour before mixing dough."
       ],
       [
         "The delivery moved.",
@@ -553,7 +544,7 @@ const cases=[
         "32 kg → 32 kg"
       ]
     ],
-    "note": "I compare the same delivery dates across two versions of an order. Then I check the kitchen’s own plan. A late receipt can’t be the reason for a decision made before it happened.",
+    "note": "I line up the same Friday in both orders, then check what the kitchen plans to use. Cheese stayed at 6 kg. Flour jumped from 15 to 40 kg. I’d ask the prep lead what changed before calling it a sales increase.",
     "time": "January · Next week’s order",
     "ask": "What do you tell your team?",
     "next": "Open your second shop"
@@ -595,13 +586,13 @@ const cases=[
         "320 pizzas"
       ]
     ],
-    "note": "In tactical planning, I worked with engineers, schedulers and logistics teams to find out what each facility could actually make and ship. Here, the same question follows an order through prep, the oven and the boxing station.",
+    "note": "In tactical planning, I worked with engineers, schedulers and logistics teams to find out what each facility could make and ship. Here, I’d ask where the next order can go. An idle oven across town can’t help a customer waiting for pickup here.",
     "time": "Opening night · Two kitchens",
     "ask": "How do you split the work?",
     "next": "See how your shop turned out"
   }
 ];
-const rows = a=>a.map(([k,v])=>`<div class="line"><span>${k}</span><b>${v}</b></div>`).join("");
+const rows = a=>a.map(([k,v,state])=>`<div class="line${state==="risk"?" risk":""}"><span>${k}</span><b>${v}</b></div>`).join("");
 const num=i=>String(i+1).padStart(2,"0"), key="last-slice.owner.choices.v1";
 let picks=Array(7).fill(null), i=0, eta=0, fee=12, transfer=0, early=0;
 try{
@@ -615,11 +606,11 @@ try{
 function save(){try{sessionStorage.setItem(key,JSON.stringify({picks,eta,fee,transfer,early}))}catch{}}
 function route(n){location.hash="owner-"+(n===7?"end":n+1)}
 const showArt=j=>{$("art").innerHTML=art[j]};
-$("menu").innerHTML=cases.map((c,j)=>`<option value="${j}">${c.short}</option>`).join("")+'<option value="7">Your shift book</option>';
+$("menu").innerHTML=cases.map((c,j)=>`<option value="${j}">${c.short}</option>`).join("")+'<option value="7">Shift book</option>';
 $("menu").onchange=()=>route(+$("menu").value);
 $("back").onclick=()=>route(i-1);
 $("next").onclick=()=>route(i+1);
-$("restart").onclick=()=>{picks.fill(null);opened.clear();eta=0;fee=12;transfer=0;early=0;save();route(0)};
+$("restart").onclick=()=>{picks.fill(null);eta=0;fee=12;transfer=0;early=0;save();route(0)};
 const bridges=[
 "", "Why does your cheese keep disappearing?",
 "You have one more delivery due Saturday.",
@@ -628,6 +619,32 @@ const bridges=[
 "Then you get the keys to your second shop.",
 ""
 ];
+// The door and the purchasing tool share one receipt. A direct start at 05
+// gets the same labeled noon example as the independent supplier tool.
+const dollars=cents=>SupplierModel.money(cents).replace(/\.00$/,"");
+const dairy=()=>picks[3]===null ? SupplierModel.sample : window.storyDoor.receipt(1-picks[3],eta*30);
+function compareDairies(){
+ const receipt=dairy(), report=SupplierModel.compare({fee:fee*100},receipt);
+ const {vendors:[a,b],winner,settings,tie,delta}=report;
+ const charge=dollars(settings.fee), time=SupplierModel.clock(receipt.posted);
+ const deadline=SupplierModel.clock(settings.cutoff);
+ const sample=receipt===SupplierModel.sample;
+ const latest=a.rows.at(-1);
+ $("context").textContent=cases[4].text+" Each trip costs "+charge+".";
+ $("receiptTitle").textContent=(sample?"Sample ready":"Cheese ready")+" · "+time;
+ if(picks[4]===null){
+   $("rows").innerHTML=rows([["Clover",dollars(8*a.unit)+" · "+a.trips+" trips"],["Bell Meadow",dollars(8*b.unit)+" · 1 trip"],["Prep deadline",deadline]]);
+   return;
+ }
+ $("rows").innerHTML=rows([["Clover · 12 wks",dollars(a.total)],["Bell · 12 wks",dollars(b.total)],["Buy locally",latest.backup+" kg today"]]);
+ $("finding").textContent=winner===null?"It’s a tie.":(picks[4]===winner?"You’d save ":"You’d spend an extra ")+dollars(Math.abs(delta))+".";
+ const basis=(sample?"The sample was ready at noon":"Your cheese was ready at "+time)+(latest.used?", before":", after")+" the "+deadline+" prep deadline.";
+ $("because").textContent=basis+" "+(winner===null?"Both suppliers cost the same.":report.vendors[winner].name+" costs less over twelve Saturdays.");
+ $("price").textContent=SupplierModel.money(settings.fee);
+ $("switcher").setAttribute("aria-valuetext",charge+" per pickup");
+ const rule=tie===null||tie<0?"Bell Meadow stays cheaper even with free pickups.":winner===null?"They tie at "+dollars(tie)+" per trip.":"Try "+dollars(tie)+" per trip to find the break-even point.";
+ $("delta").textContent=(latest.used?"You can use 6 kg and buy 2 kg locally. ":"Prep couldn’t wait. You buy all 8 kg locally and get credit for the late cheese. ")+"Over 12 Saturdays, Clover costs "+SupplierModel.money(a.total)+" ("+a.trips+" pickups) and Bell Meadow costs "+SupplierModel.money(b.total)+" ("+b.trips+" pickup). "+rule;
+}
 function vary(){
  const v=$("vary");v.replaceChildren();
  const extra=["","","Test the transfer times","What if the van is late?","Change the cost of a pickup","Fix Thursday’s shortage",""][i];
@@ -635,11 +652,11 @@ function vary(){
  function choice(title,a,b,current,apply){
    v.innerHTML=`<label for="switcher">${title}</label><select id="switcher"><option value="0">${a}</option><option value="1">${b}</option></select><p id="delta" role="status"></p>`;
    $("switcher").value=current;
-   function change(){apply(+$("switcher").value);save()}
+   function change(){apply(+$("switcher").value);save();planLinks()}
    $("switcher").onchange=change;change();
  }
- if(i===2)choice("When should your team log each move?","After the count","When the cheese moves",transfer,n=>{
-   transfer=n;$("delta").textContent=n?"That timing change explains 18 of 20 missing kilos. You still need to account for 2 kilos. Check the prep tickets before changing the record.":"Your four counts show 20 missing kilos in total. Test what happens if you record transfers as they occur.";
+ if(i===2)choice("When should your team log each move?","After the count","At each move",transfer,n=>{
+   transfer=n;$("delta").textContent=n?"Posting delays could explain 18 of 20 missing kilos. Two kilos are still open. What would you check next?":"Your four counts show 20 missing kilos in total. Test what happens if you record transfers as they occur.";
  });
  if(i===3)choice("What if the dairy van is later?","11:45 AM arrival","12:15 PM arrival",eta,n=>{
    eta=n;
@@ -648,44 +665,39 @@ function vary(){
    $("because").textContent=n?"With a 12:15 arrival, you have 45 minutes to unload flour. Either way, the cheese reaches your kitchen at 12:30.":explanation;
    $("delta").textContent=n?"You’re still 18 minutes short. Call for backup cheese now.":"Waiting until 11:45 gets cheese to your crew first. Change the arrival to 12:15 and try that advice again.";
    $("context").textContent=n?"Your flour driver has waited 25 minutes. Unloading takes 45 minutes. The dairy van is now due at 12:15 and takes 15 minutes to unload.":cases[3].text;
-   const readyEarly=!n&&picks[3]===1;
-   $("rows").innerHTML=rows([["Dairy arrival",n?"12:15 PM":"11:45 AM"],["Cheese ready",readyEarly?"Noon":"12:30 PM"],[readyEarly?"Time to spare":"Uncovered",readyEarly?"12 min":"18 min"]]);
+   const receipt=dairy(),readyEarly=receipt.posted<=732;
+   $("rows").innerHTML=rows([["Dairy arrival",n?"12:15 PM":"11:45 AM"],["Cheese ready",readyEarly?"Noon":SupplierModel.clock(receipt.posted)],[readyEarly?"Time to spare":"Uncovered",readyEarly?"12 min":"18 min",readyEarly?null:"risk"]]);
  });
  if(i===4){
    v.innerHTML='<label for="switcher">Cost per backup trip · <span id="price"></span></label><input id="switcher" type="range" min="0" max="20" step="0.25"><p id="delta" role="status"></p>';
    $("switcher").value=fee;
    ($("switcher").oninput=()=>{
      fee=+$("switcher").value;save();
-     const c=563+5*fee,b=582+fee;
-     const amount=Math.abs(c-b).toFixed(2).replace(/\.00$/,"");
-     const winner=c<b?0:1;
-     $("finding").textContent=c===b?"It’s a tie.":(picks[4]===winner?"You’d save $":"You’d spend an extra $")+amount+".";
-     $("because").textContent="Over twelve Saturdays, Clover needed five backup trips and Bell Meadow needed one. "+(c===b?"At $4.75 per trip, both plans cost the same.":(winner?"Bell Meadow":"Clover")+" costs less at $"+fee.toFixed(2)+" per trip.");
-     $("price").textContent="$"+fee.toFixed(2);
-     $("delta").textContent=`12 Saturdays with replacement cheese included. Clover costs $${c.toFixed(2)} and Bell Meadow costs $${b.toFixed(2)}. `+(c===b?"They tie at $4.75 per trip.":(c<b?"Clover":"Bell Meadow")+" costs $"+Math.abs(c-b).toFixed(2)+" less. Try $4.75.");
+     compareDairies();planLinks();
    })()
  }
- if(i===5)choice("Your Thursday shortage","Keep Friday’s full delivery","Move two cases back to Tuesday",early,n=>{
+ if(i===5)choice("Move two cases to cover Thursday?","Keep Friday","Move 2 to Tuesday",early,n=>{
   early=n;
    $("finding").textContent=n?"You covered Thursday.":cases[5].out[picks[5]][0];
-   $("because").textContent=n?"You moved delivery dates and kept the weekly total at 32 kilos. No extra dough needed.":cases[5].out[picks[5]][1];
+   $("because").textContent=n?"Moving two cases covers Thursday. Your weekly cheese order is still 32 kg. Check Friday’s flour plan before changing dough prep.":cases[5].out[picks[5]][1];
    $("rows").innerHTML=rows(n?[["Tuesday","−4 kg"],["Friday","+4 kg"],["Week total","32 kg"]]:cases[5].rows);
-   $("delta").textContent=n?"Two 2-kilo cases cover Thursday. Friday still gets 12 kilos, and you buy the same 32 kilos for the week.":"You wait until Friday and fall 4 kilos short on Thursday. Can you fix it without buying more?";
+   $("delta").textContent=n?"You moved 4 kg back to Tuesday. Friday still gets 12 kg. Planned cheese use stayed at 6 kg, but flour rose from 15 to 40 kg. Ask your prep lead why.":"You wait until Friday and fall 4 kilos short on Thursday. Can you fix it without buying more?";
  });
 }
 function reveal(n,clicked){
  picks[i]=n;save();const c=cases[i];
  $("options").querySelectorAll("button").forEach((el,k)=>el.setAttribute("aria-pressed",k===n));
  $("direct").hidden=true;$("explain").hidden=false;
- const [title,detail]=c.out[n];$("finding").textContent=title;$("because").textContent=detail;
- $("rows").innerHTML=rows(c.after||c.rows);
- if(i===4)$("receiptTitle").textContent="Twelve Saturdays";
- if(i===1)$("rows").innerHTML=rows([["Opening stock","4 kg"],["4 PM pickup",n?"2 kg":"None"],["Friday demand","6 kg"],["At close",n?"Covered":"2 kg short"]]);
+ if(i!==4){
+  const [title,detail]=c.out[n];$("finding").textContent=title;$("because").textContent=detail;
+  $("rows").innerHTML=rows(c.after||c.rows);
+ }
+ if(i===1)$("rows").innerHTML=rows([["Opening stock","4 kg"],["4 PM pickup",n?"2 kg":"None"],["Friday demand","6 kg"],["At close",n?"Covered":"2 kg short",n?null:"risk"]]);
  if(i===6)$("rows").innerHTML=rows([["Old Town",n?"160 / 160":"150 / 160"],["Riverside",n?"140 / 160":"150 / 160"],["Rerouting cost",n?"$50":"$60"]]);
  $("bridge").textContent=i===2?(picks[1]===1?"Dinner gets busier. You pick up a second case and finish Friday with just 0.8 kg left.":"Dinner gets busier. You pick up two cases and finish Friday with just 0.8 kg left."):bridges[i];
  $("bridge").hidden=!bridges[i];
  $("full").hidden=false;
- vary();
+ vary();planLinks();
  if(clicked){
     const bottom=$("next").getBoundingClientRect().bottom;
     if(bottom>innerHeight-10)window.scrollBy({top:bottom-innerHeight+22,behavior:"instant"});
@@ -700,15 +712,17 @@ function ledger(){
  if(!done)$("resume").href="#owner-"+(picks.indexOf(null)+1);
  $("finalIntro").textContent=done?"You made all seven calls. Pick any decision below to try a different answer.":"You’ve made "+count+" of seven calls. Finish the open decisions to see how your shop turns out.";
  $("record").innerHTML=cases.map((c,j)=>{
-  const chosen=picks[j], line=chosen===null?"Make this decision":c.choices[chosen]+(j===3&&eta?" · at 12:15, unload flour and call for backup":j===4?" · $"+fee.toFixed(2)+" per backup trip":j===2&&transfer?" · checked transfer times":j===5&&early?" · moved two cases":"");
+  const chosen=picks[j], line=chosen===null?"Make this decision":c.choices[chosen]+(j===3&&eta?" · at 12:15, unload flour and call for backup":j===4?" · $"+fee.toFixed(2)+" per backup trip · "+(picks[3]===null?"sample ready at ":"ready at ")+SupplierModel.clock(dairy().posted):j===2&&transfer?" · checked transfer times":j===5&&early?" · moved two cases":"");
   return `<a href="#owner-${j+1}"><span>${num(j)}</span><div><b>${c.title}</b><small>${line}</small></div><span aria-hidden="true">→</span></a>`;
  }).join("");
  $("promise").textContent=picks[6]===0?"You spent $60 moving deliveries. You can take ten more pickups at each shop.":picks[6]===1?"You spent $50 moving deliveries. All twenty spare slots are at Riverside. Check where customers want to pick up before saying yes.":"The next customer wants an Old Town pickup. Revisit your final decision before you promise a time.";
 }
 function updateProgress(){
+ $("position").textContent=i<cases.length?`Decision ${i+1} of ${cases.length}. ${cases[i].title}.`:"";
  $("progress").innerHTML=cases.map((_,j)=>`<i class="${i===j?'on':picks[j]!==null?'was':''}"></i>`).join("");
 }
 function render(){
+ if($("maker").open)$("maker").close();
  const addr=location.hash.match(/^#owner-([1-7]|end)$/);
  const visible=!!addr||(!location.hash&&!document.body.dataset.entry);
  host.hidden=!visible;document.body.classList.toggle('ownerMode',visible);
@@ -725,46 +739,113 @@ function render(){
  $("stage").dataset.stop=i;
  $("fieldNotes").open=false;$("experiment").open=false;
  $("hint").textContent=c.ask;$("hint").hidden=!c.ask;
- $("question").innerHTML=c.q;$("context").textContent=c.text;
+ $("question").innerHTML=c.q;
+ $("question").setAttribute("aria-label",$("question").textContent);
+ $("context").textContent=c.text;
 
  $("note").textContent=c.note;$("evidence").textContent=c.see+"";$("evidence").href=repo+c.proof;
- $("receiptTitle").textContent=c.slip;$("rows").innerHTML=rows(c.rows);
+ $("trial").hidden=$("trialInfo").hidden=true;
+ if(i!==4){$("receiptTitle").textContent=c.slip;$("rows").innerHTML=rows(c.rows)}
+ else if(picks[i]===null)compareDairies();
  showArt(i);
  $("options").innerHTML=c.choices.map(x=>`<button class="pick" aria-pressed="false">${x}</button>`).join("");
  $("options").querySelectorAll("button").forEach((b,n)=>b.onclick=()=>reveal(n,true));
  $("direct").hidden=false;$("direct").href=c.link;$("explain").hidden=true;$("back").hidden=!i;$("full").hidden=true;$("full").href=c.link;
- $("full").textContent=["Walk the shelves","Run the forecast","Check the records","Run the receiving door","Compare the dairies","Review the orders","Plan both kitchens"][i]+" →";
+ if(i===4 && picks[4]===null && (picks[3]!==null||window.storySupplier.trial())){
+   $("direct").hidden=true;$("full").hidden=false;planLinks();
+ }
  $("next").textContent=c.next+" →";
  if(picks[i]!==null)reveal(picks[i],false);
  }
  window.scrollTo(0,0);
  (i===7?$("finalTitle"):$("question")).focus({preventScroll:true});
 }
-// Only preselect the first time the owner opens a detailed example. Later visits keep the tool's own trials.
-const opened=new Set();
+// Each tool reports its own current values. Using the story is an explicit choice
+// when a separate trial, file or shift is already open in that tool.
+const actions=["Walk the shelves","Run the forecast","Check the records","Run the receiving door","Compare the dairies","Review the orders","Plan both kitchens"];
+function planLinks(){
+ const n=picks[i], full=$("full"), trial=$("trial"), info=$("trialInfo");
+ if(i>=7||(n===null&&i!==4))return;
+ trial.hidden=info.hidden=true;
+ trial.href=cases[i].link;
+ const offer=(mine,other,detail="")=>{
+   info.hidden=trial.hidden=false;
+   info.textContent=(detail?detail+" ":"")+"Use your story to replace the trial, or resume it as it is.";
+   full.textContent=mine+" →";
+   trial.textContent="Resume "+other+" →";
+ };
+ full.textContent=actions[i]+" →";
+ if(i===1){
+   const t=window.storyForecast.trial();
+   full.textContent=n?"Forecast with my 2 kg pickup →":"Forecast without a pickup →";
+   if(t && (t.custom||t.kg!==2*n))
+     offer(n?"Use my 2 kg pickup":"Wait for the truck",t.custom?"my edited forecast":t.kg?"my "+t.kg+" kg trial":"without pickup");
+ }else if(i===2){
+   const t=window.storyCountTrial();
+   if(t && (t.imported||t.lead!==(transfer?1:n)||t.transfer!==!!transfer))
+     offer(transfer?"Trace the prep tickets":n?"Trace the cheese":"Check the sauce",t.imported?"my count review":"my earlier review");
+ }else if(i===3){
+   const t=window.storyDoor.trial();
+   if(t && (t.first!==1-n||t.delay!==eta*30))
+     offer((n?"Dairy":"Flour")+" first · "+SupplierModel.clock(dairy().gate), t.label, "Save any shift log you need first.");
+ }else if(i===4){
+   const t=window.storySupplier.trial(), r=dairy();
+   const match=t && t.shift.auditId===r.auditId && t.shift.gate===r.gate && t.shift.posted===r.posted;
+   if(t && (!match||(n!==null && t.pick!==n)||t.fee!==fee*100||t.pending||["weeks","cutoff","spot"].some(k=>t[k]!==SupplierModel.defaults[k]))){
+     const label=(k,shift)=>dollars(k)+" pickup · "+SupplierModel.clock(shift.posted);
+     const own=label(fee*100,r);
+     const changes=[];
+     if(t.pick!==n && t.pick!==null)changes.push(SupplierModel.offers[t.pick].name);
+     if(t.weeks!==12)changes.push(t.weeks+" weeks");
+     if(t.spot!==SupplierModel.defaults.spot)changes.push(dollars(t.spot)+"/kg locally");
+     if(t.cutoff!==SupplierModel.defaults.cutoff)changes.push(SupplierModel.clock(t.cutoff)+" deadline");
+     if(t.shift.gate!==r.gate)changes.push(SupplierModel.clock(t.shift.gate)+" arrival");
+     if(t.pending||!["Sample","Owner"].includes(t.source))changes.push("a separate shift log");
+     offer("Use my "+own, dollars(t.fee)+" trial · "+SupplierModel.clock(t.shift.posted),
+       changes.length?"Your trial uses "+changes.join(", ")+".":"");
+   }
+ }else if(i===5){
+   const t=window.storyOrderTrial();
+   if(t && (t.item!==0||t.week!==1||t.guess!==n||t.moved!==early*4||t.opening!==WeeklyModel.items[0].opening))
+     offer(early?"Move 4 kg to Tuesday":"Keep Friday’s delivery","my "+t.label+" trial");
+ }else if(i===6){
+   const t=window.storyCapacityTrial();
+   if(t && (t.t!==0||t.band!==100||t.move!==(n?50:60)||t.prep||t.oven))
+     offer("Move "+(n?50:60)+" deliveries", "my "+Math.abs(t.move)+"-delivery trial", t.month+" · "+t.band+"% demand.");
+ }
+}
+const plainClick=e=>!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
 let going=null;
 $("full").addEventListener("click",e=>{
- if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)going=i;
+ if(!plainClick(e))return;
+ if(i===1){
+   e.preventDefault();
+   window.storyForecast.open(picks[1]*2);
+ }else going=i;
 });
+$("trial").addEventListener("click",e=>{
+ if(i===1&&plainClick(e)){
+   e.preventDefault();
+   window.storyForecast.open(null);
+ }
+});
+window.addEventListener("forecast-trial",()=>{if(!host.hidden&&i===1)planLinks()});
 function carry(){
  const j=cases.findIndex(c=>c.link===location.hash), intent=going;
  going=null;
- if(j<0||opened.has(j))return;
- opened.add(j);
- if(j!==intent||picks[j]===null||j<2)return;
+ if(j!==intent||j<2||(picks[j]===null&&j!==4))return;
  const n=picks[j],click=s=>document.querySelector(s)?.click();
  if(j===2){
-  click(n?'[data-ac="cheese"]':'[data-ac="sauce"]');
-  if(transfer){click('[data-ac="tickets"]');click('[data-ac="what-if"]')}
+   if(window.storyCountTrial()?.imported)click('[data-ac="reset"]');
+   click(n||transfer?'[data-ac="cheese"]':'[data-ac="sauce"]');
+   if(transfer){click('[data-ac="tickets"]');click('[data-ac="what-if"]')}
  }else if(j===3){
-  click(n?'[data-b="dairy"]':'[data-b="flour"]');
-  if(eta)click('[data-b="delay"][data-n="30"]');
+   window.storyDoor.use(1-n,eta*30);
  }else if(j===4){
-  click('[data-sp="pick"][data-i="'+n+'"]');
-  const f=document.getElementById("spFee");f.value=fee*100;f.dispatchEvent(new Event("input",{bubbles:true}));
+   window.storySupplier.use(n,fee*100,dairy());
  }else if(j===5){
-  click('[data-wk="guess"][data-n="'+n+'"]');
-  if(early){click('[data-wk="simulate"]');click('[data-wk="minimum"]')}
+   click('[data-wk="guess"][data-n="'+n+'"]');
+   if(early){click('[data-wk="simulate"]');click('[data-wk="minimum"]')}
  }else if(j===6)click('[data-nw="start"][data-n="'+(n+1)+'"]');
 }
 window.addEventListener("hashchange",()=>{render();carry()});render();carry();

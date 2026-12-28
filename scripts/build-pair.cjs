@@ -2,6 +2,14 @@
 // change to one order, not a new count or a reason to discard a shift plan.
 function connectForecast(initial) {
   const tell = (data) => parent.postMessage(data, "*");
+  // Send only the pickup and whether a separate trial is open, never imported rows.
+  const reportTrial = () => {
+    const base = defaults();
+    const kg = plan.changes[0].extra;
+    base.changes[0].extra = kg;
+    tell({ type: "forecast-trial", kg, custom: !!dockRecord ||
+      JSON.stringify(plan) !== JSON.stringify(base) || JSON.stringify(check) !== JSON.stringify(Coverage.defaults()) });
+  };
   document.addEventListener(
     "click",
     (event) => {
@@ -44,9 +52,15 @@ function connectForecast(initial) {
       document.querySelector("#start [data-csv]").click();
     } else {
       resetData(readCount(initial.raw), initial.delivery);
+      if (initial.pickup === 2) {
+        plan.changes[0].extra = initial.pickup;
+        navigate("brief");
+      }
       if (["case", "simulate"].includes(initial.route)) navigate(initial.route);
     }
     tell("forecast-ready");
+    reportTrial();
+    reportScenario = reportTrial;
   });
 }
 function bridge(template, connect) {
@@ -96,6 +110,10 @@ function bridge(template, connect) {
     if (e.data === "close-forecast") dismiss();
     if (e.data === "other-count") active = undefined;
     if (e.data === "forecast-ready") ready = true;
+    if (e.data?.type === "forecast-trial") {
+      trial = { kg: e.data.kg, custom: e.data.custom || active !== example };
+      window.dispatchEvent(new Event("forecast-trial"));
+    }
     if (e.data === "overview") {
       location.hash = "overview";
       return;
@@ -116,7 +134,16 @@ function bridge(template, connect) {
     pending = { raw, delivery };
     location.hash = "forecast";
   };
+  let trial, example;
+  window.storyForecast = {
+    trial: () => trial,
+    open(pickup) {
+      pending = pickup === null ? { resume: true } : { pickup };
+      location.hash = "forecast";
+    },
+  };
   window.routeForecast = (event, sample) => {
+    example = sample;
     if (!window.isForecastRoute(location.hash)) {
       pending = undefined;
       if (panel.open) {
@@ -140,16 +167,23 @@ function bridge(template, connect) {
     const data = pending;
     pending = undefined;
     // Browser forward can resume the exact frame if the session is still in memory.
-    if (data?.resume || (!data && ready && session && history.state?.forecastSession === session)) {
+    const pickup = data?.pickup ?? (!event ? history.state?.storyPickup : undefined);
+    if (pickup === 0 || pickup === 2) {
+      present(sample, undefined, "brief", pickup);
+    } else if (data?.resume || (!data && ready && session && history.state?.forecastSession === session)) {
       open();
     } else {
       if (data) present(data.raw, data.delivery);
       else present(sample, undefined, routes[location.hash]);
     }
-    history.replaceState({ ...history.state, forecastSession: session, forecastOrigin: origin }, "");
+    // A reload can reconstruct either of the two story examples. Keep all
+    // custom forecasts, files and other trial inputs out of browser history.
+    const resumed = data?.resume && !trial?.custom && [0, 2].includes(trial?.kg);
+    const storyPickup = resumed ? trial.kg : pickup;
+    history.replaceState({ ...history.state, forecastSession: session, forecastOrigin: origin, storyPickup }, "");
     return true;
   };
-  function present(raw, delivery, route) {
+  function present(raw, delivery, route, pickup) {
     // Opening a picker is reversible. Replace the current session only
     // after the user accepts a different count in the forecast itself.
     if (raw === null && ready) {
@@ -157,9 +191,10 @@ function bridge(template, connect) {
       frame.contentWindow.postMessage({ type: "import-count" }, "*");
       return;
     }
-    if (raw !== active || !ready) {
+    if (pickup !== undefined || raw !== active || !ready) {
       session++;
-      const initial = JSON.stringify({ raw, delivery, route }).replaceAll("<", "\\u003c");
+      trial = null;
+      const initial = JSON.stringify({ raw, delivery, route, pickup }).replaceAll("<", "\\u003c");
       const markup = template.replace("/* PAIR_IMPORT */", () => "(" + connect + ")(" + initial + ");");
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       objectUrl = URL.createObjectURL(new Blob([markup], { type: "text/html;charset=utf-8" }));

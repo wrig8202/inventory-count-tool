@@ -105,8 +105,16 @@
           .join("")}</div>
       <div class="receipt-rule ac-bottom"><div>Net difference<b>${sign(s.net)} kg</b></div><div>Total gap<b>${num(s.gross)} kg</b></div></div></div>`;
   }
+  let leadChoice = null;
+  window.storyCountTrial = () => {
+    if (!initialized) return null;
+    if (!guided() || staged) return { imported: true };
+    if ($("Story").hidden) return null;
+    return { lead: leadChoice, transfer: !$("Tickets").hidden && find("what-if").getAttribute("aria-pressed") === "true" };
+  };
   function lead(cheese) {
     if (!guided()) return;
+    leadChoice = Number(cheese);
     $("Story").hidden = false;
     $("Tickets").hidden = true;
     const checks = dataset.days
@@ -141,7 +149,7 @@
     const remaining = sim ? trace.reduce((sum, r) => sum + Math.abs(r.residual), 0) : original;
     $("What").textContent = sim
       ? "Posting delays could explain " + (original - remaining) + " of " + original + " kg"
-      : "Total shortage across four Fridays";
+      : "Total count gaps across four Fridays";
     $("Remaining").textContent = remaining + " kg open";
     $("Bar").style.width = (100 * remaining) / original + "%";
     $("TicketTable").innerHTML =
@@ -155,7 +163,7 @@
       <td data-l="Gap kg"><b class="${(sim ? r.residual : r.delta) ? "ac-red" : ""}">${sign(sim ? r.residual : r.delta)}</b></td></tr>`,
         )
         .join("")}</tbody></table>
-      <p class="fine">Moved and posted show the original ticket times. ${sim ? "Revised kg subtracts each transfer before the count. The original ledger is unchanged." : "On file is the recorded 8 AM balance."}</p>`;
+      <p class="fine">Moved and posted show the original ticket times. ${sim ? "Revised kg subtracts each transfer before the count. The original ledger is unchanged." : "On file is the recorded 8 AM balance. The gaps are separate observations. They don’t establish how much cheese was wasted."}</p>`;
     $("Result").innerHTML = sim
       ? `<b>${trace.filter((r) => !r.residual).length} of 4 Fridays reconcile.</b> On Dec 18, taking ${t.kg} kg from ${t.book} kg leaves ${t.expected} kg on file. The counter saw ${t.actual} kg. Timing alone can’t explain the other ${Math.abs(t.residual)} kg.`
       : `<b>All four postings came after 8 AM.</b> Select “Post at transfer” to test how much of each gap the timing could explain.`;

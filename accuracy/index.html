@@ -1533,8 +1533,8 @@ html:has(#ownerStrip:not([hidden])) { scroll-padding-top:calc(var(--owner-strip-
       </div>
       <div id="acNext" hidden>
         <div class="eyebrow">03 / Hand it to the next shift</div>
-        <h2>Leave the last <em>2 kg</em> open.</h2>
-        <p>Recount the cooler and check the prep station for another transfer. For the next three Fridays, record each move as it happens. At 8 AM, compare the shelf with the record and log any remaining gap.</p>
+        <h2>What would you <em>check next?</em></h2>
+        <p>Leave the last 2 kg open. Recount the cooler and check the prep station for another transfer. For the next three Fridays, record each move as it happens. At 8 AM, compare the shelf with the record and log any remaining gap.</p>
         <div class="actions">
           <button class="button" data-ac="note">Save shift note</button>
           <button class="button light" data-ac="ledger">Check all 22 openings</button>
@@ -1615,7 +1615,7 @@ html:has(#ownerStrip:not([hidden])) { scroll-padding-top:calc(var(--owner-strip-
   </section>
 </section>
 </main>
-<footer class="footer"><a href="../index.html#overview">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.8.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
+<footer class="footer"><a href="../index.html#overview">Last Slice Pizzeria</a><span>Olivia N. Wright · AI-assisted development · v2.9.0</span><a href="https://oliviawright.me" target="_blank" rel="noopener">Portfolio</a></footer>
 </div>
 <script>/* Case 03 reads the pre-delivery snapshot from Case 01. No external dependencies. */
 const AccuracyImport = (() => {
@@ -2224,8 +2224,16 @@ if (typeof module !== "undefined" && module.exports) module.exports = AccuracyMo
           .join("")}</div>
       <div class="receipt-rule ac-bottom"><div>Net difference<b>${sign(s.net)} kg</b></div><div>Total gap<b>${num(s.gross)} kg</b></div></div></div>`;
   }
+  let leadChoice = null;
+  window.storyCountTrial = () => {
+    if (!initialized) return null;
+    if (!guided() || staged) return { imported: true };
+    if ($("Story").hidden) return null;
+    return { lead: leadChoice, transfer: !$("Tickets").hidden && find("what-if").getAttribute("aria-pressed") === "true" };
+  };
   function lead(cheese) {
     if (!guided()) return;
+    leadChoice = Number(cheese);
     $("Story").hidden = false;
     $("Tickets").hidden = true;
     const checks = dataset.days
@@ -2260,7 +2268,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = AccuracyMo
     const remaining = sim ? trace.reduce((sum, r) => sum + Math.abs(r.residual), 0) : original;
     $("What").textContent = sim
       ? "Posting delays could explain " + (original - remaining) + " of " + original + " kg"
-      : "Total shortage across four Fridays";
+      : "Total count gaps across four Fridays";
     $("Remaining").textContent = remaining + " kg open";
     $("Bar").style.width = (100 * remaining) / original + "%";
     $("TicketTable").innerHTML =
@@ -2274,7 +2282,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = AccuracyMo
       <td data-l="Gap kg"><b class="${(sim ? r.residual : r.delta) ? "ac-red" : ""}">${sign(sim ? r.residual : r.delta)}</b></td></tr>`,
         )
         .join("")}</tbody></table>
-      <p class="fine">Moved and posted show the original ticket times. ${sim ? "Revised kg subtracts each transfer before the count. The original ledger is unchanged." : "On file is the recorded 8 AM balance."}</p>`;
+      <p class="fine">Moved and posted show the original ticket times. ${sim ? "Revised kg subtracts each transfer before the count. The original ledger is unchanged." : "On file is the recorded 8 AM balance. The gaps are separate observations. They don’t establish how much cheese was wasted."}</p>`;
     $("Result").innerHTML = sim
       ? `<b>${trace.filter((r) => !r.residual).length} of 4 Fridays reconcile.</b> On Dec 18, taking ${t.kg} kg from ${t.book} kg leaves ${t.expected} kg on file. The counter saw ${t.actual} kg. Timing alone can’t explain the other ${Math.abs(t.residual)} kg.`
       : `<b>All four postings came after 8 AM.</b> Select “Post at transfer” to test how much of each gap the timing could explain.`;

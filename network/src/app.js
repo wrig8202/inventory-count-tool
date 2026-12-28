@@ -437,6 +437,11 @@
     get(id).addEventListener("change", (e) =>
       edit({ ...selected().current.p, [id.toLowerCase()]: e.target.checked }),
     );
+  window.storyCapacityTrial = () => {
+    if (!ready) return null;
+    const { move, oven, prep } = selected().current.p;
+    return { move, oven, prep, t, band, month: selected().c.label };
+  };
   window.activateNetwork = () => {
     if (ready) return;
     get("Event").tabIndex = -1;

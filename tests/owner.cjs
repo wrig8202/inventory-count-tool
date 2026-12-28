@@ -46,6 +46,12 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
         );
       };
       await checkButton(".pick");
+      await click("#bio");
+      await el("#maker[open]").waitFor();
+      assert.match(await el("#maker").innerText(), /industrial engineer/);
+      assert.equal(await el("#maker a").last().getAttribute("href"), "https://oliviawright.me/contact/");
+      await p.keyboard.press("Escape");
+      await el("#maker").waitFor({ state: "hidden" });
       // A casual visitor can finish the entire story with just two taps per stop.
       for (let j = 0; j < 7; j++) {
         await el("#menu option[value='" + j + "']:checked").waitFor({ state: "attached" });
@@ -72,6 +78,8 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
         const n = j + 1;
         await el("#menu option[value='" + j + "']:checked").waitFor({ state: "attached" });
         assert.equal(await el("#menu").inputValue(), String(j));
+        assert.equal(await el("#progress .on").count(), 1);
+        assert.match(await el("#position").textContent(), new RegExp("Decision " + n + " of 7"));
         await fit();
         await el(".pick").last().click();
         await el("#finding").waitFor();
@@ -92,17 +100,27 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
         }
         if (j === 4) {
           await el("#switcher").fill("4.75");
-          assert.match(await el("#delta").innerText(), /tie/);
-          assert.match(await el("#finding").innerText(), /tie/);
+          // A delayed arrival makes both queues miss prep. There is no positive break-even fee.
+          assert.match(await el("#delta").innerText(), /even with free pickups/);
+          assert.match(await el("#finding").innerText(), /save \$21/);
           await el("#switcher").fill("4");
-          assert.match(await el("#finding").innerText(), /extra \$3/);
+          assert.match(await el("#finding").innerText(), /save \$18/);
+          assert.match(await el("#because").innerText(), /12:30 PM.*12:15 PM/);
+          assert.match(await el("#context").innerText(), /\$4\./);
           await el("#switcher").fill("4.75");
+        }
+        if (j === 5) {
+          assert.match(await el("#because").innerText(), /flour plan/);
+          assert.match(await el("#delta").innerText(), /15 to 40 kg/);
         }
         await fit();
         await click("#full");
         if (j === 1) {
           await el("#forecastPanel[open]").waitFor();
           assert.ok(p.url().endsWith("#forecast"));
+          const frame = p.frameLocator("#forecastFrame");
+          await frame.locator("#content").getByText(/2 kg of mozzarella/i).first().waitFor();
+          assert.doesNotMatch(await frame.locator("#content").innerText(), /Mozzarella runs out at 7/);
           await p.reload();
           await el("#forecastPanel[open]").waitFor();
           await click('#forecastPanel [href="#owner-2"]');
@@ -111,7 +129,17 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
           await fit();
           assert.equal(await el("#ownerHere").getAttribute("href"), "#owner-" + n);
           if (j === 3) await el('[data-b="delay"][data-n="30"][aria-pressed=true]').waitFor();
-          if (j === 4) assert.equal(await el("#spFee").inputValue(), "475");
+          if (j === 4) {
+            assert.equal(await el("#spFee").inputValue(), "475");
+            await p.reload();
+            await el("#ownerHere").waitFor();
+            assert.match(await el("#spSource").innerText(), /12:30 PM/);
+            assert.match(await el("#spAdvice").innerText(), /Bell Meadow costs \$21.00 less/);
+          }
+          if (j === 5) {
+            assert.equal(await el("#wkMove").inputValue(), "4");
+            assert.match(await el("#wkImpact").innerText(), /15 kg to 40 kg/);
+          }
           if (j === 6) assert.equal(await el("#nwMove").inputValue(), "50");
           await click("#ownerHere");
         }
@@ -132,8 +160,53 @@ const entry = process.env.OWNER_FILE ? url(process.env.OWNER_FILE) : url();
       await el("#menu").selectOption("3");
       await el(".pick").first().click();
       await click("#next");
+      await el(".pick").last().click();
+      assert.match(await el("#finding").innerText(), /save \$50/);
       await click("#back");
       await el("#explain").waitFor();
+      await el(".pick").last().click();
+      await click("#next");
+      await el("#menu option[value='4']:checked").waitFor({state:"attached"});
+      assert.match(await el("#finding").innerText(), /save \$29/);
+      await click("#experimentTitle");
+      await el("#switcher").fill("4.75");
+      assert.match(await el("#finding").innerText(), /tie/);
+      await el("#switcher").fill("4");
+      assert.match(await el("#finding").innerText(), /extra \$3/);
+      await click("#full");
+      await el("#ownerHere").waitFor();
+      assert.match(await el("#spSource").innerText(), /12:00 PM/);
+      assert.match(await el("#spAdvice").innerText(), /Clover Dairy costs \$3.00 less/);
+      await click("#ownerHere");
+      await click("#experimentTitle");
+      await el("#switcher").fill("15");
+      assert.match(await el("#trial").innerText(), /\$4 trial/);
+      await click("#trial");
+      await el("#ownerHere").waitFor();
+      assert.equal(await el("#spFee").inputValue(), "400");
+      await click("#ownerHere");
+      await click("#full");
+      await el("#ownerHere").waitFor();
+      await p.reload();
+      await el("#ownerHere").waitFor();
+      assert.equal(await el("#spFee").inputValue(), "1500");
+      assert.match(await el("#spAdvice").innerText(), /Bell Meadow costs \$41.00 less/);
+      await click("#ownerHere");
+      await el("#menu").selectOption("6");
+      await el(".pick").first().click();
+      await click("#full");
+      await el("#ownerHere").waitFor();
+      assert.equal(await el("#nwMove").inputValue(), "60");
+      await click("#ownerHere");
+      await el(".pick").last().click();
+      await click("#trial");
+      await el("#ownerHere").waitFor();
+      assert.equal(await el("#nwMove").inputValue(), "60");
+      await click("#ownerHere");
+      await click("#full");
+      await el("#ownerHere").waitFor();
+      assert.equal(await el("#nwMove").inputValue(), "50");
+      await click("#ownerHere");
       await click('#trail [href="#overview"]');
       await el("#story").waitFor();
       await click('#story [href="#owner-1"]');

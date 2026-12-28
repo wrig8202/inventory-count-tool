@@ -27,11 +27,11 @@ Clover’s extra case on October 24 improves the running balance by 2 kg. It can
 
 ## What changes with the receiving decision
 
-The gate scan fixes supplier punctuality. Stock becomes usable at receipt confirmation. The comparison assumes fifteen minutes from gate to posting for the simulated rows. Clover’s final row comes from the Saturday shift in Case 04. The default uses the dairy-first sample, with the van at the gate at 11:45 AM and the receipt posted at noon.
+The gate scan fixes supplier punctuality. Stock becomes usable at receipt confirmation. The comparison assumes fifteen minutes from gate to posting for the simulated rows. Clover’s final row comes from the Saturday shift in Case 04. The [owner story](../index.html#owner-4) carries your unloading order and van delay into the price comparison. A direct start at 05 uses a labeled dairy-first sample, with the van at the gate at 11:45 AM and the receipt posted at noon.
 
 In the connected version, confirm the three dairy cases in Case 04 and select **Review Clover Dairy in Case 05**. For the standalone case, export the shift log and choose **Import shift log** in Case 05. The [sample shift log](examples/case-04-shift.csv) unloads flour first. The same 6 kg becomes available at 12:30 PM, after the default prep deadline. This changes how much the cook must buy locally without changing the supplier’s OTIF score.
 
-Only a matching, confirmed DEMO-01 receipt can replace the last Clover order. A shift never adds a thirteenth week. The calendar date is assigned for the fictional comparison. The shift log’s cumulative shortage minutes span all ingredients through the dairy receipt. They are independent of the cost replay.
+For a CSV import, only a matching, confirmed DEMO-01 receipt can replace the last Clover order. A shift never adds a thirteenth week. The calendar date is assigned for the fictional comparison. The shift log’s cumulative shortage minutes span all ingredients through the dairy receipt. They are independent of the cost replay.
 
 ## What a pickup costs
 
@@ -45,7 +45,9 @@ Each Saturday gets a fresh 8 kg requirement. Assume the dairy credits unused kil
 | Pickup fees | 5 × $12 = $60 | 1 × $12 = $12 |
 | Modeled total | **$623** | **$594** |
 
-Before pickup fees, Clover costs $19 less. Its four additional trips erase that advantage at $4.75 each. At the default fee, Bell Meadow costs $29 less. The recommendation is a four-Saturday trial. Check the next four receipts and the actual pickup expense before committing to a longer agreement.
+In this noon sample, before pickup fees, Clover costs $19 less. Its four additional trips erase that advantage at $4.75 each. At the default fee, Bell Meadow costs $29 less. The recommendation is a four-Saturday trial. Check the next four receipts and the actual pickup expense before committing to a longer agreement.
+
+If you unload flour first or the dairy van arrives at 12:15 PM, cheese reaches the kitchen at 12:30 PM. Missing prep means replacing all 8 kg locally. The extra six kilos at $9 instead of $5.50 add $21. At $12 per trip Bell Meadow saves $50. At $4 per trip, the timing changes the choice. Clover saves $3 with a noon receipt, while Bell Meadow saves $18 with a 12:30 receipt.
 
 ## Reproduce the decision
 

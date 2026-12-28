@@ -125,7 +125,10 @@
   }
   const edited = () => JSON.stringify(plan) !== JSON.stringify(sourcePlan());
   const changed = edited;
+  // The connected version observes plan edits and full screen changes alike.
+  let reportScenario = () => {};
   function render() {
+    reportScenario();
     $("workspaceTime").textContent =
       view === "coverage" ? "Last Slice Pizzeria / Shift replay" : "Last Slice Pizzeria / Friday · 8 AM";
     $("pageTitle").textContent = titles[view];
@@ -462,6 +465,7 @@
     };
   }
   function refresh() {
+    reportScenario();
     $("reset").disabled = !changed() && JSON.stringify(check) === JSON.stringify(Coverage.defaults());
     if (view === "delivery" || view === "simulate" || view === "outlook") draw(results()[k]);
   }

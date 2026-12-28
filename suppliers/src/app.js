@@ -28,6 +28,8 @@
     );
     put(
       "Evidence",
+      source === "Owner" ?
+        `Your door choice · D-07 · ${shift.posted - shift.gate} minutes from gate to shelf. ${shift.missed ? shift.missed + " minutes without cheese at lunch." : "Cheese reached the shelf before you ran out."} The cost comparison uses the prep deadline below.` :
       `${shift.auditId} · D-07 · ${shift.posted - shift.gate} min from gate to posting. By then, the kitchen had logged ${shift.missed} minutes of shortages across all ingredients in Case 04. Each ingredient’s minutes count separately. The purchasing replay below is a separate scenario.`,
     );
     root.querySelector('[data-sp="sample"]').hidden = source === "Sample";
@@ -207,7 +209,7 @@
     const { result, threshold, reason } = advice();
     put("Fast", result);
     by("Advice").innerHTML =
-      `<div class="eyebrow">Sourcing recommendation · ${s.weeks}-week replay</div><h3>${result}</h3><p>${reason}</p><p>${threshold}</p>`;
+      `<div class="eyebrow">Sourcing recommendation · ${s.weeks}-week replay</div><h3>${result}</h3><p>Dec 19 · Cheese ready at ${clock(shift.posted)} · Prep deadline ${clock(s.cutoff)}.</p><p>${reason}</p><p>${threshold}</p>`;
   }
   function note() {
     const s = options,
@@ -368,8 +370,57 @@
       detail();
       costs();
     });
+  // Keep a story comparison on its own browser history entry. Never copy
+  // a shift log, an imported receipt or personal input to a shareable URL.
+  function remember() {
+    if (location.hash !== "#suppliers" || !window.storyDoor || !report) return;
+    const dairyTrial = source === "Owner" || source === "Sample"
+      ? { gate: shift.gate, posted: shift.posted, sample: source === "Sample", pick, options }
+      : null;
+    history.replaceState({ ...history.state, dairyTrial }, "");
+  }
+  function restore() {
+    const saved = history.state?.dairyTrial;
+    if (!saved || !window.storyDoor || ![null, 0, 1].includes(saved.pick)) return;
+    const { gate, posted, sample, options: settings } = saved;
+    if (![705, 735].includes(gate) || ![720, 750].includes(posted)) return;
+    const receipt = sample ? M.sample : window.storyDoor.receipt(posted === 720 ? 0 : 1, gate - 705);
+    if (receipt.gate !== gate || receipt.posted !== posted) return;
+    const { weeks, cutoff, fee, spot } = settings || {};
+    const savedOptions = { weeks, cutoff, fee, spot };
+    try {
+      M.compare(savedOptions, receipt);
+    } catch {
+      return;
+    }
+    shift = receipt;
+    source = sample ? "Sample" : "Owner";
+    options = savedOptions;
+    pick = saved.pick;
+  }
+  root.addEventListener("change", remember);
+  root.addEventListener("click", (event) => {
+    if (event.target.closest('[data-sp="pick"],[data-sp="reset"],[data-sp="sample"],[data-sp="apply"]')) remember();
+  });
+  window.storySupplier = {
+    trial() {
+      return report ? { ...options, pick, shift, source, pending: !!pending } : null;
+    },
+    use(choice, fee, receipt) {
+      pick = choice;
+      options = { ...M.defaults, fee };
+      replace(receipt, receipt === M.sample ? "Sample" : "Owner");
+      by("Import").open = false;
+      remember();
+      go(choice === null ? "Hero" : "Compare");
+    },
+  };
   window.activateSuppliers = () => {
-    if (!report) render();
+    if (!report) {
+      restore();
+      render();
+    }
+    remember();
   };
   window.openSuppliers = (raw) => {
     try {
